@@ -1,5 +1,5 @@
 import { load } from 'cheerio'
-import { norm } from './core.js'
+import { norm, orgMatches } from './core.js'
 
 export const directory = 'https://www.aclweb.org/aclwiki/ACL_Fellows'
 export function parseFellows(html) {
@@ -51,11 +51,8 @@ export function matchFellows(authors, entries) {
   for (const person of entries) {
     const matches = authors.filter((a) => norm(a.name) === norm(person.name))
     if (!matches.length) continue
-    const org = norm(person.org)
     const affiliation =
-      matches.length === 1 &&
-      org.length >= 6 &&
-      matches[0].affiliations?.find((a) => norm(a).includes(org))
+      matches.length === 1 && matches[0].affiliations?.find((name) => orgMatches(name, person.org))
     result.push({
       ...person,
       confidence: affiliation ? 'verified' : 'possible',

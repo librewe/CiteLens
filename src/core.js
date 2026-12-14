@@ -61,6 +61,99 @@ export const norm = (text) =>
     .normalize('NFKD')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}]/gu, '')
+
+// Bibliographic APIs differ in how they preserve TeX markup. Strip only common
+// formatting commands so that titles displayed in the report stay readable and
+// two copies of the same work can be compared without treating markup as text.
+const texCommand =
+  /\\(?:textrm|textnormal|text|mathrm|mathit|mathbf|mathsf|mathtt|emph|textit|textbf|operatorname|mbox|url)\s*\{([^{}]*)\}/g
+export function plainTitle(value) {
+  let text = String(value ?? '')
+  for (let i = 0; i < 6; i++) {
+    const next = text.replace(texCommand, '$1')
+    if (next === text) break
+    text = next
+  }
+  return text
+    .replace(/[_^{}$]/g, ' ')
+    .replace(/\s+([,.;:!?\])])/g, '$1')
+    .replace(/([([{])\s+/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
+export const titleKey = (text) => norm(plainTitle(text))
+
+// DOI metadata is sometimes retitled, or contains artefacts such as a repeated
+// article ("A : A"). Treat the title as corroboration rather than an exact key:
+// identical normalized text, or at least 90% character-level similarity. Editing
+// only punctuation and TeX markup yields identical keys; a duplicated word is a
+// small edit. Callers also know the DOI they resolved, and short titles are
+// never accepted this way.
+function textSimilarity(a, b) {
+  const previous = new Uint16Array(b.length + 1)
+  for (let j = 0; j <= b.length; j++) previous[j] = j
+  for (let i = 1; i <= a.length; i++) {
+    let diagonal = previous[0]
+    previous[0] = i
+    for (let j = 1; j <= b.length; j++) {
+      const above = previous[j]
+      previous[j] = Math.min(
+        previous[j] + 1,
+        previous[j - 1] + 1,
+        diagonal + (a[i - 1] === b[j - 1] ? 0 : 1),
+      )
+      diagonal = above
+    }
+  }
+  return 1 - previous[b.length] / Math.max(a.length, b.length)
+}
+export function titlesAgree(a, b) {
+  const left = titleKey(a),
+    right = titleKey(b)
+  if (!left || !right) return false
+  if (left === right) return true
+  return Math.min(left.length, right.length) >= 12 && textSimilarity(left, right) >= 0.9
+}
+
+const legalSuffix = new Set([
+  'ltd',
+  'limited',
+  'inc',
+  'incorporated',
+  'corp',
+  'corporation',
+  'co',
+  'company',
+  'llc',
+  'llp',
+  'gmbh',
+  'plc',
+  'sa',
+  'ag',
+  'bv',
+])
+function orgWords(value, directory = false) {
+  const words =
+    plainTitle(value)
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .toLowerCase()
+      .match(/[\p{L}\p{N}]+/gu) || []
+  while (words[0] === 'the') words.shift()
+  if (directory) while (words.length > 1 && legalSuffix.has(words.at(-1))) words.pop()
+  return words
+}
+
+/** Match a directory organisation as whole words inside one paper affiliation. */
+export function orgMatches(affiliation, organisation) {
+  const wanted = orgWords(organisation, true),
+    candidate = orgWords(affiliation)
+  if (!wanted.length || wanted.join('').length < 3 || candidate.length < wanted.length) return false
+  for (let i = 0; i <= candidate.length - wanted.length; i++)
+    if (wanted.every((word, j) => candidate[i + j] === word)) return true
+  return false
+}
+
 export async function atomic(path, content) {
   const temp = path + '.' + crypto.randomUUID() + '.tmp'
   await writeFile(temp, content)

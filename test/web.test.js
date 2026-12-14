@@ -46,6 +46,7 @@ test('离线界面可从真实历史生成证据列表、筛选结果、证据�
       target: { closest: () => ({ classList: { contains: () => false }, dataset: { act } }) },
     })
   assert.equal(load(nodes.main.innerHTML)('.paper').length, 8)
+  assert.doesNotMatch(load(nodes.main.innerHTML)('.paper').text(), /textrm|_\{/)
   await click('filter:支持')
   assert.equal(load(nodes.main.innerHTML)('.paper').length, 3)
   await click('detail:E01')

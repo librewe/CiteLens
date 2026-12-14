@@ -5,6 +5,23 @@ const x = (v) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
+const cleanTitle = (value) => {
+  let text = String(value ?? '')
+  for (let i = 0; i < 6; i++) {
+    const next = text.replace(
+      /\\(?:textrm|textnormal|text|mathrm|mathit|mathbf|mathsf|mathtt|emph|textit|textbf|operatorname|mbox|url)\s*\{([^{}]*)\}/g,
+      '$1',
+    )
+    if (next === text) break
+    text = next
+  }
+  return text
+    .replace(/[_^{}$]/g, ' ')
+    .replace(/\s+([,.;:!?\])])/g, '$1')
+    .replace(/([([{])\s+/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim()
+}
 const icon = (i, s = 17) => `<i data-lucide="${i}" width="${s}" height="${s}" stroke-width="1.8"></i>`
 const draw = () => window.lucide?.createIcons()
 const statuses = {
@@ -118,7 +135,7 @@ function render() {
     ${action('settings', date(run.createdAt, true) + ' · 调研范围', 'sliders-horizontal', 'quiet')}</section>
     <section class="hero"><canvas id="field" aria-hidden="true"></canvas>
       <div class="kicker">${icon('book-open', 16)}${run.works.length === 1 ? '入选代表作' : '代表作概览'}<b> / </b>${x(i.focus || '全部方向')}</div>
-      ${run.works.length === 1 ? `<h2>${link(run.works[0].url, x(run.works[0].title))}</h2>` : `<h2>${run.works.length ? run.works.length + ' 篇代表作的引用调研' : active ? '正在梳理发表记录' : '尚未确认代表作'}</h2>`}
+      ${run.works.length === 1 ? `<h2>${link(run.works[0].url, x(cleanTitle(run.works[0].title)))}</h2>` : `<h2>${run.works.length ? run.works.length + ' 篇代表作的引用调研' : active ? '正在梳理发表记录' : '尚未确认代表作'}</h2>`}
       <div class="meta">${run.works.length === 1 ? `${x(run.works[0].year)} · ${x(run.works[0].doi.split('/').pop().split('.')[1]?.split('-')[0].toUpperCase())} <em></em> ${x(run.works[0].role)} <em></em> ` : ''}后续文献截至 ${i.until} 年</div>
     </section>
     <div class="metrics">${[
@@ -155,7 +172,7 @@ function chips(e) {
 }
 function evidence() {
   return `<div class="tools"><div class="filters">${['全部', '支持', '过滤', '未知', '身份线索'].map((k, j) => action('filter:' + k, ['全部', '正向', '过滤', '未知', '身份线索'][j], null, filter === k ? 'selected' : '')).join('')}</div>
-    ${run.works.length > 1 ? `<select id="work"><option value="">所有代表作</option>${run.works.map((w, j) => `<option ${w.doi === work ? 'selected' : ''} value="${x(w.doi)}">${j + 1} · ${x(w.title.slice(0, 28))}</option>`).join('')}</select>` : ''}
+    ${run.works.length > 1 ? `<select id="work"><option value="">所有代表作</option>${run.works.map((w, j) => `<option ${w.doi === work ? 'selected' : ''} value="${x(w.doi)}">${j + 1} · ${x(cleanTitle(w.title).slice(0, 28))}</option>`).join('')}</select>` : ''}
     <label class="search" aria-label="搜索论文或作者">${icon('search', 16)}<input id="search" type="search" placeholder="搜索论文、作者或原文" value="${x(query)}"></label></div>
     <div id="rows">${rows()}</div>`
 }
@@ -175,7 +192,7 @@ function rows() {
     .map(
       (
         e,
-      ) => `<button class="row paper" data-act="detail:${e.id}"><span class="eid">${e.id}</span><span class="paperinfo"><strong>${x(e.title.replace(/\\textrm\{([^}]+)\}/g, '$1').replace(/_\{([^}]+)\}/g, ' $1'))}</strong>
+      ) => `<button class="row paper" data-act="detail:${e.id}"><span class="eid">${e.id}</span><span class="paperinfo"><strong>${x(cleanTitle(e.title))}</strong>
     <span class="by">${x(e.authors[0]?.name)}${e.authors.length > 1 ? ' et al.' : ''} · ${x(e.year)}${e.people.length ? ` <b>${icon('badge-check', 14)}${x(e.people[0].name)} · ${e.people[0].confidence === 'verified' ? 'ACL Fellow ' + e.people[0].year : '同名待核'}</b>` : ''}</span></span>
     <span class="tags">${chips(e)}</span><span class="loc">${e.page ? icon('file-text', 15) + ' p. ' + e.page : '—'}</span>${icon('chevron-right', 16)}</button>`,
     )
@@ -188,7 +205,7 @@ function selection() {
     .sort((a, b) => Number(b.selected) - Number(a.selected))
     .map(
       (w) =>
-        `<div class="record"><span class="tag ${w.selected ? 'green' : ''}">${w.selected ? '入选' : '未入选'}</span><div>${link(w.url, x(w.title))}<p>${w.year} · ${x(w.reason)} ${w.identityUrl ? link(w.identityUrl, '核对署名') : ''}</p></div></div>`,
+        `<div class="record"><span class="tag ${w.selected ? 'green' : ''}">${w.selected ? '入选' : '未入选'}</span><div>${link(w.url, x(cleanTitle(w.title)))}<p>${w.year} · ${x(w.reason)} ${w.identityUrl ? link(w.identityUrl, '核对署名') : ''}</p></div></div>`,
     )
     .join('')}</section>`
 }
@@ -257,8 +274,8 @@ function detail(id) {
   show(
     '证据详情　' + id,
     `<div class="tags">${chips(e)}</div>
-  <h2>${link(e.url, x(e.title))}</h2><p>${e.year} · ${x(e.authors.map((a) => a.name).join(', '))}</p>
-  <div class="target">${icon('corner-down-right', 16)} 引用了 ${link(w.url, x(w.title))}</div>
+  <h2>${link(e.url, x(cleanTitle(e.title)))}</h2><p>${e.year} · ${x(e.authors.map((a) => a.name).join(', '))}</p>
+  <div class="target">${icon('corner-down-right', 16)} 引用了 ${link(w.url, x(cleanTitle(w.title)))}</div>
   <h4>判断依据</h4><p class="reason">${x(e.reason)}</p>
   ${
     e.context

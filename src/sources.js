@@ -1,8 +1,7 @@
 import { load } from 'cheerio'
-import { event, problem, norm } from './core.js'
+import { event, problem, norm, titleKey, titlesAgree, orgMatches } from './core.js'
 const acl = 'https://aclanthology.org'
 const oa = 'https://api.openalex.org/works/https://doi.org/'
-const fullName = (s) => norm(s).replace(/^the/, '')
 export function aclRecords(html, input) {
   const $ = load(html)
   const links = new Set(),
@@ -30,8 +29,7 @@ export function aclRecords(html, input) {
   return { links: [...links], records }
 }
 export function institutionMatches(names, institution) {
-  const inst = fullName(institution)
-  return inst.length >= 4 && names.some((v) => fullName(v).includes(inst))
+  return names.some((name) => orgMatches(name, institution))
 }
 export const ordering = (order) => (a, b) =>
   (order === 'lead' ? Number(b.lead) - Number(a.lead) : 0) ||
@@ -193,7 +191,7 @@ export function dedup(rows, source) {
     if (!p.title) continue
     const ids = p.externalIds || {}
     const keys = [
-      't:' + norm(p.title),
+      't:' + titleKey(p.title),
       ...['DOI', 'ArXiv', 'ACL'].filter((k) => ids[k]).map((k) => k + ':' + ids[k].toLowerCase()),
     ]
     const related = new Set(keys.map((k) => index.get(k)).filter(Boolean))
@@ -259,7 +257,7 @@ export async function candidates(run, w, io, match) {
       p.year > w.year &&
       p.year <= run.input.until &&
       p.versions.length &&
-      norm(p.title) !== norm(w.title),
+      titleKey(p.title) !== titleKey(w.title),
   )
   for (const p of eligible) {
     p.people = match(p.authors || [])
@@ -301,26 +299,58 @@ export async function candidates(run, w, io, match) {
   return eligible.slice(0, run.input.limit)
 }
 
-export async function affiliation(e, io) {
-  if (!e.doi) return
-  e.identityUrl = oa + e.doi
-  const data = await io.json(e.identityUrl)
-  if (norm(data.title) !== norm(e.title)) throw Error('题名与 DOI 元数据不一致')
-  for (const a of e.authors) {
-    const row = data.authorships.find(
-      (b) => norm(b.author.display_name) === norm(a.name) || norm(b.raw_author_name) === norm(a.name),
-    )
-    if (row) {
-      a.affiliations = [
-        ...new Set([
-          ...row.institutions.map((i) => i.display_name),
-          ...(row.raw_affiliation_strings || []),
-        ]),
-      ]
-      a.openalex = row.author.id
+export function identityDois(e, externalIds = {}) {
+  const ids = externalIds || {},
+    values = [e.doi, ids.DOI]
+  if (ids.ACL) values.push('10.18653/v1/' + ids.ACL)
+  if (ids.ArXiv) values.push('10.48550/arXiv.' + String(ids.ArXiv).replace(/v\d+$/i, ''))
+  return [
+    ...new Set(
+      values
+        .filter((value) => typeof value === 'string' && value.trim())
+        .map((value) => value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')),
+    ),
+  ].filter((doi) => /^10\.\d{4,9}\/\S+$/.test(doi))
+}
+
+export async function affiliation(e, io, externalIds = {}) {
+  const failures = []
+  for (const doi of identityDois(e, externalIds)) {
+    const url = oa + doi
+    let data
+    try {
+      data = await io.json(url)
+    } catch (err) {
+      failures.push(doi + ' · ' + err.message)
+      continue
     }
+    // The DOI is known, but bibliography title spellings differ between the
+    // index and OpenAlex. Accept typography-level differences, never short or
+    // unrelated titles, before attaching author-level affiliations.
+    if (!titlesAgree(data.title, e.title)) {
+      failures.push(doi + ' · 题名与 DOI 元数据不一致')
+      continue
+    }
+    e.identityUrl = url
+    for (const a of e.authors) {
+      const row = data.authorships.find(
+        (b) => norm(b.author.display_name) === norm(a.name) || norm(b.raw_author_name) === norm(a.name),
+      )
+      if (row) {
+        a.affiliations = [
+          ...new Set([
+            ...row.institutions.map((i) => i.display_name),
+            ...(row.raw_affiliation_strings || []),
+          ]),
+        ]
+        a.openalex = row.author.id
+      }
+    }
+    e.institutions = [
+      ...new Set(data.authorships.flatMap((a) => a.institutions.map((i) => i.display_name))),
+    ]
+    return true
   }
-  e.institutions = [
-    ...new Set(data.authorships.flatMap((a) => a.institutions.map((i) => i.display_name))),
-  ]
+  if (failures.length) throw Error(failures.join('；'))
+  return false
 }

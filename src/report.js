@@ -1,4 +1,6 @@
 // Standalone, script-free report. Treat all source, model, and user text as untrusted.
+import { plainTitle } from './core.js'
+
 const escape = (value) =>
   String(value ?? '').replace(
     /[&<>"']/g,
@@ -53,6 +55,65 @@ const labels = (item) => escape((item.tags ?? []).join(' · ') || '用途未知'
 const names = (people) => escape(people.map((p) => p.name).join('、'))
 const verified = (item) => (item.people ?? []).filter((person) => person.confidence === 'verified')
 const byStatus = (items, category) => items.filter((item) => status(item) === category)
+const positiveTags = [
+  ['方法采用', '明确采用原方法'],
+  ['工作扩展', '直接改进或扩展原工作'],
+  ['数据复用', '实际使用其数据，不等同于方法采用'],
+  ['正面评价', '明确正面评价'],
+]
+const negativeTags = [
+  ['基线比较', '作为基线或成绩对比'],
+  ['背景提及', '背景、枚举或方法区别'],
+  ['局限讨论', '负面结果或局限'],
+]
+
+function tagGroups(rows, definitions) {
+  return definitions
+    .map(([tag, description]) => {
+      const subset = rows.filter((item) => (item.tags ?? []).includes(tag))
+      return subset.length
+        ? `<b>${escape(tag)}</b>（${escape(description)}）${subset.length} 篇 ${subset.map(cite).join('、')}`
+        : ''
+    })
+    .filter(Boolean)
+    .join('；')
+}
+
+function narrative(work, records) {
+  const support = byStatus(records, '支持'),
+    filtered = byStatus(records, '过滤'),
+    unknown = byStatus(records, '未知')
+  if (!records.length)
+    return '<p class="finding"><b>综合判断</b>　本次未纳入可核查的后续文献，不能形成该代表作的正向影响判断。</p>'
+  const findings = [`本次实际核查 <b>${records.length}</b> 篇后续论文。`]
+  if (support.length) {
+    const groups = tagGroups(support, positiveTags)
+    findings.push(
+      `其中 <b>${support.length}</b> 篇提供支持性证据${groups ? '（按标签计，一条证据可有多个标签）：' + groups : ''}。`,
+    )
+  } else {
+    findings.push('本次核查尚未取得可计入的支持性证据，这不等于相关影响不存在。')
+  }
+  if (filtered.length) {
+    const groups = tagGroups(filtered, negativeTags)
+    findings.push(
+      `按规则过滤 <b>${filtered.length}</b> 篇${groups ? '：' + groups : ''}；这些记录不计入正向影响统计。`,
+    )
+  }
+  if (unknown.length)
+    findings.push(
+      `另有 <b>${unknown.length}</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。`,
+    )
+  const notable = support.filter((item) => verified(item).length)
+  if (notable.length) {
+    const late = notable.some((item) => verified(item).some((p) => Number(p.year) > Number(item.year)))
+    findings.push(
+      `支持性证据中有 <b>${notable.length}</b> 篇含经姓名与机构交叉核实的 ACL Fellow 共同署名${late ? '（其中部分名录年份晚于引用论文索引年份，仅说明后来入选）' : ''}；共同署名只说明其参与论文，不等于该学者个人给出肯定评价。`,
+    )
+  }
+  findings.push('以上判断仅限本次实际读取的版本与短引。')
+  return `<p class="finding"><b>综合判断</b>　${findings.join('')}</p>`
+}
 
 function summarize(work, index, records) {
   const support = byStatus(records, '支持')
@@ -61,11 +122,12 @@ function summarize(work, index, records) {
   const unknown = byStatus(records, '未知')
   return `<article id="w${index}">
     <div class="meta">${escape(work.year)}　/　${link(work.url, '代表作原页')}　${work.source ? link(work.source, '后续引文索引') : ''}</div>
-    <h3>${escape(work.title)}</h3>
+    <h3>${escape(plainTitle(work.title))}</h3>
     <p class="small">${escape(work.authors?.join(', '))}</p>
     <p>${work.identityUrl ? link(work.identityUrl, work.identity || '署名与机构记录') : escape(work.identity)}</p>
     ${work.abstract ? `<details><summary>代表作摘要原文</summary><p lang="en">${escape(work.abstract)}</p></details>` : ''}
     <p class="coverage">收集引文记录 ${count(work.found)} 条，去重后 ${count(work.unique)} 篇，符合筛选条件 ${count(work.eligible)} 篇，纳入核查 ${records.length} 篇。</p>
+    ${narrative(work, records)}
     ${group(
       support,
       (item) => `<strong>${labels(item)}</strong>　${escape(item.reason)} ${cite(item)}`,
@@ -85,7 +147,7 @@ function evidenceCard(item, works) {
   const badge = status(item)
   return `<article id="e${item.index}">
     <div class="meta"><b>${escape(item.id)}</b>　<span class="badge" data-kind="${badge}">${badge}</span>　${labels(item)}</div>
-    <h3>${link(item.url, item.title)}</h3>
+    <h3>${link(item.url, plainTitle(item.title))}</h3>
     <p class="small">${escape(item.year)}　${escape((item.authors ?? []).map((a) => a.name).join(', '))}</p>
     ${work >= 0 ? `<p class="small">引用了 <a href="#w${work}">${escape(works[work].title)}</a></p>` : ''}
     ${item.quote ? `<blockquote lang="en">${excerpt(item.quote, item.marker)}</blockquote>` : '<p class="muted">无可展示的正文短引。</p>'}
@@ -124,7 +186,7 @@ function methods(run) {
       pool.length
         ? `<details open><summary>候选发表记录与筛选依据（${pool.length}）</summary>
       <table><thead><tr><th>年份</th><th>题名</th><th>被引</th><th>筛选</th></tr></thead>
-      <tbody>${pool.map((p) => `<tr><td>${escape(p.year)}</td><td>${p.doi ? link('https://doi.org/' + p.doi, p.title) : escape(p.title)}</td><td>${count(p.count)}</td><td><b>${p.selected ? '入选' : '未选'}</b>　${escape(p.reason)}</td></tr>`).join('')}</tbody></table>
+      <tbody>${pool.map((p) => `<tr><td>${escape(p.year)}</td><td>${p.doi ? link('https://doi.org/' + p.doi, plainTitle(p.title)) : escape(plainTitle(p.title))}</td><td>${count(p.count)}</td><td><b>${p.selected ? '入选' : '未选'}</b>　${escape(p.reason)}</td></tr>`).join('')}</tbody></table>
     </details>`
         : ''
     }
@@ -219,6 +281,7 @@ article{padding:28px 0;border-bottom:1px solid var(--line)}
 article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
 .coverage,.identity{font-size:14px;border-left:2px solid #96ac9d;padding-left:14px}
+.finding{background:#ebf0e7;border-left:3px solid var(--accent);padding:12px 16px}
 .identity{color:#42574d}.identity p{margin:6px 0}.identity li{margin:4px 0}
 .badge{padding:3px 7px;border-radius:3px;background:#e2e6e5;color:var(--ink);font-weight:600}
 .badge[data-kind="支持"]{background:#d3e9d9;color:#125038}.badge[data-kind="未知"]{background:#f7e9cc;color:#764409}

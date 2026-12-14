@@ -1,5 +1,17 @@
 import { mkdir, readFile, readdir } from 'node:fs/promises'
-import { validate, hash, model, norm, getKey, event, problem, counts, atomic, transport } from './core.js'
+import {
+  validate,
+  hash,
+  model,
+  plainTitle,
+  titleKey,
+  getKey,
+  event,
+  problem,
+  counts,
+  atomic,
+  transport,
+} from './core.js'
 import { discover, candidates, affiliation } from './sources.js'
 import { loadFellows, matchFellows, verifyFellows } from './fellows.js'
 import { readPdf } from './reader.js'
@@ -72,10 +84,14 @@ export async function history() {
   return list.sort((a, b) => b.run.createdAt.localeCompare(a.run.createdAt))
 }
 export function sameTitle(head, title) {
-  const key = norm(title),
-    text = norm(head)
+  const key = titleKey(title),
+    text = titleKey(head)
+  if (!key) return false
   if (text.includes(key)) return true
-  const terms = title.toLowerCase().match(/[a-z0-9]{3,}/g) || []
+  const terms =
+    plainTitle(title)
+      .toLowerCase()
+      .match(/[\p{L}\p{N}]{3,}/gu) || []
   return terms.length >= 5 && terms.filter((t) => text.includes(t)).length / terms.length >= 0.84
 }
 async function investigate(run, w, p, registry, io, key, signal) {
@@ -98,12 +114,12 @@ async function investigate(run, w, p, registry, io, key, signal) {
     attempts: [],
   }
   event(run, '核查', '读取后续论文', id + ' · ' + e.title, e.url)
-  if (e.doi) {
-    try {
-      await affiliation(e, io)
-    } catch (err) {
-      e.identityIssue = '机构未确认 · ' + err.message
-    }
+  try {
+    await affiliation(e, io, p.externalIds || {})
+  } catch (err) {
+    e.identityIssue = '机构未确认 · ' + err.message
+    problem(run, id + ' · 引用者身份补查受限 · ' + err.message)
+    event(run, '身份', '机构补查失败', id + ' · ' + err.message, e.identityUrl || e.url)
   }
   if (e.people.length) {
     try {

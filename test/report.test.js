@@ -49,6 +49,9 @@ test('报告按代表作隔离结论，保留过滤和未知，名录同名不�
   assert.doesNotMatch($('#summary').text(), /Person B|Person C|正面评价/)
   assert.match($('#w1').text(), /已过滤 1 篇/)
   assert.match($('#w1').text(), /尚无法判断用途 1 篇/)
+  assert.match($('#w1 .finding').text(), /尚未取得可计入的支持性证据.*不等于相关影响不存在/)
+  assert.match($('#w1 .finding').text(), /背景提及.*\[E02\]/)
+  assert.match($('#w1 .finding').text(), /用途未知.*不计入正向统计/)
   assert.equal($('#evidence article').length, 3)
   assert.equal($('#e0 blockquote mark').text(), 'Set A')
   assert.equal($('#e0 blockquote').text(), 'We used Set A.')
@@ -89,4 +92,78 @@ test('运行失败且字段缺失时不生成影响力判断', () => {
   assert.match($('body').text(), /运行失败/)
   assert.match($('body').text(), /无法形成影响力判断/)
   assert.doesNotMatch($('body').text(), /undefined|NaN|null/)
+})
+
+test('综合判断逐标签回链证据，并保留共同署名与荣誉年份的边界', () => {
+  const detail = {
+    ...run,
+    stats: { found: 20, eligible: 8, unique: 16, checked: 3, supported: 2, filtered: 1, unknown: 1 },
+    evidence: [
+      {
+        id: 'E01',
+        target: '10.1/A',
+        title: '\\textrm{Model}_{x}: A Very Useful Method',
+        year: 2022,
+        status: '支持',
+        tags: ['方法采用', '正面评价'],
+        reason: '后续论文明确采用并肯定该方法。',
+        quote: 'We adopt Model x and find it effective.',
+        marker: 'Model x',
+        context: 'We adopt Model x and find it effective.',
+        people: [
+          {
+            name: 'Fellow One',
+            confidence: 'verified',
+            year: 2025,
+            source: 'https://example.org/fellows',
+            detail: 'ACL Fellow · 2025',
+          },
+        ],
+      },
+      {
+        id: 'E02',
+        target: '10.1/A',
+        year: 2023,
+        status: '支持',
+        tags: ['数据复用'],
+        reason: '只使用配套数据。',
+        people: [],
+      },
+      {
+        id: 'E03',
+        target: '10.1/A',
+        year: 2024,
+        status: '过滤',
+        tags: ['基线比较', '局限讨论'],
+        reason: '仅作对比。',
+        people: [],
+      },
+      { id: 'E04', target: '10.1/A', year: 2024, status: '未知', tags: ['用途未知'], people: [] },
+    ],
+  }
+  const $ = load(renderReport(detail))
+  const finding = $('#w0 .finding')
+  assert.match(finding.text(), /实际核查 4 篇/)
+  assert.match(finding.text(), /方法采用.*明确采用原方法.*\[E01\]/)
+  assert.match(finding.text(), /数据复用.*不等同于方法采用.*\[E02\]/)
+  assert.match(finding.text(), /正面评价.*明确正面评价.*\[E01\]/)
+  assert.match(finding.text(), /过滤 1 篇.*基线比较.*局限讨论.*\[E03\]/)
+  assert.match(finding.text(), /用途未知.*不计入正向统计/)
+  assert.match(
+    finding.text(),
+    /支持性证据中有 1 篇.*ACL Fellow.*晚于引用论文索引年份.*不等于该学者个人给出肯定评价/,
+  )
+  assert.deepEqual(
+    [
+      ...new Set(
+        finding
+          .find('a.ref')
+          .map((_, el) => $(el).attr('href'))
+          .get(),
+      ),
+    ].sort(),
+    ['#e0', '#e1', '#e2'],
+  )
+  assert.equal($('#e0 h3').text(), 'Model x: A Very Useful Method')
+  assert.doesNotMatch($('body').text(), /textrm|_\{x\}/)
 })

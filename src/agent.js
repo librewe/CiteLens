@@ -5,11 +5,38 @@ export const systemPrompt = [
   '只返回 JSON 对象 {"action":"decide|expand|stop","index":0,"quote":"连续英文短引","tags":["标签"],"reason":"中文证据说明"}。index 为所选窗口的零基编号。quote 必须从该窗口连续逐字复制，包含该窗口的 marker（目标别名或作者年或编号），不加省略号，不改正拼写，20–480字符。reason 用一至两句简洁中文点明具体对象、动作和证据边界，不重复论文标题，不虚构效果。',
   '支持标签：方法采用（明确使用原方法），工作扩展（直接改进原工作），数据复用（实际用其数据训练、测试或构造样本，不等于方法采用），正面评价（有明确褒义评价，普通描述不算）。可多选，所选短引必须独立支持每一个标签和说明。若某数据集被用于实际测试，即使只作评测也属数据复用。',
   '过滤标签：基线比较（仅引用他人成绩或列作对比），背景提及（介绍、枚举或相关工作），局限讨论。过滤标签与支持标签不能并列。负面结果不能解释为褒奖。多篇并列引用时不把他人的贡献归于目标。先看所有窗口，挑能直接证明最实质用途的短引。仅凭表头、清单、可能性、断句不作肯定结论。',
-  '没有正向影响也要分类！明确的背景介绍、枚举相关工作、方法区别或负向讨论都必须用 decide，给出过滤标签与短引。仅列数据清单、难辨是否实际使用则先 expand 扩读，仍然不明才 stop。不要把未发现写成没有使用。reason 限定在该段可见内容，不能推断未出现的模型名或实验细节。',
+  '没有正向影响也要分类！明确的背景介绍、枚举相关工作、方法区别或负向讨论都必须用 decide，给出过滤标签与短引。仅列数据清单、难辨是否实际使用则先 expand 扩读，仍然不明才 stop。出现在评估结果表、附录评测表或数据集清单中的条目不自动等于背景引用；若没有明确否定或仅作背景的表述，应先 expand/stop。不要把未发现写成没有使用。reason 限定在该段可见内容，不能推断未出现的模型名或实验细节。',
 ].join('\n')
 const positive = ['方法采用', '工作扩展', '数据复用', '正面评价']
 const negative = ['基线比较', '背景提及', '局限讨论']
 const compact = (s) => s.replace(/\s+/g, ' ').trim()
+const empiricalResults =
+  /\b(?:unified evaluation|evaluation|experimental|main|ablation)?\s*results?\b|实验(?:结果|设置)|评测(?:结果|设置)|评估(?:结果|设置)/i
+const inventoryCaveat =
+  /仅(?:在|列|出现|作为)|只(?:列|出现|作)|未(?:说明|显示|提及|涉及|确认|体现)|无法(?:确认|判断)|难辨|不明|清单|枚举|列表|表格|表头/
+const negativeCue =
+  /不采用|不使用|不同于|方法(?:区别|差异)|局限|负面|批评|缺陷|\b(?:do not|does not|did not|not use|without using|unlike|in contrast|different from|rather than)\b/i
+
+// A dataset listed in an evaluation-results table is not automatically
+// background: the table may be reporting experiments that used it. Reject a
+// model's own "only listed / did not state actual use" rationale as a final
+// filter and force one expanded read. With no decisive evidence it becomes
+// unknown rather than a negative claim about the citing paper.
+function ambiguousInventory(obj, w) {
+  if (
+    obj.action !== 'decide' ||
+    !Array.isArray(obj.tags) ||
+    !obj.tags.includes('背景提及') ||
+    negativeCue.test(obj.reason ?? '')
+  )
+    return false
+  const section = w.section ?? ''
+  return (
+    (empiricalResults.test(section) ||
+      ((!section || section === '正文') && empiricalResults.test(w.context ?? ''))) &&
+    inventoryCaveat.test(obj.reason ?? '')
+  )
+}
 
 export function verifyDecision(obj, windows) {
   if (!Number.isInteger(obj?.index) || !windows[obj.index]) return '没有可回查的窗口编号'
@@ -26,6 +53,8 @@ export function verifyDecision(obj, windows) {
     ![positive, negative].some((v) => obj.tags.every((t) => v.includes(t)))
   )
     return '标签与过滤规则冲突'
+  if (ambiguousInventory(obj, w))
+    return '结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。'
   return {
     ...w,
     quote: q,
@@ -69,9 +98,10 @@ export async function judge(run, e, target, windows, key, signal, ask = request)
       problem(run, '模型预算用完，剩余材料仅定位引文')
       return unknown('模型调用额度不足，停止判读。' + feedback)
     }
-    const fragments = windows.map(({ page, marker, context, expanded }, index) => ({
+    const fragments = windows.map(({ page, section, marker, context, expanded }, index) => ({
       index,
       page,
+      section,
       marker,
       context: expand ? expanded : context,
     }))

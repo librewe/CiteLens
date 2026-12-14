@@ -134,6 +134,54 @@ test('歧义触发扩读，预算耗尽保留未知', async () => {
     assert.equal(run.events[0].action, '扩读上下文')
   }
 })
+test('评估结果表的数据集清单不能直接按背景过滤，扩读确认后才可判数据复用', async () => {
+  const quote =
+    'WebSRC (Chen et al., 2021) Structure of Webpage Short Answer / Yes or No 40357 / 52826 test / dev914'
+  const window = {
+    marker: 'Chen et al., 2021)',
+    context: 'In the evaluation results table, each benchmark lists its task and sample counts. ' + quote,
+    expanded:
+      'In the evaluation results table, each benchmark lists its task and sample counts. ' +
+      quote +
+      ' In our experiments, we evaluate all models on WebSRC.',
+    section: 'F.1 Unified Evaluation Results with',
+    page: 34,
+  }
+  const background = {
+    ...decision,
+    quote,
+    tags: ['背景提及'],
+    reason:
+      '该窗口仅在基准数据集的表格清单中列出 WebSRC 及其任务类型与样本量，未说明实际使用其数据或方法，属背景枚举。',
+  }
+  assert.match(verifyDecision(background, [window]), /实际评测材料/)
+  assert.equal(typeof verifyDecision(background, [{ ...window, section: '2 Related Work' }]), 'object')
+  const run = newRun({ ...input, modelBudget: 2 })
+  const verdict = await judge(
+    run,
+    { id: 'E08' },
+    {},
+    [window],
+    'test',
+    new AbortController().signal,
+    async (_, payload) => ({
+      text: JSON.stringify(
+        payload.windows[0].context === window.context
+          ? background
+          : {
+              ...background,
+              tags: ['数据复用'],
+              reason: '扩读后的实验设置明确在该数据集上评测，属于数据复用。',
+            },
+      ),
+    }),
+  )
+  assert.equal(run.stats.calls, 2)
+  assert.equal(run.events[0].action, '扩读上下文')
+  assert.match(run.events[0].detail, /实际评测材料/)
+  assert.equal(verdict.status, '支持')
+  assert.deepEqual(verdict.tags, ['数据复用'])
+})
 test('归档中报告、短引、引文位置、统计与模型记录一致', async () => {
   const list = (await history()).filter((item) =>
     ['20261214020543-5a6fff08', '20261214020845-f34fe8e9'].includes(item.run.id),
