@@ -55,6 +55,8 @@ test('离线界面可从真实历史生成证据列表、筛选结果、证据�
   assert.match(nodes.main.innerHTML, /扩读上下文/)
   await click('new')
   assert.equal(load(nodes.dialog.innerHTML)('input[name=limit]').val(), '8')
+  assert.equal(load(nodes.dialog.innerHTML)('input[name=authorId]').length, 1)
+  assert.equal(load(nodes.dialog.innerHTML)('input[name=from]').attr('min'), '1900')
   await click('export')
   assert.equal(load(nodes.dialog.innerHTML)('a[download]').length, 7)
 })

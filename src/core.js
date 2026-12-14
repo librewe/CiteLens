@@ -4,6 +4,13 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { execFileSync } from 'node:child_process'
 
 export const model = 'deepseek-flash'
+const aclProfile = /^https:\/\/aclanthology\.org\/people\/[\w-]+\/(?:unverified\/)?$/
+export function normalizeOpenAlexAuthorId(value) {
+  const text = String(value ?? '').trim(),
+    match = text.match(/^(?:https?:\/\/(?:api\.)?openalex\.org\/(?:authors\/)?)?(A\d{4,20})\/?$/i)
+  if (!match) throw Error('OpenAlex 作者 ID 应形如 A123456789，或 https://openalex.org/A123456789')
+  return match[1].toUpperCase()
+}
 export function getKey() {
   if (process.env.DEEPSEEK_API_KEY_NLP) return process.env.DEEPSEEK_API_KEY_NLP.trim()
   if (process.platform === 'win32') {
@@ -25,22 +32,28 @@ export function getKey() {
 
 export function validate(raw) {
   const input = {}
-  for (const field of ['name', 'english', 'institution', 'profile', 'coauthor', 'focus']) {
+  for (const field of ['name', 'english', 'institution', 'profile', 'authorId', 'coauthor', 'focus']) {
     const value = raw[field] ?? ''
     if (typeof value !== 'string' || value.length > 200) throw Error('输入过长或格式错误 ' + field)
     input[field] = value.trim()
   }
   if (!input.name || !input.english || !input.institution) throw Error('请填写姓名、论文署名和机构英文名')
-  if (!input.profile)
+  if (input.authorId) input.authorId = normalizeOpenAlexAuthorId(input.authorId)
+  if (input.profile && !aclProfile.test(input.profile))
+    throw Error('请输入 ACL Anthology 作者页网址，保留结尾的 /')
+  if (!input.authorId && !input.profile) {
     input.profile =
       'https://aclanthology.org/people/' + input.english.toLowerCase().replace(/\s+/g, '-') + '/'
-  if (!/^https:\/\/aclanthology\.org\/people\/[\w-]+\/(?:unverified\/)?$/.test(input.profile))
-    throw Error('请输入 ACL Anthology 作者页网址，保留结尾的 /')
+    if (!aclProfile.test(input.profile)) throw Error('请输入 ACL Anthology 作者页网址，保留结尾的 /')
+  }
   const year = new Date().getFullYear()
+  // The ACL listing parser covers modern ids from 2020 onward. An explicit
+  // OpenAlex author id can also reach older and non-ACL publications.
+  const firstYear = input.authorId ? 1900 : 2020
   for (const [field, min, max] of [
-    ['from', 2020, year],
-    ['to', 2020, year],
-    ['until', 2020, year],
+    ['from', firstYear, year],
+    ['to', firstYear, year],
+    ['until', firstYear, year],
     ['works', 1, 8],
     ['limit', 1, 40],
     ['httpBudget', 1, 600],

@@ -2,6 +2,16 @@ import { load } from 'cheerio'
 import { event, problem, norm, titleKey, titlesAgree, orgMatches } from './core.js'
 const acl = 'https://aclanthology.org'
 const oa = 'https://api.openalex.org/works/https://doi.org/'
+const openAlexWorks = 'https://api.openalex.org/works'
+const openAlexResearchTypes = new Set([
+  'article',
+  'book',
+  'book-chapter',
+  'conference-paper',
+  'preprint',
+  'report',
+  'review',
+])
 export function aclRecords(html, input) {
   const $ = load(html)
   const links = new Set(),
@@ -36,7 +46,137 @@ export const ordering = (order) => (a, b) =>
   b.count - a.count ||
   a.year - b.year ||
   a.title.localeCompare(b.title)
-export async function discover(run, io) {
+export function openAlexDoi(work) {
+  return typeof work?.doi === 'string'
+    ? work.doi.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
+    : ''
+}
+export function openAlexRecords(rows) {
+  const seen = new Map()
+  for (const work of rows) {
+    const title = work.title || work.display_name
+    if (!title || !Number.isInteger(work.publication_year)) continue
+    const record = {
+      title,
+      year: work.publication_year,
+      authors: (work.authorships || [])
+        .map((a) => a.author?.display_name || a.raw_author_name)
+        .filter(Boolean),
+      doi: openAlexDoi(work),
+      url: work.id,
+      type: work.type || '',
+      selected: false,
+    }
+    const key = titleKey(title)
+    if (!key) continue
+    const prior = seen.get(key)
+    // A work can appear as both a preprint and a published version. Keep one
+    // pool entry for the same normalized title, preferring the more cited one.
+    if (!prior || (work.cited_by_count ?? 0) > (prior.cited_by_count ?? 0))
+      seen.set(key, { ...record, cited_by_count: work.cited_by_count })
+  }
+  return [...seen.values()].map(({ cited_by_count, ...record }) => record)
+}
+async function discoverOpenAlex(run, io) {
+  const i = run.input
+  const query = new URL(openAlexWorks)
+  query.searchParams.set('filter', `author.id:${i.authorId},publication_year:${i.from}-${i.to}`)
+  query.searchParams.set('sort', 'cited_by_count:desc')
+  query.searchParams.set('per-page', '200')
+  query.searchParams.set('select', 'id,doi,title,publication_year,authorships,cited_by_count,type')
+  let data
+  try {
+    data = await io.json(query.href)
+  } catch (e) {
+    throw Error('OpenAlex 作者作品读取失败 · ' + e.message)
+  }
+  if (!Array.isArray(data?.results)) throw Error('OpenAlex 作品返回格式无效')
+  const papers = new Map(data.results.map((work) => [work.id, work]))
+  const pool = (run.pool = openAlexRecords(data.results))
+  const total = Number.isFinite(data.meta?.count) ? data.meta.count : data.results.length
+  event(
+    run,
+    '选篇',
+    '读取 OpenAlex 作者作品',
+    `作者 ${i.authorId} · ${i.from}–${i.to} 年 · 被引最高的前 ${data.results.length} 条（索引共 ${total} 条）`,
+    query.href,
+  )
+  if (total > data.results.length)
+    problem(
+      run,
+      `OpenAlex 时间范围内共 ${total} 条作品，本次只读取被引最高的前 ${data.results.length} 条`,
+    )
+  if (!pool.length)
+    throw Error('OpenAlex 作者在指定年份范围内没有可读取的作品。请核对作者 ID 与年份范围。')
+  let n = 0,
+    excluded = 0
+  for (const w of pool) {
+    if (!openAlexResearchTypes.has(w.type)) {
+      w.reason = '作品类型不纳入研究论文（' + (w.type || '未记录') + '）'
+      excluded++
+      continue
+    }
+    if (i.coauthor && !w.authors.some((a) => norm(a) === norm(i.coauthor))) {
+      w.reason = '缺少指定合作者'
+      continue
+    }
+    if (i.focus && !titleKey(w.title).includes(norm(i.focus))) {
+      w.reason = '标题未包含方向词'
+      continue
+    }
+    if (!w.doi) {
+      w.reason = '缺少 DOI，无法检索后续被引'
+      continue
+    }
+    if (++n > 40) {
+      w.reason = '超过前 40 条核验范围'
+      continue
+    }
+    const paper = papers.get(w.url)
+    const matches = (paper?.authorships || []).filter(
+      (a) =>
+        norm(a.author?.display_name) === norm(i.english) || norm(a.raw_author_name) === norm(i.english),
+    )
+    const author = matches[0]
+    const sameId =
+      String(author?.author?.id || '')
+        .split('/')
+        .pop() === i.authorId
+    const affiliations = [
+      ...(author?.raw_affiliation_strings || []),
+      ...(author?.institutions || []).map((x) => x.display_name),
+      ...(author?.affiliations || []).map((x) => x?.institution?.display_name),
+    ]
+    if (matches.length !== 1 || !sameId || !institutionMatches(affiliations, i.institution)) {
+      w.reason = '署名、作者 ID 或机构无法唯一确认'
+      continue
+    }
+    w.lead = Boolean(author.is_corresponding || author.author_position === 'first')
+    w.role = author.is_corresponding
+      ? '通讯作者'
+      : author.author_position === 'first'
+        ? '第一作者'
+        : '共同作者'
+    w.count = paper.cited_by_count ?? 0
+    w.authorId = author.author.id
+    w.identityUrl = paper.id || w.url
+    w.identity = i.english + ' · ' + i.institution + ' · ' + w.role + ' · OpenAlex 作者 ID ' + i.authorId
+    w.reason = w.role + '，OpenAlex 作者 ID、署名与机构吻合，被引 ' + w.count + ' 次'
+  }
+  if (excluded) event(run, '选篇', '排除非论文类型', excluded + ' 条记录（数据集、预注册、评论等）')
+  const verified = pool.filter((w) => w.identity).sort(ordering(i.order))
+  for (const w of verified.slice(0, i.works)) {
+    w.selected = true
+    run.works.push({ ...w, found: 0, unique: 0, eligible: 0 })
+    event(run, '选篇', '入选代表作', w.title + ' · ' + w.reason, w.identityUrl)
+  }
+  if (!run.works.length)
+    throw Error(
+      '没有可确认归属的代表作。请核对 OpenAlex 作者 ID、英文署名、机构英文名、年份与方向词；逐篇机构或署名不吻合的作品不会入选。',
+    )
+  if (run.works.length < i.works) problem(run, '可确认的代表作少于设定上限')
+}
+async function discoverAcl(run, io) {
   const i = run.input
   const pages = [i.profile],
     seen = new Map()
@@ -165,6 +305,10 @@ export async function discover(run, io) {
   if (!run.works.length)
     throw Error('没有可确认归属的代表作。请核查 ACL 作者页、英文署名、机构、年份与方向词。')
   if (run.works.length < i.works) problem(run, '可确认的代表作少于设定上限')
+}
+
+export async function discover(run, io) {
+  return run.input.authorId ? discoverOpenAlex(run, io) : discoverAcl(run, io)
 }
 
 export function versions(paper, source) {

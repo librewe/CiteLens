@@ -174,9 +174,16 @@ function evidenceCard(item, works) {
 
 function methods(run) {
   const { input = {}, rules = [], pool = [], issues = [], stats = {}, events = [] } = run
+  const entryLinks = [
+    input.authorId ? link('https://openalex.org/' + input.authorId, 'OpenAlex 作者入口') : '',
+    input.profile ? link(input.profile, 'ACL 作者页') : '',
+  ]
+    .filter(Boolean)
+    .join('　')
   return `<section id="scope"><h2><small>03</small> 范围、筛选与局限</h2>
-    <p>${input.profile ? link(input.profile, 'ACL 作者页') : '作者检索'}　${escape(input.english)}　${escape(input.institution)}
+    <p>${entryLinks || '作者检索'}　${escape(input.english)}　${escape(input.institution)}
     ${input.coauthor ? '　合作者线索 ' + escape(input.coauthor) : ''}</p>
+    ${input.authorId ? '<p>OpenAlex 作者 ID 只用于发现作品；代表作仍逐篇核对作者 ID、英文署名与机构，不吻合时不入选。作者 ID 可能误合并同名作者，不能单独作为归属依据。</p>' : ''}
     <p>发表年份 ${escape(input.from ?? '—')}–${escape(input.to ?? '—')}，后续文献截至 ${escape(input.until ?? '—')} 年。题名关键词${input.focus ? '为“' + escape(input.focus) + '”' : '不限'}。
     ${input.source ? '全文来源为 ' + (input.source === 'acl' ? 'ACL Anthology' : 'ACL Anthology 与 arXiv') + '。' : ''}
     ${input.order === 'lead' ? '优先第一作者或通讯作者' : input.order === 'cited' ? '优先高被引论文' : '排序未记录'}，最多选 ${count(input.works)} 篇代表作，每篇纳入至多 ${count(input.limit)} 篇后续论文。</p>

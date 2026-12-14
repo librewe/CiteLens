@@ -302,7 +302,7 @@ function detail(id) {
 }
 function form(i, readonly = false) {
   const field = (label, k, min, max) =>
-    `<label>${label}<input name="${k}" ${min !== undefined ? `type="number" required min="${min}" max="${max}"` : `maxlength="200" ${['focus', 'coauthor', 'profile'].includes(k) ? '' : 'required'}`} value="${x(i[k])}"></label>`
+    `<label>${label}<input name="${k}" ${min !== undefined ? `type="number" required min="${min}" max="${max}"` : `maxlength="200" ${['focus', 'coauthor', 'authorId', 'profile'].includes(k) ? '' : 'required'}`} value="${x(i[k])}"></label>`
   const choice = (label, k, vs) =>
     `<label>${label}<select name="${k}">${vs.map(([value, v]) => `<option value="${value}" ${value === i[k] ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`
   const year = new Date().getFullYear()
@@ -310,8 +310,9 @@ function form(i, readonly = false) {
     readonly ? '调研范围' : '新建探索',
     `<form id="setup"><fieldset ${readonly ? 'disabled' : ''}>
     <h4>学者信息</h4><div class="grid">${field('姓名', 'name')}${field('论文英文署名', 'english')}${field('机构英文名', 'institution')}${field('共同作者（可选）', 'coauthor')}</div>
-    ${field('ACL Anthology 作者页（留空时按英文署名推断）', 'profile')}
-    <h4>筛选规则</h4><div class="grid three">${field('发表起始年', 'from', 2020, year)}${field('发表结束年', 'to', 2020, year)}${field('被引截止年', 'until', 2020, year)}</div>
+    ${field('OpenAlex 作者 ID（可选；填写后优先，支持较早年份）', 'authorId')}
+    ${field('ACL Anthology 作者页（无 OpenAlex ID 时可留空推断）', 'profile')}
+    <h4>筛选规则</h4><div class="grid three">${field('发表起始年', 'from', 1900, year)}${field('发表结束年', 'to', 1900, year)}${field('被引截止年', 'until', 1900, year)}</div>
     <div class="grid">${field('标题包含（可选）', 'focus')}${choice('全文来源', 'source', [
       ['both', 'ACL 与 arXiv'],
       ['acl', '仅 ACL'],
@@ -380,7 +381,7 @@ document.addEventListener('click', async (event) => {
     if (op === 'guide')
       show(
         '使用说明',
-        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。发表记录以 ACL Anthology 为起点，机构由 OpenAlex 核验。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
+        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。填写 OpenAlex 作者 ID 时优先从 OpenAlex 读取作品，可覆盖非 ACL 论文和 2020 年之前的记录；代表作仍逐篇核对作者 ID、署名与机构，作者 ID 可能误合并，不能单独作为归属依据。未填作者 ID 时使用 ACL Anthology 作者页（2020 年起）。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
       )
     if (op === 'filter') {
       filter = arg

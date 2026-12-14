@@ -18,23 +18,32 @@ import { readPdf } from './reader.js'
 import { judge, systemPrompt } from './agent.js'
 import { renderReport } from './report.js'
 
-const rules = [
-  '从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。',
-  '排序按指定优先级，再按 OpenAlex 被引数降序，平局取较早年份。数据库作者 ID 可能误合并或拆分，单条记录以署名与机构为准。被引数用于选材，不能证明引用性质。',
+const sharedRules = [
   '从 Semantic Scholar 每篇最多读取前 500 条后续记录。合并相同 DOI、ACL ID、arXiv ID 或规范化题名。只核查晚于代表作年份、截止年以内且能构建指定 PDF 链接的论文。同年因先后不明整年排除。',
   '优先选择没有重名合作者的论文，其次为 ACL Fellow 名录姓名命中，最后按引文索引的被引量降序。同名线索只用于排序。机构列出的是整篇署名信息，头衔不代表个人发言，也可能晚于引用年份。后续论文年份取索引记录，可能早于实际阅读的会议版。',
   '按代表作与后续论文配对计数，一对仅记一次。先核书目，再看正文及可识别附录的最多 8 处窗口。初读约 460 字符，必要时扩至约 1400 字符。扫描件、版式错位、改题版本或同姓同年等可能造成漏判。',
   '正向证据只计明确评价、方法采用、数据复用或扩展。基线比较、背景与局限讨论单列。书目、引文或结论无法回查时保留未知。部分语境可能同时有不同用途，仅记录可由所选短引支撑的判断。',
 ]
+const aclRules = [
+  '从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。',
+  '排序按指定优先级，再按 OpenAlex 被引数降序，平局取较早年份。数据库作者 ID 可能误合并或拆分，单条记录以署名与机构为准。被引数用于选材，不能证明引用性质。',
+  ...sharedRules,
+]
+const openAlexRules = [
+  '通过 OpenAlex 作者 ID 读取指定年份内被引最高的前 200 条作品，以规范化题名合并重复版本。排除非研究论文类型、缺少 DOI、指定合作者或题名方向不符的记录；最多再逐篇核对前 40 条的作者 ID、英文署名和 OpenAlex 机构信息，三者同时吻合才确认归属。作者 ID 可能存在同名误合并，机构或署名不吻合的记录不进入代表作。',
+  '排序按指定优先级，再按该作品的 OpenAlex 被引数降序，平局取较早年份。作者 ID、署名与机构需逐篇同时吻合；被引数只用于选材，不能证明引用性质。',
+  ...sharedRules,
+]
 
 export function newRun(raw) {
+  const input = validate(raw)
   return {
     id: new Date().toISOString().replace(/\D/g, '').slice(0, 14) + '-' + crypto.randomUUID().slice(0, 8),
     createdAt: new Date().toISOString(),
     model,
     status: 'running',
-    input: validate(raw),
-    rules,
+    input,
+    rules: input.authorId ? openAlexRules : aclRules,
     pool: [],
     works: [],
     evidence: [],
