@@ -1,0 +1,163 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { load } from 'cheerio'
+import { validate, publicUrl, counts } from '../src/core.js'
+import { newRun, history, sameTitle } from '../src/survey.js'
+import { candidates, dedup, discover, versions } from '../src/sources.js'
+import { matchFellows, parseFellows } from '../src/fellows.js'
+import { judge, verifyDecision } from '../src/agent.js'
+import input from '../examples/chen.json' with { type: 'json' }
+
+test('拒绝无效范围与非学术来源', () => {
+  assert.throws(() => validate({ ...input, limit: 0 }))
+  assert.throws(() => validate({ ...input, profile: 'https://example.net/' }))
+  assert.throws(() => validate({ ...input, until: input.from - 1 }))
+  assert.throws(() => publicUrl('https://local.invalid/'))
+  assert.throws(() => publicUrl('http://arxiv.org/pdf/1234.5678'))
+  assert.equal(sameTitle('Other paper by others', 'A Web comprehension dataset'), false)
+})
+test('按英文署名和机构核对，排除同名错误机构', async () => {
+  const run = newRun(input)
+  const record = (id, title) =>
+    '<span><strong><a href="/2022.acl-long.' +
+    id +
+    '/">' +
+    title +
+    '</a></strong><a href="/people/lu-chen/">Lu Chen</a><a href="/people/kai-yu/">Kai Yu</a></span>'
+  await discover(run, {
+    text: async () => record(1, 'Web Corpus') + record(2, 'Web Another'),
+    json: async (url) => ({
+      cited_by_count: 10,
+      authorships: [
+        {
+          author: { display_name: 'Lu Chen' },
+          institutions: [{ display_name: url.endsWith('.1') ? input.institution : 'Other University' }],
+        },
+      ],
+    }),
+  })
+  assert.deepEqual(
+    run.works.map((w) => w.title),
+    ['Web Corpus'],
+  )
+})
+test('按题名或标识符合并多个版本，保留可替换 PDF', () => {
+  const rows = [
+    { title: 'A: Web dataset', externalIds: { ArXiv: '2302.14045' } },
+    { title: 'A web dataset', externalIds: { DOI: '10.18653/v1/2023.acl-long.1' } },
+    { title: 'Other title', externalIds: { ArXiv: '2302.14045' } },
+  ]
+  const result = dedup(rows, 'both')
+  assert.equal(result.length, 1)
+  assert.equal(result[0].versions.length, 2)
+  assert.equal(versions(rows[0], 'acl').length, 0)
+})
+test('只读取后续引文，排除同年与无法构建全文的项目，优先核查名录', async () => {
+  const run = newRun(input),
+    w = { year: 2021, doi: '10.1/a', title: 'Target' }
+  const data = [2020, 2021, 2022, 2023, 2026].map((year, j) => ({
+    citingPaper: {
+      title: 'Paper ' + j,
+      year,
+      citationCount: j,
+      authors: [{ name: 'Person ' + j }],
+      externalIds: { ArXiv: year + '.0100' },
+    },
+  }))
+  w.authors = ['A']
+  const list = await candidates(
+    run,
+    w,
+    {
+      json: async (url) => {
+        assert.match(url, /\/citations\?/)
+        return { data }
+      },
+    },
+    (authors) => (authors[0].name === 'Person 2' ? [{ name: 'Person 2' }] : []),
+  )
+  assert.deepEqual(
+    list.map((p) => p.year),
+    [2022, 2023],
+  )
+})
+test('ACL 两种名录结构，同名缺少机构时只保留线索', () => {
+  const entries = parseFellows(
+    '<div class="mw-parser-output"><h2>2024 Fellows</h2><ul><li>Lee May<ul><li>Red University</li></ul></li></ul><h2>2019 Fellows</h2><p>Joe Swift (South College)</p><ul><li>For work</li></ul></div>',
+  )
+  assert.equal(entries.length, 2)
+  const result = matchFellows(
+    [
+      { name: 'Lee May', affiliations: [] },
+      { name: 'Joe Swift', affiliations: ['South College'] },
+    ],
+    entries,
+  )
+  assert.deepEqual(
+    result.map((r) => r.confidence),
+    ['possible', 'verified'],
+  )
+})
+const quote = 'We use WebSRC [3] in evaluation.'
+const windows = [
+  { marker: '[3]', context: quote, expanded: quote + ' Results follow.', section: 'Setup', page: 2 },
+]
+const decision = { action: 'decide', tags: ['数据复用'], quote, reason: '复用该评测数据集。', index: 0 }
+test('拒绝未在原文出现的引文、矛盾标签与错位页码', () => {
+  for (const changes of [
+    { index: 3 },
+    { tags: ['方法采用', '背景提及'] },
+    { quote: 'We use WebSRC [3] for training.' },
+  ]) {
+    assert.equal(typeof verifyDecision({ ...decision, ...changes }, windows), 'string')
+  }
+})
+test('歧义触发扩读，预算耗尽保留未知', async () => {
+  for (const budget of [1, 2]) {
+    const run = newRun({ ...input, modelBudget: budget })
+    const verdict = await judge(
+      run,
+      { id: 'E01' },
+      {},
+      windows,
+      'test',
+      new AbortController().signal,
+      async (_, p) => ({
+        text: JSON.stringify(
+          p.windows[0].context === quote ? { action: 'expand', reason: '需扩读' } : decision,
+        ),
+      }),
+    )
+    assert.equal(run.stats.calls, budget)
+    assert.equal(verdict.status, budget === 1 ? '未知' : '支持')
+    assert.equal(run.events[0].action, '扩读上下文')
+  }
+})
+test('归档中报告、短引、引文位置、统计与模型记录一致', async () => {
+  const list = (await history()).filter((item) =>
+    ['20261214020543-5a6fff08', '20261214020845-f34fe8e9'].includes(item.run.id),
+  )
+  assert.ok(list.length >= 2)
+  for (const { root, run } of list) {
+    const read = (name) => readFile(root + '/' + run.id + '/' + name, 'utf8')
+    const html = load(await read('report.html'))
+    assert.deepEqual(JSON.parse(await read('coverage.json')), counts(run))
+    assert.deepEqual(JSON.parse(await read('evidence.json')), run.evidence)
+    assert.equal(JSON.parse(await read('outputs.json')).outputs.length, run.stats.calls)
+    for (const e of run.evidence) {
+      if (e.status === '未知') continue
+      assert.ok(e.context.includes(e.quote) && e.quote.includes(e.marker))
+      assert.ok(
+        html('blockquote')
+          .toArray()
+          .some((n) => html(n).text() === e.quote),
+      )
+      assert.ok(
+        html('a')
+          .toArray()
+          .some((n) => html(n).attr('href') === e.pdf + '#page=' + e.page),
+      )
+    }
+  }
+})

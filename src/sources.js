@@ -1,0 +1,326 @@
+import { load } from 'cheerio'
+import { event, problem, norm } from './core.js'
+const acl = 'https://aclanthology.org'
+const oa = 'https://api.openalex.org/works/https://doi.org/'
+const fullName = (s) => norm(s).replace(/^the/, '')
+export function aclRecords(html, input) {
+  const $ = load(html)
+  const links = new Set(),
+    records = []
+  for (const el of $('p a[href^="/people/"]').toArray()) {
+    if (norm($(el).text()) === norm(input.english) && !$(el).parents('.d-sm-flex').length)
+      links.add(acl + $(el).attr('href'))
+  }
+  for (const el of $('strong > a').toArray()) {
+    const href = $(el).attr('href') || ''
+    if (!/^\/20\d\d\.[\w.-]+\/$/.test(href)) continue
+    const id = href.slice(1, -1),
+      year = Number(id.slice(0, 4))
+    if (year < input.from || year > input.to) continue
+    const authors = $(el)
+      .parent()
+      .parent()
+      .children('a[href^="/people/"]')
+      .toArray()
+      .map((e) => $(e).text().trim())
+    const title = $(el).text().trim()
+    if (!authors.some((a) => norm(a) === norm(input.english))) continue
+    records.push({ title, year, authors, doi: '10.18653/v1/' + id, url: acl + href, selected: false })
+  }
+  return { links: [...links], records }
+}
+export function institutionMatches(names, institution) {
+  const inst = fullName(institution)
+  return inst.length >= 4 && names.some((v) => fullName(v).includes(inst))
+}
+export const ordering = (order) => (a, b) =>
+  (order === 'lead' ? Number(b.lead) - Number(a.lead) : 0) ||
+  b.count - a.count ||
+  a.year - b.year ||
+  a.title.localeCompare(b.title)
+export async function discover(run, io) {
+  const i = run.input
+  const pages = [i.profile],
+    seen = new Map()
+  if (
+    norm(i.english) === 'luchen' &&
+    i.name === '陈露' &&
+    norm(i.institution) === 'shanghaijiaotonguniversity'
+  ) {
+    const lab = 'https://x-lance.sjtu.edu.cn/js/members-data.js'
+    try {
+      const text = await io.text(lab)
+      if (/陈露.{0,25}Lu Chen.{0,1350}Shanghai Jiao Tong University/s.test(text))
+        event(
+          run,
+          '消歧',
+          '实验室名录命中',
+          '上海交通大学 X-LANCE · 陈露 / Lu Chen · 另逐篇核对机构',
+          lab,
+        )
+      else problem(run, '未在实验室名录中核对到中英文姓名')
+    } catch (e) {
+      problem(run, '实验室名录不可用 · ' + e.message)
+    }
+  }
+  for (const page of pages) {
+    let data
+    try {
+      data = aclRecords(await io.text(page), i)
+    } catch (e) {
+      problem(run, '作者页缺失 ' + page + ' · ' + e.message)
+      continue
+    }
+    if (page === i.profile) {
+      const nearby = data.links.filter((link) => !pages.includes(link))
+      if (nearby.length)
+        event(
+          run,
+          '消歧',
+          '追查同名页',
+          '发现 ' + nearby.length + ' 个相同英文署名的入口，最多展开 8 个。按机构和合作者复核。',
+          page,
+        )
+      pages.push(
+        ...nearby
+          .sort((a, b) => Number(b.includes('unverified')) - Number(a.includes('unverified')))
+          .slice(0, 8),
+      )
+    }
+    for (const record of data.records) seen.set(norm(record.title), record)
+  }
+  const pool = (run.pool = [...seen.values()].sort(
+    (a, b) => b.year - a.year || a.title.localeCompare(b.title),
+  ))
+  event(
+    run,
+    '选篇',
+    '汇总发表记录',
+    pages.length + ' 个作者页 · 时间范围内 ' + pool.length + ' 个不同题名',
+  )
+  let n = 0
+  for (const w of pool) {
+    if (i.coauthor && !w.authors.some((a) => norm(a) === norm(i.coauthor))) {
+      w.reason = '缺少指定合作者'
+      continue
+    }
+    if (i.focus && !norm(w.title).includes(norm(i.focus))) {
+      w.reason = '标题未包含方向词'
+      continue
+    }
+    if (++n > 40) {
+      w.reason = '超过前 40 条核验范围'
+      continue
+    }
+    w.identityUrl = oa + w.doi
+    try {
+      const paper = await io.json(w.identityUrl)
+      const matches = paper.authorships.filter(
+        (a) =>
+          norm(a.author.display_name) === norm(i.english) || norm(a.raw_author_name) === norm(i.english),
+      )
+      const author = matches[0]
+      if (
+        matches.length !== 1 ||
+        !institutionMatches(
+          [...(author.raw_affiliation_strings || []), ...author.institutions.map((x) => x.display_name)],
+          i.institution,
+        )
+      ) {
+        w.reason = '署名或机构无法唯一确认'
+        continue
+      }
+      w.lead = Boolean(author.is_corresponding || author.author_position === 'first')
+      w.role = author.is_corresponding
+        ? '通讯作者'
+        : author.author_position === 'first'
+          ? '第一作者'
+          : '共同作者'
+      w.count = paper.cited_by_count ?? 0
+      w.authorId = author.author.id
+      w.identity =
+        i.english +
+        ' · ' +
+        i.institution +
+        ' · ' +
+        w.role +
+        (i.coauthor ? ' · 与 ' + i.coauthor + ' 共同署名' : '')
+      w.reason = w.role + '，OpenAlex 被引 ' + w.count + ' 次'
+    } catch (e) {
+      w.reason = '机构核验失败 · ' + e.message
+      problem(run, '部分发表记录无法核验 · ' + e.message)
+    }
+  }
+  const verified = pool.filter((w) => w.identity).sort(ordering(i.order))
+  if (new Set(verified.map((w) => w.authorId)).size > 1)
+    event(
+      run,
+      '消歧',
+      '发现多个作者 ID',
+      '同名与机构交叉命中，但 OpenAlex 的作者 ID 不一致。保留逐篇核验结果，不合并个人档案。',
+    )
+  for (const w of verified.slice(0, i.works)) {
+    w.selected = true
+    run.works.push({ ...w, found: 0, unique: 0, eligible: 0 })
+    event(run, '选篇', '入选代表作', w.title + ' · ' + w.reason, w.identityUrl)
+  }
+  if (!run.works.length)
+    throw Error('没有可确认归属的代表作。请核查 ACL 作者页、英文署名、机构、年份与方向词。')
+  if (run.works.length < i.works) problem(run, '可确认的代表作少于设定上限')
+}
+
+export function versions(paper, source) {
+  const result = []
+  const ids = paper.externalIds || {}
+  const aclId =
+    ids.ACL ||
+    ids.DOI?.match(/^10\.18653\/v1\/([\w.-]+)$/i)?.[1] ||
+    paper.openAccessPdf?.url?.match(/aclanthology\.org\/([\w.-]+)\.pdf/)?.[1]
+  if (aclId && /^[\w.-]+$/.test(aclId))
+    result.push({ version: 'ACL Anthology', pdf: acl + '/' + aclId + '.pdf' })
+  const arxiv =
+    ids.ArXiv ||
+    ids.DOI?.match(/^10\.48550\/arxiv\.([\d.]+)$/i)?.[1] ||
+    paper.openAccessPdf?.url?.match(/arxiv\.org\/pdf\/(\d{4}\.\d{4,5})/)?.[1]
+  if (source === 'both' && arxiv && /^\d{4}\.\d{4,5}(v\d+)?$/.test(arxiv))
+    result.push({ version: 'arXiv', pdf: 'https://arxiv.org/pdf/' + arxiv })
+  return result
+}
+export function dedup(rows, source) {
+  const index = new Map(),
+    set = new Set()
+  for (const p of rows) {
+    if (!p.title) continue
+    const ids = p.externalIds || {}
+    const keys = [
+      't:' + norm(p.title),
+      ...['DOI', 'ArXiv', 'ACL'].filter((k) => ids[k]).map((k) => k + ':' + ids[k].toLowerCase()),
+    ]
+    const related = new Set(keys.map((k) => index.get(k)).filter(Boolean))
+    let rec = { ...p, versions: versions(p, source), keys, ids: [p.paperId] }
+    for (const other of related) {
+      set.delete(other)
+      rec = {
+        ...(rec.authors?.length > other.authors?.length ? rec : other),
+        keys: [...rec.keys, ...other.keys],
+        ids: [...rec.ids, ...other.ids],
+        externalIds: { ...other.externalIds, ...rec.externalIds },
+        citationCount: Math.max(rec.citationCount || 0, other.citationCount || 0),
+        versions: [...new Map([...rec.versions, ...other.versions].map((v) => [v.pdf, v])).values()].sort(
+          (a, b) => a.version.localeCompare(b.version, 'en', { caseFirst: 'upper' }),
+        ),
+      }
+    }
+    rec.keys.forEach((k) => index.set(k, rec))
+    set.add(rec)
+  }
+  return [...set]
+}
+export async function candidates(run, w, io, match) {
+  const source = (w.source =
+    'https://api.semanticscholar.org/graph/v1/paper/DOI:' +
+    w.doi +
+    '/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&limit=500')
+  let rows = []
+  try {
+    const res = await io.json(source)
+    rows = res.data.map((x) => x.citingPaper).filter(Boolean)
+    if (res.next) problem(run, w.title + ' · 限于索引返回的前 500 条')
+  } catch (e) {
+    event(
+      run,
+      '引文',
+      '切换索引',
+      'Semantic Scholar ' + e.message + '，改查 OpenCitations，并按 DOI 补全元数据。',
+    )
+    const fallback = (w.source = 'https://api.opencitations.net/index/v2/citations/doi:' + w.doi)
+    const links = await io.json(fallback)
+    const dois = links.map((l) => l.citing.match(/doi:(10\.18653\/v1\/[\w.-]+)/i)?.[1]).filter(Boolean)
+    problem(run, '备用索引仅补查前 20 条 ACL DOI，未覆盖其余记录')
+    for (const doi of dois.slice(0, 20)) {
+      try {
+        const d = await io.json(oa + doi)
+        rows.push({
+          title: d.title,
+          year: d.publication_year,
+          citationCount: d.cited_by_count,
+          externalIds: { DOI: doi },
+          authors: d.authorships.map((a) => ({ name: a.author.display_name })),
+        })
+      } catch {}
+    }
+    if (links.length && !rows.length) throw Error('备用索引没有可补全的 ACL 记录')
+  }
+  const all = dedup(rows, run.input.source)
+  w.found = rows.length
+  w.unique = all.length
+  const eligible = all.filter(
+    (p) =>
+      p.year > w.year &&
+      p.year <= run.input.until &&
+      p.versions.length &&
+      norm(p.title) !== norm(w.title),
+  )
+  for (const p of eligible) {
+    p.people = match(p.authors || [])
+    p.overlap = (p.authors || [])
+      .filter((a) => w.authors.some((b) => norm(b) === norm(a.name)))
+      .map((a) => a.name)
+  }
+  eligible.sort(
+    (a, b) =>
+      Number(!!a.overlap.length) - Number(!!b.overlap.length) ||
+      Number(!!b.people.length) - Number(!!a.people.length) ||
+      (b.citationCount || 0) - (a.citationCount || 0),
+  )
+  w.eligible = eligible.length
+  w.candidates = eligible.map((p, j) => ({
+    title: p.title,
+    year: p.year,
+    ids: p.ids,
+    doi: p.externalIds?.DOI,
+    count: p.citationCount,
+    matched: p.people.map((x) => x.name),
+    overlap: p.overlap,
+    selected: j < run.input.limit,
+  }))
+  event(
+    run,
+    '引文',
+    '按后续被引筛选',
+    w.found +
+      ' 条记录 → ' +
+      w.unique +
+      ' 条去重 → ' +
+      w.eligible +
+      ' 条年份与来源合格 → 取 ' +
+      Math.min(run.input.limit, w.eligible) +
+      ' 篇',
+    w.source,
+  )
+  return eligible.slice(0, run.input.limit)
+}
+
+export async function affiliation(e, io) {
+  if (!e.doi) return
+  e.identityUrl = oa + e.doi
+  const data = await io.json(e.identityUrl)
+  if (norm(data.title) !== norm(e.title)) throw Error('题名与 DOI 元数据不一致')
+  for (const a of e.authors) {
+    const row = data.authorships.find(
+      (b) => norm(b.author.display_name) === norm(a.name) || norm(b.raw_author_name) === norm(a.name),
+    )
+    if (row) {
+      a.affiliations = [
+        ...new Set([
+          ...row.institutions.map((i) => i.display_name),
+          ...(row.raw_affiliation_strings || []),
+        ]),
+      ]
+      a.openalex = row.author.id
+    }
+  }
+  e.institutions = [
+    ...new Set(data.authorships.flatMap((a) => a.institutions.map((i) => i.display_name))),
+  ]
+}

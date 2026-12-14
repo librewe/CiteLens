@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+.local/
+.env*
+~$*
+*.log
+dist/
+*.docx
+*.zip

@@ -1,0 +1,414 @@
+'use strict'
+const $ = (id) => document.getElementById(id)
+const x = (v) =>
+  String(v ?? '').replace(
+    /[&<>"']/g,
+    (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+  )
+const icon = (i, s = 17) => `<i data-lucide="${i}" width="${s}" height="${s}" stroke-width="1.8"></i>`
+const draw = () => window.lucide?.createIcons()
+const statuses = {
+  running: '探索中',
+  completed: '已完成',
+  failed: '未完成',
+  partial: '部分完成',
+  cancelled: '已停止',
+  interrupted: '已中断',
+}
+const date = (v, clock = false) =>
+  new Date(v)
+    .toLocaleString('sv-SE', { timeZone: 'Asia/Shanghai' })
+    .slice(0, clock ? 16 : 10)
+    .replaceAll('-', '.')
+const link = (url, text, cls = '') =>
+  /^https?:\/\/|^\/api\//.test(url)
+    ? `<a href="${x(url)}" target="_blank" rel="noopener" class="${cls}">${text}${icon('arrow-up-right', 14)}</a>`
+    : text
+const action = (id, label, ico, cls = '') =>
+  `<button type="button" data-act="${x(id)}" class="${cls}">${ico ? icon(ico) : ''}${label}</button>`
+let index,
+  run,
+  view = 'evidence',
+  filter = '全部',
+  work = '',
+  query = '',
+  timer,
+  epoch = 0
+const dialog = $('dialog')
+let toastTimer
+function toast(msg) {
+  $('toast').textContent = msg
+  $('toast').classList.add('show')
+  clearTimeout(toastTimer)
+  toastTimer = setTimeout(() => $('toast').classList.remove('show'), 3800)
+}
+async function api(path = '', body) {
+  const r = await fetch(
+    '/api/runs' + path,
+    body
+      ? {
+          method: 'POST',
+          body: JSON.stringify(body),
+          headers: { 'Content-Type': 'application/json', 'X-Citelens': 'local' },
+        }
+      : {},
+  )
+  const data = await r.json()
+  if (!r.ok) throw Error(data.error)
+  return data
+}
+const file = (f) => '/api/runs/' + run.id + '/' + f
+function reset() {
+  view = 'evidence'
+  filter = '全部'
+  query = ''
+  work = ''
+}
+async function boot(id) {
+  clearTimeout(timer)
+  const seq = ++epoch
+  const info = await api()
+  id = info.list.find((i) => i.id === (id || location.hash.slice(1)))?.id || info.list[0]?.id
+  const item = id ? await api('/' + id) : null
+  if (seq !== epoch) return
+  index = info
+  run = item
+  if (id) history.replaceState(null, '', '#' + id)
+  render()
+  if (info.active) timer = setTimeout(() => boot(id).catch((e) => toast(e.message)), 2500)
+}
+function side() {
+  return `<div class="brand"><img src="/mark.svg" width="34" alt="">引迹<span>CiteLens</span></div>
+  ${action('new', '新建探索', 'plus', 'new primary')}
+  <div class="recents">${icon('history', 16)}探索历史 <b>${index.list.length}</b></div>
+  <div class="history">${index.list.map((i) => action('open:' + i.id, `<div><strong>${x(i.name)}<small>${x(i.focus || '学术引用')}</small></strong><span>${date(i.createdAt, true).slice(5)} · ${i.status === 'completed' ? i.total + ' 篇后续论文' : statuses[i.status]}</span></div>`, 'book-open', i.id === run?.id ? 'current' : '')).join('') || '<p>还没有探索记录</p>'}</div>
+  <div class="bottom">${action('guide', '使用说明', 'circle-help')}<div class="model"><i class="dot ${index.ready ? '' : 'off'}"></i>deepseek-flash <span>${index.ready ? '已配置' : '未配置'}</span></div></div>`
+}
+function render() {
+  $('side').innerHTML = side()
+  const current = document.activeElement?.id === 'search'
+  const caret = current ? $('search').selectionStart : 0
+  const active = run?.status === 'running'
+  const menu =
+    '<button data-act="menu" class="menu" aria-label="打开探索历史">' + icon('menu') + '</button>'
+  if (!run) {
+    $('main').innerHTML =
+      `${menu}<div class="empty"><img alt="" src="/mark.svg" width="62"><h1>追踪一篇论文，读懂一次引用。</h1>${action('new', '新建探索', 'plus', 'primary')}</div>`
+    draw()
+    return
+  }
+  const s = run.stats,
+    i = run.input
+  const tabs = [
+    ['evidence', '证据库', 'library'],
+    ['works', '代表作筛选', 'book-marked'],
+    ['trace', '探索过程', 'route'],
+  ]
+
+  const names = new Set(
+    run.evidence.flatMap((e) => e.people.filter((p) => p.confidence === 'verified').map((p) => p.name)),
+  )
+  $('main').innerHTML =
+    `<header><div>${menu}${icon('panel-left', 18)}<span>探索历史</span>${icon('chevron-right', 14)}<strong>${x(i.name)}的引用调研</strong></div>
+    <div>${active ? action('cancel', '停止探索', 'square', 'outline') : action('reuse', '沿用配置', 'copy', 'quiet')}
+    ${!active && run.status !== 'failed' ? link(file('report.html'), '调研报告', 'outline') : ''}
+    ${!active ? action('export', '导出', 'download', 'primary') : ''}</div></header>
+    <div class="wrap"><section class="intro"><div><div class="title"><h1>${x(i.name)}</h1><span class="status ${run.status}"><i class="dot"></i>${statuses[run.status]}</span></div>
+    <p>${x(i.institution === 'Shanghai Jiao Tong University' ? '上海交通大学' : i.institution)} <em></em> ${x(i.english)} <em></em> ${i.from}–${i.to} 年发表</p></div>
+    ${action('settings', date(run.createdAt, true) + ' · 调研范围', 'sliders-horizontal', 'quiet')}</section>
+    <section class="hero"><canvas id="field" aria-hidden="true"></canvas>
+      <div class="kicker">${icon('book-open', 16)}${run.works.length === 1 ? '入选代表作' : '代表作概览'}<b> / </b>${x(i.focus || '全部方向')}</div>
+      ${run.works.length === 1 ? `<h2>${link(run.works[0].url, x(run.works[0].title))}</h2>` : `<h2>${run.works.length ? run.works.length + ' 篇代表作的引用调研' : active ? '正在梳理发表记录' : '尚未确认代表作'}</h2>`}
+      <div class="meta">${run.works.length === 1 ? `${x(run.works[0].year)} · ${x(run.works[0].doi.split('/').pop().split('.')[1]?.split('-')[0].toUpperCase())} <em></em> ${x(run.works[0].role)} <em></em> ` : ''}后续文献截至 ${i.until} 年</div>
+    </section>
+    <div class="metrics">${[
+      ['检索引文', s.found, 'scan-search', 'trace'],
+      ['纳入核查', run.evidence.length, 'files', '全部'],
+      ['正向证据', s.supported, 'circle-check-big', '支持'],
+      ['已过滤', s.filtered, 'list-filter', '过滤'],
+      ['用途未知', s.unknown, 'circle-dashed', '未知'],
+    ]
+      .map(
+        ([label, count, ic, d], n) =>
+          `<button class="metric m${n}" data-act="${d === 'trace' ? 'tab:trace' : 'filter:' + d}"><span>${icon(ic, 16)}${label}</span><strong>${count}</strong></button>`,
+      )
+      .join('')}</div>
+    ${active ? `<div class="notice"><span class="dot"></span>${x(run.events.at(-1)?.detail)} · 模型调用 ${s.calls}/${i.modelBudget}</div>` : ''}
+    ${run.issues.length ? `<details class="notice" ${!run.evidence.length ? 'open' : ''}><summary>查看 ${run.issues.length} 项覆盖限制</summary>${run.issues.map((v) => `<p>${x(v)}</p>`).join('')}</details>` : ''}
+    <nav>${tabs.map(([k, label, ic]) => action('tab:' + k, label + (k === 'evidence' ? ' <small>' + run.evidence.length + '</small>' : ''), ic, k === view ? 'active' : '')).join('')}</nav>
+    ${view === 'evidence' ? evidence() : view === 'works' ? selection() : trace()}
+    <footer>每篇代表作与后续论文的组合仅计一次 · ${names.size} 位名录身份已核实 · 实质性判断以原文为准</footer></div>`
+  draw()
+  landscape()
+  if (current && $('search')) {
+    $('search').focus()
+    $('search').setSelectionRange(caret, caret)
+  }
+}
+function chips(e) {
+  return e.tags
+    .map(
+      (t) =>
+        `<span class="tag ${e.status === '支持' ? 'green' : e.status === '未知' ? 'orange' : ''}">${x(t)}</span>`,
+    )
+    .join('')
+}
+function evidence() {
+  return `<div class="tools"><div class="filters">${['全部', '支持', '过滤', '未知', '身份线索'].map((k, j) => action('filter:' + k, ['全部', '正向', '过滤', '未知', '身份线索'][j], null, filter === k ? 'selected' : '')).join('')}</div>
+    ${run.works.length > 1 ? `<select id="work"><option value="">所有代表作</option>${run.works.map((w, j) => `<option ${w.doi === work ? 'selected' : ''} value="${x(w.doi)}">${j + 1} · ${x(w.title.slice(0, 28))}</option>`).join('')}</select>` : ''}
+    <label class="search" aria-label="搜索论文或作者">${icon('search', 16)}<input id="search" type="search" placeholder="搜索论文、作者或原文" value="${x(query)}"></label></div>
+    <div id="rows">${rows()}</div>`
+}
+function rows() {
+  const list = run.evidence.filter(
+    (e) =>
+      (!work || e.target === work) &&
+      (filter === '全部' || (filter === '身份线索' ? e.people.length : e.status === filter)) &&
+      [e.id, e.title, e.reason, e.quote, ...e.tags, ...e.authors.map((a) => a.name), ...e.institutions]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
+  )
+  return list.length
+    ? `<div class="table"><div class="row heading"><span>编号</span><span>后续论文</span><span>引用性质</span><span>原文定位</span></div>
+  ${list
+    .map(
+      (
+        e,
+      ) => `<button class="row paper" data-act="detail:${e.id}"><span class="eid">${e.id}</span><span class="paperinfo"><strong>${x(e.title.replace(/\\textrm\{([^}]+)\}/g, '$1').replace(/_\{([^}]+)\}/g, ' $1'))}</strong>
+    <span class="by">${x(e.authors[0]?.name)}${e.authors.length > 1 ? ' et al.' : ''} · ${x(e.year)}${e.people.length ? ` <b>${icon('badge-check', 14)}${x(e.people[0].name)} · ${e.people[0].confidence === 'verified' ? 'ACL Fellow ' + e.people[0].year : '同名待核'}</b>` : ''}</span></span>
+    <span class="tags">${chips(e)}</span><span class="loc">${e.page ? icon('file-text', 15) + ' p. ' + e.page : '—'}</span>${icon('chevron-right', 16)}</button>`,
+    )
+    .join('')}</div>`
+    : `<div class="blank">${icon('search-x', 28)}${run.evidence.length ? '没有符合当前条件的记录' : '暂无证据记录'}${run.evidence.length ? action('clear', '重置筛选') : ''}</div>`
+}
+function selection() {
+  return `<section class="section"><h3>发表记录 · ${run.pool.length}</h3><p>${x(run.rules[0])}</p><p>${x(run.rules[1])}</p>
+  ${[...run.pool]
+    .sort((a, b) => Number(b.selected) - Number(a.selected))
+    .map(
+      (w) =>
+        `<div class="record"><span class="tag ${w.selected ? 'green' : ''}">${w.selected ? '入选' : '未入选'}</span><div>${link(w.url, x(w.title))}<p>${w.year} · ${x(w.reason)} ${w.identityUrl ? link(w.identityUrl, '核对署名') : ''}</p></div></div>`,
+    )
+    .join('')}</section>`
+}
+function trace() {
+  return `<div class="section"><h3>筛选路径</h3><div class="path">${['引文记录', '合并版本', '满足范围', '纳入核查'].map((v, j) => `<span>${v} <strong>${[run.stats.found, run.stats.unique, run.stats.eligible, run.evidence.length][j]}</strong></span>`).join(icon('arrow-right', 16))}</div>
+  ${run.rules
+    .slice(2)
+    .map((v) => `<p>${x(v)}</p>`)
+    .join('')}
+  <h3>决策与记录</h3><label><input type="checkbox" id="network"> 显示网络与缓存记录</label>
+  <div class="timeline">${run.events.map((v) => `<div class="step ${v.stage === '检索' ? 'network' : ''}"><time>${date(v.time, true).slice(-5)}</time><div><b>${x(v.action)}</b> ${link(v.url, v.url ? '来源' : '')}<p>${x(v.detail)}</p></div></div>`).join('')}</div></div>`
+}
+let resize
+function landscape() {
+  resize?.disconnect()
+  const c = $('field')
+  if (!c) return
+  function paint() {
+    const d = Math.min(2, window.devicePixelRatio || 1),
+      w = c.clientWidth,
+      h = c.clientHeight
+    c.width = w * d
+    c.height = h * d
+    const ctx = c.getContext('2d')
+    ctx.scale(d, d)
+    for (let j = 0; j < 68; j++) {
+      const v = j / 67
+      ctx.beginPath()
+      for (let k = 0; k <= 210; k++) {
+        const u = k / 210
+        const y =
+          h *
+          (0.79 +
+            0.52 * v -
+            0.62 * Math.exp(-((u - 0.56 - 0.29 * v) ** 2) / 0.028) -
+            0.26 * Math.sin(u * 6.7 - v * 3.5 + 1.1) -
+            0.21 * u)
+        ctx.lineTo(u * w, y)
+      }
+      ctx.strokeStyle = 'rgba(173,243,194,' + (0.55 - v * 0.37) + ')'
+      ctx.lineWidth = 0.72
+      ctx.stroke()
+    }
+  }
+  resize = new ResizeObserver(paint)
+  resize.observe(c)
+  paint()
+}
+function show(title, html, kind = '') {
+  dialog.className = kind
+  dialog.innerHTML = `<div class="bar"><h3>${title}</h3>${action('close', '关闭', 'x', 'icon')}</div><div class="inner">${html}</div>`
+  if (!dialog.open) dialog.showModal()
+  dialog.scrollTop = 0
+  draw()
+}
+function highlight(context, part) {
+  const j = context.indexOf(part)
+  return j < 0
+    ? x(context)
+    : x(context.slice(0, j)) + '<mark>' + x(part) + '</mark>' + x(context.slice(j + part.length))
+}
+function detail(id) {
+  const e = run.evidence.find((v) => v.id === id),
+    w = run.works.find((w) => w.doi === e.target)
+  const decisions = run.events.filter((a) => a.detail.startsWith(id + ' · ') && a.stage === '判读')
+  show(
+    '证据详情　' + id,
+    `<div class="tags">${chips(e)}</div>
+  <h2>${link(e.url, x(e.title))}</h2><p>${e.year} · ${x(e.authors.map((a) => a.name).join(', '))}</p>
+  <div class="target">${icon('corner-down-right', 16)} 引用了 ${link(w.url, x(w.title))}</div>
+  <h4>判断依据</h4><p class="reason">${x(e.reason)}</p>
+  ${
+    e.context
+      ? `<h4>原文语境 ${link(e.pdf + '#page=' + e.page, '打开 PDF · p. ' + e.page)}</h4>
+  <blockquote>${highlight(e.context, e.quote || e.marker)}</blockquote>
+  <p>${x(e.version)} · PDF 第 ${e.page} 页 · ${x(e.section)}</p>
+  <details><summary>书目匹配与其他语境</summary><p>${x(e.reference)}</p>${e.windows
+    .filter((v) => !e.context.includes(v.context))
+    .map(
+      (v) =>
+        `<blockquote>${highlight(v.context, v.marker)}</blockquote>${link(e.pdf + '#page=' + v.page, 'p. ' + v.page)}`,
+    )
+    .join('')}</details>`
+      : ''
+  }
+  <h4>署名与学术身份 ${e.identityUrl ? link(e.identityUrl, '机构来源') : ''}</h4>
+  <p>${x(e.institutions.join(' · ') || e.identityIssue || '缺少可核实的机构信息')}</p>
+  ${e.people.map((p) => `<p><strong>${x(p.name)} · ${p.confidence === 'verified' ? '已交叉核实' : '同名待核'}</strong> ${link(p.source, '名录')}<br>${x(p.detail)}${p.year > e.year ? '（入选晚于论文索引年份）' : ''}<br>${x(p.basis)}</p>`).join('') || '<p>本次名录未命中，不能据此判断作者的学术声望。</p>'}
+  ${e.overlap.length ? `<p>与代表作有同名署名 · ${x(e.overlap.join('、'))}</p>` : ''}
+  <p>共同署名不能推断个人对论文的评价。</p>
+  <details><summary>核查过程与版本</summary>${e.attempts.map((a) => `<p>${link(a.pdf, x(a.version))} · ${x(a.reason)}<br><code>${x(a.sha256)}</code></p>`).join('')}${decisions.map((a) => `<p><b>${x(a.action)}</b> · ${x(a.detail)}</p>`).join('')}</details>`,
+    'drawer',
+  )
+}
+function form(i, readonly = false) {
+  const field = (label, k, min, max) =>
+    `<label>${label}<input name="${k}" ${min !== undefined ? `type="number" required min="${min}" max="${max}"` : `maxlength="200" ${['focus', 'coauthor', 'profile'].includes(k) ? '' : 'required'}`} value="${x(i[k])}"></label>`
+  const choice = (label, k, vs) =>
+    `<label>${label}<select name="${k}">${vs.map(([value, v]) => `<option value="${value}" ${value === i[k] ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`
+  const year = new Date().getFullYear()
+  show(
+    readonly ? '调研范围' : '新建探索',
+    `<form id="setup"><fieldset ${readonly ? 'disabled' : ''}>
+    <h4>学者信息</h4><div class="grid">${field('姓名', 'name')}${field('论文英文署名', 'english')}${field('机构英文名', 'institution')}${field('共同作者（可选）', 'coauthor')}</div>
+    ${field('ACL Anthology 作者页（留空时按英文署名推断）', 'profile')}
+    <h4>筛选规则</h4><div class="grid three">${field('发表起始年', 'from', 2020, year)}${field('发表结束年', 'to', 2020, year)}${field('被引截止年', 'until', 2020, year)}</div>
+    <div class="grid">${field('标题包含（可选）', 'focus')}${choice('全文来源', 'source', [
+      ['both', 'ACL 与 arXiv'],
+      ['acl', '仅 ACL'],
+    ])}
+    ${choice('代表作排序', 'order', [
+      ['lead', '第一或通讯作者优先'],
+      ['cited', '按被引量降序'],
+    ])}${field('代表作上限', 'works', 1, 8)}</div>
+    <h4>调用预算</h4><div class="grid three">${field('每篇核查上限', 'limit', 1, 40)}${field('检索请求次数', 'httpBudget', 1, 600)}${field('模型调用次数', 'modelBudget', 0, 160)}</div>
+    </fieldset>
+    ${
+      readonly
+        ? `<p>${run.stats.http} 次检索 · ${run.stats.hits} 次缓存 · ${run.stats.calls} 次模型调用</p>${run.rules.map((s) => `<p>${x(s)}</p>`).join('')}${action('reuse', '沿用配置', 'copy', 'primary')}`
+        : `<p>${index.ready ? '公开论文题名与引文片段将发送至 DeepSeek 判读，按实际调用计费。' : '未配置密钥，只定位引文，不自动判读。'} 历史记录保存在本机。</p><p id="error"></p>
+    <button class="primary" type="submit" ${index.active ? 'disabled' : ''}>${icon('play', 16)}${index.active ? '已有任务运行中' : '开始探索'}</button>`
+    }</form>`,
+  )
+}
+document.addEventListener('submit', async (event) => {
+  event.preventDefault()
+  const form = event.target
+  const data = Object.fromEntries(new FormData(form))
+  for (const k of form.querySelectorAll('input[type=number]')) data[k.name] = Number(k.value)
+  const button = form.querySelector('[type=submit]')
+  button.disabled = true
+  try {
+    const response = await api('', data)
+    dialog.close()
+    reset()
+    await boot(response.id)
+    scrollTo(0, 0)
+  } catch (e) {
+    button.disabled = false
+    $('error').textContent = e.message
+  }
+})
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'search') {
+    query = e.target.value
+    $('rows').innerHTML = rows()
+    draw()
+  }
+  if (e.target.id === 'work') {
+    work = e.target.value
+    render()
+  }
+  if (e.target.name === 'english') e.target.form.elements.profile.value = ''
+})
+document.addEventListener('click', async (event) => {
+  if (event.target === dialog && event.clientX < dialog.getBoundingClientRect().left) dialog.close()
+  const btn = event.target.closest('[data-act]')
+  if (event.target === $('veil') || btn) document.body.classList.remove('opened')
+  if (!btn) return
+  const [op, arg] = btn.dataset.act.split(':')
+  try {
+    if (op === 'menu') document.body.classList.add('opened')
+    if (op === 'open') {
+      reset()
+      await boot(arg)
+      scrollTo(0, 0)
+    }
+    if (op === 'close') dialog.close()
+    if (op === 'new') form(index.defaults)
+    if (op === 'reuse') form(run.input)
+    if (op === 'settings') form(run.input, true)
+    if (op === 'guide')
+      show(
+        '使用说明',
+        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。发表记录以 ACL Anthology 为起点，机构由 OpenAlex 核验。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
+      )
+    if (op === 'filter') {
+      filter = arg
+      view = 'evidence'
+      if (btn.classList.contains('metric')) {
+        query = ''
+        work = ''
+      }
+      render()
+    }
+    if (op === 'clear') {
+      reset()
+      render()
+    }
+    if (op === 'tab') {
+      view = arg
+      render()
+    }
+    if (op === 'detail') detail(arg)
+    if (op === 'cancel') {
+      await api('/' + run.id + '/cancel', {})
+      toast('已请求停止，正在保存记录')
+    }
+    if (op === 'export')
+      show(
+        '导出本次探索',
+        Object.entries({
+          'report.html': '中文调研报告',
+          'input.json': '输入与配置',
+          'evidence.json': '证据表',
+          'coverage.json': '覆盖统计',
+          'process.json': '过程记录',
+          'outputs.json': '原始模型输出与提示词',
+          'run.json': '完整探索记录',
+        })
+          .map(
+            ([name, label]) =>
+              `<a class="export" download="${run.id}-${name}" href="${file(name)}">${icon('download')} ${label}<span>${name}</span></a>`,
+          )
+          .join(''),
+      )
+  } catch (err) {
+    toast(err.message)
+  }
+})
+boot().catch((e) => {
+  $('main').textContent = e.message
+})

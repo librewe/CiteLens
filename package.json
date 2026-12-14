@@ -1,0 +1,25 @@
+{
+  "name": "citelens-local",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "survey": "node src/cli.js",
+    "test": "node --test test/*.test.js",
+    "verify": "node src/verify.js",
+    "format": "prettier --write src web test examples package.json"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "lucide": "^0.577.0",
+    "pdfjs-dist": "^5.5.207"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2"
+  }
+}
