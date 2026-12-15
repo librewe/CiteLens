@@ -281,6 +281,18 @@ export async function survey(
         continue
       }
       if (!rows.length) problem(run, w.title + ' · 筛选后没有可读候选')
+      if (rows.length && typeof io.prefetch === 'function') {
+        const urls = rows.flatMap((p) => (p.versions?.[0] ? [p.versions[0].pdf] : []))
+        if (urls.length)
+          event(
+            run,
+            '核查',
+            '并行预取公开版本',
+            `${urls.length} 篇候选的首选全文并行下载（最多并发 6）；失败时仍按原流程切换备用版本。`,
+          )
+        await io.prefetch(urls, 6)
+        signal.throwIfAborted()
+      }
       await checkpoint()
       for (const p of rows) {
         signal.throwIfAborted()

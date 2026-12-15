@@ -11,7 +11,7 @@
     "start": "node src/server.js",
     "survey": "node src/cli.js",
     "eval": "node src/evaluate.js",
-    "test": "node --test --test-isolation=none test/evaluate.test.js test/flow.test.js test/identity.test.js test/openalex.test.js test/reader.test.js test/report.test.js test/web.test.js",
+    "test": "node --test --test-isolation=none test/evaluate.test.js test/flow.test.js test/identity.test.js test/openalex.test.js test/reader.test.js test/report.test.js test/transport.test.js test/web.test.js",
     "verify": "node src/verify.js",
     "format": "prettier --write src web test examples package.json"
   },

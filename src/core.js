@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readFile, writeFile, mkdir, rename, stat } from 'node:fs/promises'
+import { readFile, writeFile, mkdir, rename, stat, unlink } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 import { execFileSync } from 'node:child_process'
 
@@ -210,13 +210,32 @@ export function publicUrl(url) {
     throw Error('来源不在可访问范围内 ' + u.hostname)
   return u
 }
-export function transport(run, signal) {
-  const last = new Map()
+export function transport(run, signal, options = {}) {
+  const last = new Map(),
+    pending = new Map(),
+    failed = new Map(),
+    fetchImpl = options.fetchImpl ?? fetch,
+    cacheDir = options.cacheDir ?? '.cache',
+    maxBytes = options.maxBytes ?? 36 * 1024 * 1024
   async function get(url, kind = 'text') {
+    const key = kind + ':' + url
+    if (failed.has(key)) throw failed.get(key)
+    if (pending.has(key)) return pending.get(key)
+    const promise = load(url, kind)
+      .catch((err) => {
+        if (!signal.aborted) failed.set(key, err)
+        throw err
+      })
+      .finally(() => pending.delete(key))
+    pending.set(key, promise)
+    return promise
+  }
+  async function load(url, kind) {
     const u = publicUrl(url)
     signal.throwIfAborted()
-    const path = '.cache/' + hash(url) + (kind === 'pdf' ? '.pdf' : '.txt')
-    await mkdir('.cache', { recursive: true })
+    const path = cacheDir + '/' + hash(url) + (kind === 'pdf' ? '.pdf' : '.txt'),
+      partial = path + '.part'
+    await mkdir(cacheDir, { recursive: true })
     const parse = (b) => (kind === 'pdf' ? b : kind === 'json' ? JSON.parse(b) : b.toString())
     try {
       const { mtimeMs } = await stat(path)
@@ -227,44 +246,143 @@ export function transport(run, signal) {
         return value
       }
     } catch {}
-    for (let attempt = 0; attempt < 2; attempt++) {
+    let partialBytes = Buffer.alloc(0)
+    if (kind === 'pdf') {
+      try {
+        partialBytes = await readFile(partial)
+        if (!partialBytes.length || partialBytes.length > maxBytes) partialBytes = Buffer.alloc(0)
+      } catch {}
+    }
+    const attempts = kind === 'pdf' ? (options.pdfAttempts ?? 12) : (options.attempts ?? 2),
+      timeoutMs = kind === 'pdf' ? (options.pdfTimeout ?? 180000) : (options.requestTimeout ?? 30000),
+      pauseBase = options.retryDelay ?? (kind === 'pdf' ? 600 : 900)
+    let lastError
+    for (let attempt = 0; attempt < attempts; attempt++) {
       signal.throwIfAborted()
       if (run.stats.http >= run.input.httpBudget) throw Error('检索请求预算已用完')
-      const wait =
-        (last.get(u.hostname) || 0) + (u.hostname.includes('semanticscholar') ? 1200 : 220) - Date.now()
+      const gap = options.minGapMs ?? (u.hostname.includes('semanticscholar') ? 1200 : 220)
+      const wait = (last.get(u.hostname) || 0) + gap - Date.now()
       if (wait > 0) await delay(wait, null, { signal })
       last.set(u.hostname, Date.now())
       run.stats.http++
-      let status
+      let status,
+        retryable = true,
+        resumable = true,
+        base = partialBytes,
+        received = [],
+        receivedBytes = 0,
+        expected = 0
       try {
-        const r = await fetch(u, {
-          headers: { 'User-Agent': 'CiteLens/1.0 (academic evidence research)' },
+        const headers = { 'User-Agent': 'CiteLens/1.0 (academic evidence research)' }
+        if (kind === 'pdf' && base.length) headers.Range = 'bytes=' + base.length + '-'
+        const r = await fetchImpl(u, {
+          headers,
           redirect: 'error',
-          signal: AbortSignal.any([signal, AbortSignal.timeout(30000)]),
+          signal: AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)]),
         })
         status = r.status
-        if (!r.ok) throw Error('HTTP ' + status)
-        const chunks = []
-        let size = 0
-        for await (const chunk of r.body) {
-          size += chunk.length
-          if (size > 36 * 1024 * 1024) throw Error('超过 36 MB 解析上限')
-          chunks.push(chunk)
+        if (status === 416 && base.length) {
+          base = Buffer.alloc(0)
+          partialBytes = Buffer.alloc(0)
+          resumable = false
+          await unlink(partial).catch(() => {})
+          throw Error('分段续传范围无效')
         }
-        const data = Buffer.concat(chunks)
-        if (kind === 'pdf' && !data.subarray(0, 1024).includes('%PDF-')) throw Error('未返回 PDF')
+        if (!r.ok) {
+          retryable = status === 429 || status >= 500
+          throw Error('HTTP ' + status)
+        }
+        if (kind === 'pdf') {
+          const range = r.headers.get('content-range'),
+            total = Number(range?.match(/\/(\d+)$/)?.[1] ?? r.headers.get('content-length') ?? 0)
+          if (status === 206) {
+            if (Number(range?.match(/^bytes (\d+)-/)?.[1]) !== base.length) {
+              resumable = false
+              throw Error('分段响应起点不匹配')
+            }
+          } else if (base.length) {
+            base = Buffer.alloc(0)
+            partialBytes = Buffer.alloc(0)
+          }
+          if (total > maxBytes) {
+            retryable = false
+            resumable = false
+            throw Error('超过 36 MB 解析上限')
+          }
+          expected = total
+        }
+        for await (const chunk of r.body) {
+          const bytes = Buffer.from(chunk)
+          receivedBytes += bytes.length
+          if (base.length + receivedBytes > maxBytes) {
+            retryable = false
+            resumable = false
+            throw Error('超过 36 MB 解析上限')
+          }
+          received.push(bytes)
+        }
+        const data = kind === 'pdf' ? Buffer.concat([base, ...received]) : Buffer.concat(received)
+        if (kind === 'pdf') {
+          if (expected && data.length !== expected)
+            throw Error('下载不完整 ' + data.length + '/' + expected)
+          if (!data.subarray(0, 1024).includes('%PDF-')) {
+            retryable = false
+            resumable = false
+            throw Error('未返回 PDF')
+          }
+          await atomic(path, data)
+          await unlink(partial).catch(() => {})
+        } else await atomic(path, data)
         const value = parse(data)
-        await atomic(path, data)
-        event(run, '检索', '读取来源', u.hostname + ' · ' + Math.ceil(size / 1024) + ' KB', url)
+        event(run, '检索', '读取来源', u.hostname + ' · ' + Math.ceil(data.length / 1024) + ' KB', url)
         return value
       } catch (e) {
         signal.throwIfAborted()
-        const retry = !attempt && (!status || status === 429 || status >= 500)
-        event(run, '检索', retry ? '稍后重试' : '读取失败', u.hostname + ' · ' + e.message, url)
+        lastError = e
+        if (kind === 'pdf') {
+          if (resumable && base.length + receivedBytes > 0) {
+            partialBytes = Buffer.concat([base, ...received])
+            await writeFile(partial, partialBytes)
+          } else if (!resumable) await unlink(partial).catch(() => {})
+        }
+        const retry = attempt < attempts - 1 && retryable
+        event(
+          run,
+          '检索',
+          retry ? '稍后重试' : '读取失败',
+          u.hostname +
+            ' · ' +
+            e.message +
+            (kind === 'pdf' && partialBytes.length
+              ? '（已保留 ' + partialBytes.length + ' 字节续传进度）'
+              : ''),
+          url,
+        )
         if (!retry) throw e
-        await delay(status === 429 ? 3200 : 900, null, { signal })
+        await delay(status === 429 ? 3200 * 2 ** attempt : pauseBase * 2 ** attempt, null, { signal })
       }
     }
+    throw lastError ?? Error('读取失败')
   }
-  return { text: (url) => get(url), json: (url) => get(url, 'json'), pdf: (url) => get(url, 'pdf') }
+  async function prefetch(urls, concurrency = 6) {
+    const list = [...new Set(urls)]
+    let cursor = 0
+    async function worker() {
+      while (cursor < list.length) {
+        const url = list[cursor++]
+        try {
+          await get(url, 'pdf')
+        } catch (err) {
+          if (signal.aborted) throw err
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Math.min(concurrency, list.length) }, worker))
+  }
+  return {
+    text: (url) => get(url),
+    json: (url) => get(url, 'json'),
+    pdf: (url) => get(url, 'pdf'),
+    prefetch,
+  }
 }
