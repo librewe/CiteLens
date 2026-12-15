@@ -77,10 +77,11 @@ test('证据回查检查区分已判定与弃权，并检查指纹和标签互�
   assert.deepEqual(bad.failures, ['E01'])
 })
 
-test('三轮真实运行的可复现指标、成本与回查率', () => {
+test('四轮真实运行的可复现指标、成本与回查率', () => {
   const r1 = experiment('r1'),
     r2 = experiment('r2'),
-    r3 = experiment('r3')
+    r3 = experiment('r3'),
+    r4 = experiment('r4')
   near(r1.metrics.coverage, 0.375)
   near(r1.metrics.endToEndAccuracy, 0.375)
   assert.equal(r1.metrics.selectiveAccuracy, 1)
@@ -94,13 +95,20 @@ test('三轮真实运行的可复现指标、成本与回查率', () => {
   assert.equal(r3.metrics.selectiveAccuracy, 1)
   assert.equal(r3.metrics.falseFilters, 0)
   assert.deepEqual(r3.retrievalFailures, ['E05'])
-  for (const item of [r1, r2, r3]) assert.equal(item.trace.rate, 1)
+  near(r4.metrics.coverage, 0.75)
+  near(r4.metrics.endToEndAccuracy, 0.75)
+  assert.equal(r4.metrics.selectiveAccuracy, 1)
+  near(r4.metrics.macroF1, 0.8333)
+  assert.equal(r4.metrics.falseFilters, 0)
+  assert.deepEqual(r4.retrievalFailures, [])
+  for (const item of [r1, r2, r3, r4]) assert.equal(item.trace.rate, 1)
   assert.equal(r1.trace.decided, 3)
   assert.equal(r2.trace.decided, 8)
   assert.equal(r3.trace.decided, 6)
+  assert.equal(r4.trace.decided, 6)
   assert.deepEqual(
-    [r1.usage.tokens.total, r2.usage.tokens.total, r3.usage.tokens.total],
-    [6660, 7849, 11674],
+    [r1.usage.tokens.total, r2.usage.tokens.total, r3.usage.tokens.total, r4.usage.tokens.total],
+    [6660, 7849, 11674, 12401],
   )
   assert.equal(result.sample.cases, 8)
   assert.equal(result.sample.support, 4)
@@ -133,8 +141,44 @@ test('离线消融：扩读修正漏判，结果表守卫以覆盖换过滤精�
     guard.differences.map((entry) => [entry.id, entry.off.status, entry.full.status]),
     [['E08', '过滤', '未知']],
   )
+  const expansionR4 = ablation('r4-expansion-off')
+  near(expansionR4.metrics.endToEndAccuracy, 0.625)
+  near(expansionR4.metrics.coverage, 0.625)
+  assert.deepEqual(
+    expansionR4.differences.map((entry) => entry.id),
+    ['E04'],
+  )
+  const guardR4 = ablation('r4-guard-off')
+  near(guardR4.metrics.perClass.过滤.precision, 0.8)
+  near(guardR4.metrics.endToEndAccuracy, 0.75)
+  near(guardR4.metrics.coverage, 0.875)
+  assert.deepEqual(
+    guardR4.differences.map((entry) => [entry.id, entry.off.status, entry.full.status]),
+    [['E08', '过滤', '未知']],
+  )
   near(experiment('r2').highConfidence.endToEndAccuracy, 1)
   near(experiment('r3').commonRetrievable.endToEndAccuracy, 6 / 7)
+})
+
+test('同配置重试：E05 恢复、E01 弃权，整体准确率不变但逐条错误互换', () => {
+  const retry = result.repeatability,
+    r4 = experiment('r4')
+  assert.equal(retry.baseline, 'r3')
+  assert.equal(retry.retry, 'r4')
+  assert.deepEqual(
+    retry.changed.map((entry) => [entry.id, entry.gold, entry.off.status, entry.full.status]),
+    [
+      ['E01', '支持', '支持', '未知'],
+      ['E05', '过滤', '未知', '过滤'],
+    ],
+  )
+  assert.equal(retry.deltas.coverage, 0)
+  assert.equal(retry.deltas.endToEndAccuracy, 0)
+  assert.equal(retry.deltas.selectiveAccuracy, 0)
+  assert.ok(retry.deltas.macroF1 < 0)
+  near(experiment('r3').commonRetrievable.endToEndAccuracy, 6 / 7)
+  near(r4.commonRetrievable.endToEndAccuracy, 5 / 7)
+  near(r4.highConfidence.endToEndAccuracy, 6 / 7)
 })
 
 test('已提交的自动结果和 Markdown 与当前数据完全一致', async () => {

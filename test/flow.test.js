@@ -184,11 +184,14 @@ test('评估结果表的数据集清单不能直接按背景过滤，扩读确�
 })
 test('归档中报告、短引、引文位置、统计与模型记录一致', async () => {
   const list = (await history()).filter((item) =>
-    ['20261214020543-5a6fff08', '20261214020845-f34fe8e9', '20261214145706-0251f7dd'].includes(
-      item.run.id,
-    ),
+    [
+      '20261214020543-5a6fff08',
+      '20261214020845-f34fe8e9',
+      '20261214145706-0251f7dd',
+      '20261215104931-3edcb877',
+    ].includes(item.run.id),
   )
-  assert.ok(list.length >= 3)
+  assert.ok(list.length >= 4)
   for (const { root, run } of list) {
     const read = (name) => readFile(root + '/' + run.id + '/' + name, 'utf8')
     const html = load(await read('report.html'))

@@ -20,9 +20,15 @@ export const experiments = [
   },
   {
     id: 'r3',
-    label: '当前版 · 结果表守卫与身份修复',
+    label: '当前版 · 首次运行（E05 超时）',
     runId: '20261214145706-0251f7dd',
-    note: '最新真实运行；新增结果表守卫，身份修复生效。E05 本次 PDF 超时，属于基础设施失败。',
+    note: '新增结果表守卫，身份修复生效。E05 本次 PDF 超时，属于基础设施失败。',
+  },
+  {
+    id: 'r4',
+    label: '当前版 · 网络恢复后重跑',
+    runId: '20261215104931-3edcb877',
+    note: '同代码同配置重试；E05 的 PDF 获取成功并正确过滤，E01 两次模型返回均为 expand，记为未知。',
   },
 ]
 
@@ -300,7 +306,8 @@ export async function buildEvaluation({ root = rootDir } = {}) {
   }
 
   const r2 = prepared.find((item) => item.id === 'r2'),
-    r3 = prepared.find((item) => item.id === 'r3')
+    r3 = prepared.find((item) => item.id === 'r3'),
+    r4 = prepared.find((item) => item.id === 'r4')
   const variants = [
     {
       id: 'r2-expansion-off',
@@ -327,6 +334,23 @@ export async function buildEvaluation({ root = rootDir } = {}) {
         '忽略结果表守卫，取每条证据首个可接受的原始 decide；保留已记录的扩读与版本切换。不调用模型。',
       predictions: predictionsIgnoringGuard(gold.cases, r3._logs),
     },
+    {
+      id: 'r4-expansion-off',
+      label: '重跑版 · 关闭首轮后的扩读',
+      baseExperiment: 'r4',
+      module: '上下文扩读',
+      counterfactual: '仅保留每条证据的首个原始模型响应；不调用模型。',
+      predictions: predictionsWithoutExpansion(gold.cases, r4._logs),
+    },
+    {
+      id: 'r4-guard-off',
+      label: '重跑版 · 忽略结果表过滤守卫',
+      baseExperiment: 'r4',
+      module: '结果表过滤守卫',
+      counterfactual:
+        '忽略结果表守卫，取每条证据首个可接受的原始 decide；保留已记录的扩读与版本切换。不调用模型。',
+      predictions: predictionsIgnoringGuard(gold.cases, r4._logs),
+    },
   ]
   const ablations = variants.map((variant) => {
     const baseline = prepared.find((item) => item.id === variant.baseExperiment)
@@ -337,11 +361,23 @@ export async function buildEvaluation({ root = rootDir } = {}) {
       differences: difference(full[variant.baseExperiment], variant.predictions, gold.cases),
     }
   })
+  const repeatability = {
+    baseline: 'r3',
+    retry: 'r4',
+    changed: difference(full.r4, full.r3, gold.cases),
+    deltas: {
+      coverage: round(r4.metrics.coverage - r3.metrics.coverage),
+      endToEndAccuracy: round(r4.metrics.endToEndAccuracy - r3.metrics.endToEndAccuracy),
+      selectiveAccuracy: round(r4.metrics.selectiveAccuracy - r3.metrics.selectiveAccuracy),
+      macroF1: round(r4.metrics.macroF1 - r3.metrics.macroF1),
+    },
+    note: '相同代码与默认配置的两次真实运行；E05 网络恢复，E01 模型本次两次均未决定。整体准确率相同，但逐条错误互换，说明单次结果存在运行波动。',
+  }
 
   return {
     schemaVersion: 1,
     method:
-      'evals/gold.json 的单评审参考标签对照 runs/ 中三轮真实输出；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。',
+      'evals/gold.json 的单评审参考标签对照 runs/ 中四轮真实输出；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。',
     sample: {
       cases: gold.cases.length,
       support: gold.cases.filter((item) => item.gold.status === '支持').length,
@@ -360,6 +396,7 @@ export async function buildEvaluation({ root = rootDir } = {}) {
     })),
     experiments: prepared.map(({ _run, _logs, ...item }) => item),
     ablations: ablations.map(({ predictions, ...item }) => item),
+    repeatability,
   }
 }
 
@@ -418,8 +455,29 @@ export function renderMarkdown(result) {
       `| ${item.label} | ${pct(item.highConfidence.coverage)} | ${pct(item.highConfidence.endToEndAccuracy)} | ${pct(item.commonRetrievable.coverage)} | ${pct(item.commonRetrievable.endToEndAccuracy)} |`,
     )
 
+  const beforeRepeat = result.experiments.find((item) => item.id === result.repeatability.baseline)
+  const afterRepeat = result.experiments.find((item) => item.id === result.repeatability.retry)
   lines.push(
     '',
+    '### 同配置重试：网络恢复与模型波动',
+    '',
+    '| 实验 | 已判定/总数 | 覆盖率 | 端到端准确率 | 覆盖内准确率 | 宏平均 F1 | 假支持 | 假过滤 |',
+    '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+  )
+  for (const item of [beforeRepeat, afterRepeat]) {
+    const m = item.metrics
+    lines.push(
+      `| ${item.label} | ${m.decided}/${m.total} | ${pct(m.coverage)} | ${pct(m.endToEndAccuracy)} | ${pct(m.selectiveAccuracy)} | ${m.macroF1.toFixed(3)} | ${m.falseSupports} | ${m.falseFilters} |`,
+    )
+  }
+  lines.push('', '| 条目 | 参考标签 | 首次运行 | 重跑 | 变化 |', '| --- | --- | --- | --- | --- |')
+  for (const entry of result.repeatability.changed)
+    lines.push(
+      `| ${entry.id} | ${entry.gold} | ${predictionText(entry.off)} | ${predictionText(entry.full)} | ${entry.off.status}→${entry.full.status} |`,
+    )
+  lines.push('', `> ${result.repeatability.note}`, '')
+
+  lines.push(
     '## 3. 逐条结果',
     '',
     '| 编号 | 参考标签 | 置信度 | ' + result.experiments.map((item) => item.label).join(' | ') + ' |',
@@ -481,7 +539,7 @@ export function renderMarkdown(result) {
   }
   lines.push(
     '',
-    '> 三轮运行并非严格控制变量的重复实验；历史提示词、模型输出波动、网络失败与不同缓存状态都可能影响结果。详见 `docs/EVALUATION.md`。',
+    '> 四轮运行并非严格控制变量的重复实验；历史提示词、模型输出波动、网络失败与不同缓存状态都可能影响结果。详见 `docs/EVALUATION.md`。',
     '',
   )
   return lines.join('\n')
