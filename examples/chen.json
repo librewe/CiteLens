@@ -8,10 +8,10 @@
   "from": 2021,
   "to": 2023,
   "until": 2025,
-  "works": 3,
+  "works": 6,
   "limit": 8,
   "order": "lead",
   "source": "both",
-  "httpBudget": 260,
-  "modelBudget": 60
+  "httpBudget": 520,
+  "modelBudget": 140
 }
