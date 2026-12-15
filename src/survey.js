@@ -120,6 +120,24 @@ export function lockRepresentativeWorks(run) {
   )
   return [...run.works]
 }
+/** Prefer a fresh cached PDF over re-downloading the first listed version. */
+export async function preferCachedVersions(rows, io) {
+  if (typeof io?.isCached !== 'function') return rows
+  for (const paper of rows) {
+    const versions = paper.versions ?? []
+    if (versions.length < 2) continue
+    const cached = await Promise.all(versions.map((version) => io.isCached(version.pdf)))
+    if (!cached.some(Boolean)) continue
+    paper.versions = versions
+      .map((version, index) => ({ version, index }))
+      .sort(
+        (left, right) =>
+          Number(cached[right.index]) - Number(cached[left.index]) || left.index - right.index,
+      )
+      .map(({ version }) => version)
+  }
+  return rows
+}
 async function investigate(run, w, p, registry, io, key, signal) {
   const id = 'E' + String(run.evidence.length + 1).padStart(2, '0')
   const doi = p.externalIds?.DOI || (p.externalIds?.ArXiv ? '10.48550/arXiv.' + p.externalIds.ArXiv : '')
@@ -281,6 +299,7 @@ export async function survey(
         continue
       }
       if (!rows.length) problem(run, w.title + ' · 筛选后没有可读候选')
+      await preferCachedVersions(rows, io)
       if (rows.length && typeof io.prefetch === 'function') {
         const urls = rows.flatMap((p) => (p.versions?.[0] ? [p.versions[0].pdf] : []))
         if (urls.length)
@@ -288,7 +307,7 @@ export async function survey(
             run,
             '核查',
             '并行预取公开版本',
-            `${urls.length} 篇候选的首选全文并行下载（最多并发 6）；失败时仍按原流程切换备用版本。`,
+            `${urls.length} 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。`,
           )
         await io.prefetch(urls, 6)
         signal.throwIfAborted()

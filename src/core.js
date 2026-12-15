@@ -379,10 +379,21 @@ export function transport(run, signal, options = {}) {
     }
     await Promise.all(Array.from({ length: Math.min(concurrency, list.length) }, worker))
   }
+  async function isCached(url, kind = 'pdf') {
+    try {
+      const info = await stat(cacheDir + '/' + hash(url) + (kind === 'pdf' ? '.pdf' : '.txt'))
+      return (
+        info.isFile() && info.size > 0 && Date.now() - info.mtimeMs < (kind === 'pdf' ? 30 : 3) * 86400000
+      )
+    } catch {
+      return false
+    }
+  }
   return {
     text: (url) => get(url),
     json: (url) => get(url, 'json'),
     pdf: (url) => get(url, 'pdf'),
     prefetch,
+    isCached,
   }
 }

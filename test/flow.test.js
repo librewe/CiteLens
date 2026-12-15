@@ -3,7 +3,13 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { load } from 'cheerio'
 import { validate, publicUrl, counts } from '../src/core.js'
-import { newRun, history, sameTitle, lockRepresentativeWorks } from '../src/survey.js'
+import {
+  newRun,
+  history,
+  sameTitle,
+  lockRepresentativeWorks,
+  preferCachedVersions,
+} from '../src/survey.js'
 import { candidates, dedup, discover, versions } from '../src/sources.js'
 import { matchFellows, parseFellows } from '../src/fellows.js'
 import { judge, verifyDecision } from '../src/agent.js'
@@ -38,6 +44,30 @@ test('先锁定至少两篇代表作，后续逐篇分析不再中途替换', ()
   assert.equal(
     one.events.some((item) => item.action === '代表作筛选完成'),
     false,
+  )
+})
+test('同一后续论文多个版本时优先复用仍新鲜的缓存版本', async () => {
+  const rows = [
+    {
+      versions: [
+        { version: 'ACL Anthology', pdf: 'https://aclanthology.org/a.pdf' },
+        { version: 'arXiv', pdf: 'https://arxiv.org/pdf/2401.00001' },
+      ],
+    },
+    { versions: [{ version: 'ACL Anthology', pdf: 'https://aclanthology.org/b.pdf' }] },
+  ]
+  await preferCachedVersions(rows, {
+    isCached: async (url) => url.endsWith('2401.00001'),
+  })
+  assert.deepEqual(
+    rows[0].versions.map((version) => version.version),
+    ['arXiv', 'ACL Anthology'],
+  )
+  const noCache = [{ versions: [...rows[0].versions] }]
+  await preferCachedVersions(noCache, { isCached: async () => false })
+  assert.deepEqual(
+    noCache[0].versions.map((version) => version.version),
+    ['arXiv', 'ACL Anthology'],
   )
 })
 test('按英文署名和机构核对，排除同名错误机构', async () => {

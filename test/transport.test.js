@@ -72,6 +72,8 @@ test('PDF 请求被总超时中断后保留已下载字节，下一次同一下�
     assert.equal(r.stats.http, 2)
     assert.deepEqual(await readFile(join(cacheDir, hash(url) + '.pdf')), pdf)
     await assert.rejects(stat(join(cacheDir, hash(url) + '.pdf.part')))
+    assert.equal(await io.isCached(url), true)
+    assert.equal(await io.isCached('https://arxiv.org/pdf/2401.09999'), false)
     assert.ok(r.events.some((event) => /保留 \d+ 字节续传进度/.test(event.detail)))
     assert.ok(r.events.some((event) => event.action === '读取来源' && event.url === url))
   } finally {
