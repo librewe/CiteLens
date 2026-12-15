@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { titleKey } from './core.js'
 
 export const positiveLabels = ['方法采用', '工作扩展', '数据复用', '正面评价']
 export const negativeLabels = ['基线比较', '背景提及', '局限讨论']
@@ -30,6 +31,20 @@ export const experiments = [
     runId: '20261215104931-3edcb877',
     note: '同代码同配置重试；E05 的 PDF 获取成功并正确过滤，E01 两次模型返回均为 expand，记为未知。',
   },
+  {
+    id: 'r5',
+    label: '六篇 · 网络受限首次（仅 WebSRC 子集）',
+    runId: '20261215115944-bef7047a',
+    alignGoldByTitle: true,
+    note: '整轮 6 篇 48 条证据；配对准确率只用其中 WebSRC 的 8 条（E17–E24 按题名对齐金标），整轮有 23 条网络超时未知。',
+  },
+  {
+    id: 'r6',
+    label: '六篇 · 续传修复重跑（仅 WebSRC 子集）',
+    runId: '20261215132642-8960c28e',
+    alignGoldByTitle: true,
+    note: '整轮 6 篇 48 条证据；配对准确率只用其中 WebSRC 的 8 条（E17–E24 按题名对齐金标），整轮网络超时为 0。',
+  },
 ]
 
 const rootDir = fileURLToPath(new URL('..', import.meta.url))
@@ -57,6 +72,16 @@ function retrievalFailure(evidence) {
     attempts.length > 0 &&
     attempts.every((attempt) => /^版本获取或解析失败/.test(String(attempt.reason ?? '')))
   )
+}
+function networkTimeoutEvidence(rows) {
+  return rows
+    .filter(
+      (evidence) =>
+        evidence.status === '未知' &&
+        (evidence.attempts ?? []).length > 0 &&
+        evidence.attempts.every((attempt) => /timeout|超时/i.test(String(attempt.reason ?? ''))),
+    )
+    .map((evidence) => evidence.id)
 }
 
 export function predictionFromEvidence(evidence) {
@@ -260,9 +285,22 @@ export async function buildEvaluation({ root = rootDir } = {}) {
   const loaded = await Promise.all(experiments.map((definition) => loadExperiment(definition, root)))
   const full = {}
   const prepared = loaded.map(({ definition, run, logs }) => {
-    const predictions = Object.fromEntries(
-      run.evidence.map((item) => [item.id, predictionFromEvidence(item)]),
-    )
+    let evaluationRows = run.evidence,
+      predictions
+    if (definition.alignGoldByTitle) {
+      predictions = {}
+      evaluationRows = gold.cases.map((goldCase) => {
+        const matches = run.evidence.filter((item) => titleKey(item.title) === titleKey(goldCase.title))
+        if (matches.length !== 1)
+          throw Error(definition.runId + ' · 金标题名未唯一对齐：' + goldCase.id + ' / ' + matches.length)
+        predictions[goldCase.id] = predictionFromEvidence(matches[0])
+        return matches[0]
+      })
+    } else {
+      predictions = Object.fromEntries(
+        run.evidence.map((item) => [item.id, predictionFromEvidence(item)]),
+      )
+    }
     full[definition.id] = predictions
     const failed = Object.entries(predictions)
       .filter(([, value]) => value.retrievalFailure)
@@ -272,9 +310,38 @@ export async function buildEvaluation({ root = rootDir } = {}) {
       label: definition.label,
       note: definition.note,
       runId: definition.runId,
+      evaluationScope: definition.alignGoldByTitle
+        ? 'WebSRC 子集：8 条（按题名对齐整轮 E17–E24）'
+        : 'WebSRC 8 条证据',
       predictions,
       retrievalFailures: failed,
-      trace: auditTrace(run.evidence),
+      trace: auditTrace(evaluationRows),
+      fullRun: {
+        works: run.works.length,
+        evidence: run.evidence.length,
+        status: run.status,
+        counts: {
+          supported: run.evidence.filter((item) => item.status === '支持').length,
+          filtered: run.evidence.filter((item) => item.status === '过滤').length,
+          unknown: run.evidence.filter((item) => item.status === '未知').length,
+        },
+        networkTimeoutEvidence: networkTimeoutEvidence(run.evidence),
+        perWork: run.works.map((work) => {
+          const rows = run.evidence.filter((item) => item.target === work.doi)
+          return {
+            title: work.title,
+            year: work.year,
+            found: work.found,
+            unique: work.unique,
+            eligible: work.eligible,
+            evidence: rows.length,
+            supported: rows.filter((item) => item.status === '支持').length,
+            filtered: rows.filter((item) => item.status === '过滤').length,
+            unknown: rows.filter((item) => item.status === '未知').length,
+            networkTimeouts: networkTimeoutEvidence(rows).length,
+          }
+        }),
+      },
       usage: {
         calls: run.stats.calls,
         http: run.stats.http,
@@ -377,7 +444,7 @@ export async function buildEvaluation({ root = rootDir } = {}) {
   return {
     schemaVersion: 1,
     method:
-      'evals/gold.json 的单评审参考标签对照 runs/ 中四轮真实输出；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。',
+      'evals/gold.json 的单评审参考标签对照 runs/ 中四轮 WebSRC 单篇运行，以及两轮六篇代表作运行中按题名对齐的 WebSRC 子集；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。',
     sample: {
       cases: gold.cases.length,
       support: gold.cases.filter((item) => item.gold.status === '支持').length,
@@ -417,6 +484,7 @@ export function renderMarkdown(result) {
     `- 配对样本：${result.sample.cases} 篇后续引用文献；参考标签为支持 ${result.sample.support} 条、过滤 ${result.sample.filter} 条。`,
     `- 高置信度子集：${result.sample.highConfidence} 条，排除中等置信度的 E08。`,
     `- 共同可评集：${result.sample.commonRetrievable} 条，排除在某一轮因 PDF/解析失败的条目：${result.sample.excludedFromCommon.join('、') || '无'}。`,
+    '- 前四轮是 WebSRC 单篇运行；后两轮是六篇代表作运行，准确率只用其中按题名对齐的 WebSRC 8 条证据（原编号 E17–E24）参与，其余五篇没有金标、不计入准确率。后两轮的模型调用/总 token 是整轮六篇成本，不能当作单篇成本比较。',
     '- “未知”是系统弃权，不是金标类别。端到端准确率把弃权记为未答对；覆盖内准确率只统计实际给出了支持/过滤的条目。',
     '',
     '## 2. 主结果',
@@ -477,7 +545,39 @@ export function renderMarkdown(result) {
     )
   lines.push('', `> ${result.repeatability.note}`, '')
 
+  const multi = result.experiments.filter((item) => item.fullRun?.works > 1)
+  if (multi.length) {
+    lines.push(
+      '### 六篇代表作的整轮运行对照（非全部金标）',
+      '',
+      '整轮支持/过滤是系统输出，只有 WebSRC 的 8 条有上述配对金标；其余五篇没有人工参考标签，不能把整轮“支持/过滤”都当成已验证的正确判断。这里用于展示覆盖、网络失败与成本变化。',
+      '',
+      '| 实验 | 代表作 | 全部证据 | 支持 | 过滤 | 未知 | 其中网络超时未知 | 模型调用 | HTTP 请求 | 缓存命中 | 总 token |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+    )
+    for (const item of multi) {
+      const run = item.fullRun,
+        usage = item.usage
+      lines.push(
+        `| ${item.label} | ${run.works} | ${run.evidence} | ${run.counts.supported} | ${run.counts.filtered} | ${run.counts.unknown} | ${run.networkTimeoutEvidence.length} | ${usage.calls}/${usage.modelBudget} | ${usage.http}/${usage.httpBudget} | ${usage.cacheHits} | ${usage.tokens.total} |`,
+      )
+    }
+    const latest = multi.at(-1)
+    lines.push(
+      '',
+      '#### 最新运行的逐篇覆盖（整轮六篇系统输出）',
+      '',
+      '| 代表作 | 合格候选 | 证据 | 支持 | 过滤 | 未知 | 其中网络超时未知 |',
+      '| --- | ---: | ---: | ---: | ---: | ---: | ---: |',
+    )
+    for (const work of latest.fullRun.perWork)
+      lines.push(
+        `| ${work.title.replaceAll('|', '\\|')} | ${work.eligible} | ${work.evidence} | ${work.supported} | ${work.filtered} | ${work.unknown} | ${work.networkTimeouts} |`,
+      )
+  }
+
   lines.push(
+    '',
     '## 3. 逐条结果',
     '',
     '| 编号 | 参考标签 | 置信度 | ' + result.experiments.map((item) => item.label).join(' | ') + ' |',

@@ -181,6 +181,38 @@ test('同配置重试：E05 恢复、E01 弃权，整体准确率不变但逐条
   near(r4.highConfidence.endToEndAccuracy, 6 / 7)
 })
 
+test('两轮六篇运行按题名对齐 WebSRC 子集，并报告整轮覆盖改善', () => {
+  const r5 = experiment('r5'),
+    r6 = experiment('r6')
+  assert.equal(result.experiments.length, 6)
+  assert.equal(r5.fullRun.works, 6)
+  assert.equal(r5.fullRun.evidence, 48)
+  assert.deepEqual(r5.fullRun.counts, { supported: 3, filtered: 20, unknown: 25 })
+  assert.equal(r5.fullRun.networkTimeoutEvidence.length, 23)
+  assert.equal(r6.fullRun.networkTimeoutEvidence.length, 0)
+  assert.deepEqual(r6.fullRun.counts, { supported: 5, filtered: 36, unknown: 7 })
+  near(r5.metrics.endToEndAccuracy, 0.75)
+  near(r5.metrics.macroF1, 0.8334)
+  assert.equal(r5.trace.decided, 6)
+  near(r6.metrics.endToEndAccuracy, 0.875)
+  near(r6.metrics.selectiveAccuracy, 1)
+  near(r6.metrics.macroF1, 0.9286)
+  assert.equal(r6.trace.decided, 7)
+  assert.equal(r6.trace.complete, 7)
+  assert.equal(r5.predictions.E01.status, '未知')
+  assert.equal(r6.predictions.E01.status, '支持')
+  assert.equal(r6.predictions.E08.status, '未知')
+  assert.equal(r5.usage.tokens.total, 28918)
+  assert.equal(r6.usage.tokens.total, 49678)
+  assert.equal(r6.fullRun.perWork.length, 6)
+  assert.equal(
+    r6.fullRun.perWork.reduce((n, work) => n + work.evidence, 0),
+    48,
+  )
+  near(r6.highConfidence.endToEndAccuracy, 1)
+  near(r6.commonRetrievable.endToEndAccuracy, 6 / 7)
+})
+
 test('已提交的自动结果和 Markdown 与当前数据完全一致', async () => {
   const saved = JSON.parse(await readFile('evals/results.json', 'utf8'))
   const markdown = (await readFile('evals/RESULTS.md', 'utf8')).replace(/\r\n/g, '\n')

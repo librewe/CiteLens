@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "method": "evals/gold.json 的单评审参考标签对照 runs/ 中四轮真实输出；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。",
+  "method": "evals/gold.json 的单评审参考标签对照 runs/ 中四轮 WebSRC 单篇运行，以及两轮六篇代表作运行中按题名对齐的 WebSRC 子集；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。",
   "sample": {
     "cases": 8,
     "support": 4,
@@ -92,6 +92,7 @@
       "label": "第一轮 · 初始提示词",
       "note": "首轮模型返回 stop 时直接记未知，归档实际结果。",
       "runId": "20261214020543-5a6fff08",
+      "evaluationScope": "WebSRC 8 条证据",
       "predictions": {
         "E01": {
           "status": "支持",
@@ -166,6 +167,31 @@
           "labelSchema": 3
         },
         "failures": []
+      },
+      "fullRun": {
+        "works": 1,
+        "evidence": 8,
+        "status": "completed",
+        "counts": {
+          "supported": 3,
+          "filtered": 0,
+          "unknown": 5
+        },
+        "networkTimeoutEvidence": [],
+        "perWork": [
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 3,
+            "filtered": 0,
+            "unknown": 5,
+            "networkTimeouts": 0
+          }
+        ]
       },
       "usage": {
         "calls": 8,
@@ -301,6 +327,7 @@
       "label": "第二轮 · 修订提示词并扩读",
       "note": "修订提示词并允许首轮 stop/expand 后扩读；尚无结果表守卫。",
       "runId": "20261214020845-f34fe8e9",
+      "evaluationScope": "WebSRC 8 条证据",
       "predictions": {
         "E01": {
           "status": "支持",
@@ -375,6 +402,31 @@
           "labelSchema": 8
         },
         "failures": []
+      },
+      "fullRun": {
+        "works": 1,
+        "evidence": 8,
+        "status": "completed",
+        "counts": {
+          "supported": 3,
+          "filtered": 5,
+          "unknown": 0
+        },
+        "networkTimeoutEvidence": [],
+        "perWork": [
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 3,
+            "filtered": 5,
+            "unknown": 0,
+            "networkTimeouts": 0
+          }
+        ]
       },
       "usage": {
         "calls": 9,
@@ -510,6 +562,7 @@
       "label": "当前版 · 首次运行（E05 超时）",
       "note": "新增结果表守卫，身份修复生效。E05 本次 PDF 超时，属于基础设施失败。",
       "runId": "20261214145706-0251f7dd",
+      "evaluationScope": "WebSRC 8 条证据",
       "predictions": {
         "E01": {
           "status": "支持",
@@ -586,6 +639,33 @@
           "labelSchema": 6
         },
         "failures": []
+      },
+      "fullRun": {
+        "works": 1,
+        "evidence": 8,
+        "status": "completed",
+        "counts": {
+          "supported": 3,
+          "filtered": 3,
+          "unknown": 2
+        },
+        "networkTimeoutEvidence": [
+          "E05"
+        ],
+        "perWork": [
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 3,
+            "filtered": 3,
+            "unknown": 2,
+            "networkTimeouts": 1
+          }
+        ]
       },
       "usage": {
         "calls": 12,
@@ -721,6 +801,7 @@
       "label": "当前版 · 网络恢复后重跑",
       "note": "同代码同配置重试；E05 的 PDF 获取成功并正确过滤，E01 两次模型返回均为 expand，记为未知。",
       "runId": "20261215104931-3edcb877",
+      "evaluationScope": "WebSRC 8 条证据",
       "predictions": {
         "E01": {
           "status": "未知",
@@ -795,6 +876,31 @@
           "labelSchema": 6
         },
         "failures": []
+      },
+      "fullRun": {
+        "works": 1,
+        "evidence": 8,
+        "status": "completed",
+        "counts": {
+          "supported": 2,
+          "filtered": 4,
+          "unknown": 2
+        },
+        "networkTimeoutEvidence": [],
+        "perWork": [
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 2,
+            "filtered": 4,
+            "unknown": 2,
+            "networkTimeouts": 0
+          }
+        ]
       },
       "usage": {
         "calls": 13,
@@ -916,6 +1022,620 @@
             "支持": 2,
             "过滤": 0,
             "未知": 2
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "r5",
+      "label": "六篇 · 网络受限首次（仅 WebSRC 子集）",
+      "note": "整轮 6 篇 48 条证据；配对准确率只用其中 WebSRC 的 8 条（E17–E24 按题名对齐金标），整轮有 23 条网络超时未知。",
+      "runId": "20261215115944-bef7047a",
+      "evaluationScope": "WebSRC 子集：8 条（按题名对齐整轮 E17–E24）",
+      "predictions": {
+        "E01": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        },
+        "E02": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E03": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E04": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E05": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E06": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E07": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E08": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        }
+      },
+      "retrievalFailures": [],
+      "trace": {
+        "decided": 6,
+        "complete": 6,
+        "rate": 1,
+        "checks": {
+          "quoteLength": 6,
+          "quoteInContext": 6,
+          "markerWithinQuote": 6,
+          "page": 6,
+          "section": 6,
+          "source": 6,
+          "fingerprint": 6,
+          "labelSchema": 6
+        },
+        "failures": []
+      },
+      "fullRun": {
+        "works": 6,
+        "evidence": 48,
+        "status": "partial",
+        "counts": {
+          "supported": 3,
+          "filtered": 20,
+          "unknown": 25
+        },
+        "networkTimeoutEvidence": [
+          "E04",
+          "E08",
+          "E09",
+          "E10",
+          "E11",
+          "E12",
+          "E14",
+          "E15",
+          "E25",
+          "E26",
+          "E27",
+          "E28",
+          "E29",
+          "E30",
+          "E31",
+          "E32",
+          "E35",
+          "E37",
+          "E41",
+          "E42",
+          "E45",
+          "E46",
+          "E48"
+        ],
+        "perWork": [
+          {
+            "title": "LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and Non-Local Relations",
+            "year": 2021,
+            "found": 254,
+            "unique": 252,
+            "eligible": 118,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 6,
+            "unknown": 2,
+            "networkTimeouts": 2
+          },
+          {
+            "title": "ACT-SQL: In-Context Learning for Text-to-SQL with Automatically-Generated Chain-of-Thought",
+            "year": 2023,
+            "found": 145,
+            "unique": 145,
+            "eligible": 51,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 2,
+            "unknown": 6,
+            "networkTimeouts": 6
+          },
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 2,
+            "filtered": 4,
+            "unknown": 2,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "META-GUI: Towards Multi-modal Conversational Agents on Mobile GUI",
+            "year": 2022,
+            "found": 123,
+            "unique": 122,
+            "eligible": 68,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 0,
+            "unknown": 8,
+            "networkTimeouts": 8
+          },
+          {
+            "title": "ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser",
+            "year": 2021,
+            "found": 78,
+            "unique": 77,
+            "eligible": 28,
+            "evidence": 8,
+            "supported": 1,
+            "filtered": 5,
+            "unknown": 2,
+            "networkTimeouts": 2
+          },
+          {
+            "title": "Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL",
+            "year": 2021,
+            "found": 27,
+            "unique": 26,
+            "eligible": 15,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 3,
+            "unknown": 5,
+            "networkTimeouts": 5
+          }
+        ]
+      },
+      "usage": {
+        "calls": 30,
+        "http": 77,
+        "cacheHits": 64,
+        "httpBudget": 520,
+        "modelBudget": 140,
+        "counts": {
+          "found": 768,
+          "unique": 762,
+          "eligible": 379,
+          "supported": 3,
+          "filtered": 20,
+          "unknown": 25
+        },
+        "tokens": {
+          "prompt": 25889,
+          "completion": 3029,
+          "total": 28918
+        }
+      },
+      "metrics": {
+        "total": 8,
+        "decided": 6,
+        "coverage": 0.75,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.8334,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 2,
+            "过滤": 0,
+            "未知": 2
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "highConfidence": {
+        "total": 7,
+        "decided": 6,
+        "coverage": 0.8571,
+        "correct": 6,
+        "endToEndAccuracy": 0.8571,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.6667,
+            "f1": 0.8
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.9,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 2,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "commonRetrievable": {
+        "total": 7,
+        "decided": 5,
+        "coverage": 0.7143,
+        "correct": 5,
+        "endToEndAccuracy": 0.7143,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.8334,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 2,
+            "过滤": 0,
+            "未知": 2
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "r6",
+      "label": "六篇 · 续传修复重跑（仅 WebSRC 子集）",
+      "note": "整轮 6 篇 48 条证据；配对准确率只用其中 WebSRC 的 8 条（E17–E24 按题名对齐金标），整轮网络超时为 0。",
+      "runId": "20261215132642-8960c28e",
+      "evaluationScope": "WebSRC 子集：8 条（按题名对齐整轮 E17–E24）",
+      "predictions": {
+        "E01": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E02": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E03": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E04": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E05": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E06": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E07": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E08": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        }
+      },
+      "retrievalFailures": [],
+      "trace": {
+        "decided": 7,
+        "complete": 7,
+        "rate": 1,
+        "checks": {
+          "quoteLength": 7,
+          "quoteInContext": 7,
+          "markerWithinQuote": 7,
+          "page": 7,
+          "section": 7,
+          "source": 7,
+          "fingerprint": 7,
+          "labelSchema": 7
+        },
+        "failures": []
+      },
+      "fullRun": {
+        "works": 6,
+        "evidence": 48,
+        "status": "partial",
+        "counts": {
+          "supported": 5,
+          "filtered": 36,
+          "unknown": 7
+        },
+        "networkTimeoutEvidence": [],
+        "perWork": [
+          {
+            "title": "LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and Non-Local Relations",
+            "year": 2021,
+            "found": 254,
+            "unique": 252,
+            "eligible": 118,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 8,
+            "unknown": 0,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "ACT-SQL: In-Context Learning for Text-to-SQL with Automatically-Generated Chain-of-Thought",
+            "year": 2023,
+            "found": 145,
+            "unique": 145,
+            "eligible": 51,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 5,
+            "unknown": 3,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+            "year": 2021,
+            "found": 141,
+            "unique": 140,
+            "eligible": 99,
+            "evidence": 8,
+            "supported": 3,
+            "filtered": 4,
+            "unknown": 1,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "META-GUI: Towards Multi-modal Conversational Agents on Mobile GUI",
+            "year": 2022,
+            "found": 123,
+            "unique": 122,
+            "eligible": 68,
+            "evidence": 8,
+            "supported": 1,
+            "filtered": 6,
+            "unknown": 1,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser",
+            "year": 2021,
+            "found": 78,
+            "unique": 77,
+            "eligible": 28,
+            "evidence": 8,
+            "supported": 1,
+            "filtered": 6,
+            "unknown": 1,
+            "networkTimeouts": 0
+          },
+          {
+            "title": "Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL",
+            "year": 2021,
+            "found": 27,
+            "unique": 26,
+            "eligible": 15,
+            "evidence": 8,
+            "supported": 0,
+            "filtered": 7,
+            "unknown": 1,
+            "networkTimeouts": 0
+          }
+        ]
+      },
+      "usage": {
+        "calls": 49,
+        "http": 5,
+        "cacheHits": 176,
+        "httpBudget": 520,
+        "modelBudget": 140,
+        "counts": {
+          "found": 768,
+          "unique": 762,
+          "eligible": 379,
+          "supported": 5,
+          "filtered": 36,
+          "unknown": 7
+        },
+        "tokens": {
+          "prompt": 44568,
+          "completion": 5110,
+          "total": 49678
+        }
+      },
+      "metrics": {
+        "total": 8,
+        "decided": 7,
+        "coverage": 0.875,
+        "correct": 7,
+        "endToEndAccuracy": 0.875,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.9286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "highConfidence": {
+        "total": 7,
+        "decided": 7,
+        "coverage": 1,
+        "correct": 7,
+        "endToEndAccuracy": 1,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 1,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "commonRetrievable": {
+        "total": 7,
+        "decided": 6,
+        "coverage": 0.8571,
+        "correct": 6,
+        "endToEndAccuracy": 0.8571,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.9286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
           },
           "过滤": {
             "支持": 0,
