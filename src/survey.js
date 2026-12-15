@@ -1,6 +1,7 @@
 import { mkdir, readFile, readdir } from 'node:fs/promises'
 import {
   validate,
+  minWorks,
   hash,
   model,
   plainTitle,
@@ -25,12 +26,12 @@ const sharedRules = [
   '正向证据只计明确评价、方法采用、数据复用或扩展。基线比较、背景与局限讨论单列。书目、引文或结论无法回查时保留未知。部分语境可能同时有不同用途，仅记录可由所选短引支撑的判断。',
 ]
 const aclRules = [
-  '从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。',
+  '从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。先完成全部代表作筛选并锁定入选列表，再逐篇检索后续引文。',
   '排序按指定优先级，再按 OpenAlex 被引数降序，平局取较早年份。数据库作者 ID 可能误合并或拆分，单条记录以署名与机构为准。被引数用于选材，不能证明引用性质。',
   ...sharedRules,
 ]
 const openAlexRules = [
-  '通过 OpenAlex 作者 ID 读取指定年份内被引最高的前 200 条作品，以规范化题名合并重复版本。排除非研究论文类型、缺少 DOI、指定合作者或题名方向不符的记录；最多再逐篇核对前 40 条的作者 ID、英文署名和 OpenAlex 机构信息，三者同时吻合才确认归属。作者 ID 可能存在同名误合并，机构或署名不吻合的记录不进入代表作。',
+  '通过 OpenAlex 作者 ID 读取指定年份内被引最高的前 200 条作品，以规范化题名合并重复版本。排除非研究论文类型、缺少 DOI、指定合作者或题名方向不符的记录；最多再逐篇核对前 40 条的作者 ID、英文署名和 OpenAlex 机构信息，三者同时吻合才确认归属。作者 ID 可能存在同名误合并，机构或署名不吻合的记录不进入代表作。先完成全部代表作筛选并锁定入选列表，再逐篇检索后续引文。',
   '排序按指定优先级，再按该作品的 OpenAlex 被引数降序，平局取较早年份。作者 ID、署名与机构需逐篇同时吻合；被引数只用于选材，不能证明引用性质。',
   ...sharedRules,
 ]
@@ -102,6 +103,22 @@ export function sameTitle(head, title) {
       .toLowerCase()
       .match(/[\p{L}\p{N}]{3,}/gu) || []
   return terms.length >= 5 && terms.filter((t) => text.includes(t)).length / terms.length >= 0.84
+}
+/** Freeze the complete representative-work list before citation analysis starts. */
+export function lockRepresentativeWorks(run) {
+  if (run.works.length < minWorks)
+    throw Error(
+      `先筛选代表作阶段只确认了 ${run.works.length} 篇，至少需要 ${minWorks} 篇；未开始逐篇引用分析。请核对作者入口、英文署名、机构、年份与方向词。`,
+    )
+  event(
+    run,
+    '选篇',
+    '代表作筛选完成',
+    `先确定 ${run.works.length} 篇代表作：` +
+      run.works.map((w) => `${w.year} · ${w.title}`).join('；') +
+      '。下一阶段逐篇分析。',
+  )
+  return [...run.works]
 }
 async function investigate(run, w, p, registry, io, key, signal) {
   const id = 'E' + String(run.evidence.length + 1).padStart(2, '0')
@@ -236,6 +253,7 @@ export async function survey(
     event(run, '任务', '开始探索', run.input.name + ' · ' + run.input.from + '–' + run.input.to)
     if (!key) problem(run, '未配置 DEEPSEEK_API_KEY_NLP。只检索与定位，自动判读将标为未知。')
     await discover(run, io)
+    const selectedWorks = lockRepresentativeWorks(run)
     await checkpoint()
     const registry = await loadFellows(io.text)
     signal.throwIfAborted()
@@ -246,7 +264,14 @@ export async function survey(
       '加载学术名录',
       '获取 ' + registry.entries.length + ' 条公开名录记录，用于筛选与复核。',
     )
-    for (const w of run.works) {
+    event(
+      run,
+      '选篇',
+      '开始逐篇分析',
+      `按已锁定顺序逐篇处理 ${selectedWorks.length} 篇代表作；每篇分别检索、定位、判读并保存证据。`,
+    )
+    await checkpoint()
+    for (const w of selectedWorks) {
       signal.throwIfAborted()
       let rows
       try {

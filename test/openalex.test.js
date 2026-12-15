@@ -180,7 +180,7 @@ test('OpenAlex 作者 ID 入口覆盖 2020 年前与非 ACL 作品，并逐篇�
 })
 
 test('OpenAlex 入口无可确认作品时给出入口与机构线索错误', async () => {
-  const run = newRun({ ...openAlexInput, works: 1 })
+  const run = newRun({ ...openAlexInput, works: 2 })
   await assert.rejects(
     discover(run, {
       json: async () => ({

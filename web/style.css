@@ -382,6 +382,50 @@ h2 {
   color: #c5dcd2;
   letter-spacing: 0.02em;
 }
+.hero-works {
+  display: grid;
+  gap: 6px;
+  max-width: 760px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+.hero-works button {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  color: #edf8f2;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  font: inherit;
+}
+.hero-works button:hover,
+.hero-works button:focus-visible {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+.hero-works span {
+  color: #9dddc3;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.hero-works strong {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hero-works small {
+  color: #b8d8cb;
+  font-size: 11px;
+  white-space: nowrap;
+}
 .metrics {
   display: grid;
   grid-template-columns: repeat(5, 1fr);

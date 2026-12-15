@@ -4,6 +4,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { execFileSync } from 'node:child_process'
 
 export const model = 'deepseek-flash'
+export const minWorks = 2
 const aclProfile = /^https:\/\/aclanthology\.org\/people\/[\w-]+\/(?:unverified\/)?$/
 export function normalizeOpenAlexAuthorId(value) {
   const text = String(value ?? '').trim(),
@@ -54,7 +55,7 @@ export function validate(raw) {
     ['from', firstYear, year],
     ['to', firstYear, year],
     ['until', firstYear, year],
-    ['works', 1, 8],
+    ['works', minWorks, 8],
     ['limit', 1, 40],
     ['httpBudget', 1, 600],
     ['modelBudget', 0, 160],

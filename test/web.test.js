@@ -57,6 +57,71 @@ test('离线界面可从真实历史生成证据列表、筛选结果、证据�
   assert.equal(load(nodes.dialog.innerHTML)('input[name=limit]').val(), '8')
   assert.equal(load(nodes.dialog.innerHTML)('input[name=authorId]').length, 1)
   assert.equal(load(nodes.dialog.innerHTML)('input[name=from]').attr('min'), '1900')
+  assert.equal(load(nodes.dialog.innerHTML)('input[name=works]').attr('min'), '2')
   await click('export')
   assert.equal(load(nodes.dialog.innerHTML)('a[download]').length, 7)
+})
+
+test('多篇代表作在工作台一次展示，并可点击切换到对应逐篇证据', async () => {
+  const base = (await history()).find(({ run }) => run.id === '20261214020845-f34fe8e9').run
+  const secondDoi = '10.18653/v1/2022.naacl-main.132'
+  const run = {
+    ...base,
+    works: [
+      base.works[0],
+      {
+        ...base.works[0],
+        doi: secondDoi,
+        title: 'TIE: A Second Representative Work',
+        year: 2022,
+        count: 7,
+      },
+    ],
+    evidence: [
+      ...base.evidence,
+      { ...base.evidence[0], id: 'E09', target: secondDoi, title: 'TIE citing paper' },
+    ],
+  }
+  const events = {},
+    nodes = {
+      side: {},
+      main: {},
+      dialog: { showModal() {} },
+      rows: { scrollIntoView() {} },
+    }
+  const document = {
+    getElementById: (id) => nodes[id],
+    addEventListener: (name, f) => {
+      events[name] = f
+    },
+    body: { classList: { remove() {} } },
+  }
+  const context = {
+    window: {},
+    document,
+    clearTimeout,
+    location: { hash: '' },
+    history: { replaceState() {} },
+    fetch: async (path) => ({
+      ok: true,
+      json: async () =>
+        path === '/api/runs'
+          ? { ready: true, defaults: run.input, list: [{ ...run.input, ...run }] }
+          : run,
+    }),
+  }
+  await runInNewContext(await readFile('web/app.js', 'utf8'), context)
+  assert.equal(load(nodes.main.innerHTML)('.hero-works button').length, 2)
+  assert.match(load(nodes.main.innerHTML)('.hero').text(), /2 篇代表作的引用调研/)
+  await events.click({
+    target: {
+      closest: () => ({
+        classList: { contains: () => false },
+        dataset: { act: 'pickwork:1' },
+      }),
+    },
+  })
+  const rows = load(nodes.main.innerHTML)('.paper')
+  assert.equal(rows.length, 1)
+  assert.match(rows.text(), /TIE citing paper/)
 })

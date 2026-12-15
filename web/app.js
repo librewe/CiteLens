@@ -137,6 +137,7 @@ function render() {
       <div class="kicker">${icon('book-open', 16)}${run.works.length === 1 ? '入选代表作' : '代表作概览'}<b> / </b>${x(i.focus || '全部方向')}</div>
       ${run.works.length === 1 ? `<h2>${link(run.works[0].url, x(cleanTitle(run.works[0].title)))}</h2>` : `<h2>${run.works.length ? run.works.length + ' 篇代表作的引用调研' : active ? '正在梳理发表记录' : '尚未确认代表作'}</h2>`}
       <div class="meta">${run.works.length === 1 ? `${x(run.works[0].year)} · ${x(run.works[0].doi.split('/').pop().split('.')[1]?.split('-')[0].toUpperCase())} <em></em> ${x(run.works[0].role)} <em></em> ` : ''}后续文献截至 ${i.until} 年</div>
+      ${run.works.length > 1 ? `<div class="hero-works">${run.works.map((w, j) => `<button type="button" data-act="pickwork:${j}"><span>${String(j + 1).padStart(2, '0')}</span><strong>${x(cleanTitle(w.title))}</strong><small>${x(w.year)} · ${x(w.role)} · 被引 ${x(w.count)}</small></button>`).join('')}</div>` : ''}
     </section>
     <div class="metrics">${[
       ['检索引文', s.found, 'scan-search', 'trace'],
@@ -320,7 +321,7 @@ function form(i, readonly = false) {
     ${choice('代表作排序', 'order', [
       ['lead', '第一或通讯作者优先'],
       ['cited', '按被引量降序'],
-    ])}${field('代表作上限', 'works', 1, 8)}</div>
+    ])}${field('代表作上限', 'works', 2, 8)}</div>
     <h4>调用预算</h4><div class="grid three">${field('每篇核查上限', 'limit', 1, 40)}${field('检索请求次数', 'httpBudget', 1, 600)}${field('模型调用次数', 'modelBudget', 0, 160)}</div>
     </fieldset>
     ${
@@ -381,7 +382,7 @@ document.addEventListener('click', async (event) => {
     if (op === 'guide')
       show(
         '使用说明',
-        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。填写 OpenAlex 作者 ID 时优先从 OpenAlex 读取作品，可覆盖非 ACL 论文和 2020 年之前的记录；代表作仍逐篇核对作者 ID、署名与机构，作者 ID 可能误合并，不能单独作为归属依据。未填作者 ID 时使用 ACL Anthology 作者页（2020 年起）。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
+        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。系统会先一次性筛选并锁定多篇代表作（至少 2 篇，默认 3 篇），再按代表作逐篇检索后续引文、核查正文并保存证据；若确认不足 2 篇会停止且不开始逐篇分析。填写 OpenAlex 作者 ID 时优先从 OpenAlex 读取作品，可覆盖非 ACL 论文和 2020 年之前的记录；代表作仍逐篇核对作者 ID、署名与机构，作者 ID 可能误合并，不能单独作为归属依据。未填作者 ID 时使用 ACL Anthology 作者页（2020 年起）。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
       )
     if (op === 'filter') {
       filter = arg
@@ -391,6 +392,14 @@ document.addEventListener('click', async (event) => {
         work = ''
       }
       render()
+    }
+    if (op === 'pickwork') {
+      work = run.works[Number(arg)]?.doi || ''
+      filter = '全部'
+      view = 'evidence'
+      query = ''
+      render()
+      $('rows')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
     }
     if (op === 'clear') {
       reset()

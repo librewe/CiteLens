@@ -4,14 +4,14 @@
   "institution": "Shanghai Jiao Tong University",
   "profile": "https://aclanthology.org/people/lu-chen/",
   "coauthor": "Kai Yu",
-  "focus": "Web",
+  "focus": "",
   "from": 2021,
   "to": 2023,
   "until": 2025,
-  "works": 1,
+  "works": 3,
   "limit": 8,
   "order": "lead",
   "source": "both",
-  "httpBudget": 80,
-  "modelBudget": 18
+  "httpBudget": 260,
+  "modelBudget": 60
 }

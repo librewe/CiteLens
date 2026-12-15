@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { load } from 'cheerio'
 import { validate, publicUrl, counts } from '../src/core.js'
-import { newRun, history, sameTitle } from '../src/survey.js'
+import { newRun, history, sameTitle, lockRepresentativeWorks } from '../src/survey.js'
 import { candidates, dedup, discover, versions } from '../src/sources.js'
 import { matchFellows, parseFellows } from '../src/fellows.js'
 import { judge, verifyDecision } from '../src/agent.js'
@@ -11,11 +11,34 @@ import input from '../examples/chen.json' with { type: 'json' }
 
 test('拒绝无效范围与非学术来源', () => {
   assert.throws(() => validate({ ...input, limit: 0 }))
+  assert.throws(() => validate({ ...input, works: 1 }), /works 应为 2/)
   assert.throws(() => validate({ ...input, profile: 'https://example.net/' }))
   assert.throws(() => validate({ ...input, until: input.from - 1 }))
   assert.throws(() => publicUrl('https://local.invalid/'))
   assert.throws(() => publicUrl('http://arxiv.org/pdf/1234.5678'))
   assert.equal(sameTitle('Other paper by others', 'A Web comprehension dataset'), false)
+  assert.match(newRun(input).rules[0], /先完成全部代表作筛选并锁定入选列表/)
+})
+test('先锁定至少两篇代表作，后续逐篇分析不再中途替换', () => {
+  const run = newRun(input)
+  run.works = [
+    { year: 2021, title: 'First' },
+    { year: 2022, title: 'Second' },
+  ]
+  const locked = lockRepresentativeWorks(run)
+  assert.equal(locked.length, 2)
+  assert.notEqual(locked, run.works)
+  assert.match(
+    run.events.find((item) => item.action === '代表作筛选完成').detail,
+    /先确定 2 篇代表作.*First.*Second.*下一阶段逐篇分析/,
+  )
+  const one = newRun(input)
+  one.works = [{ year: 2021, title: 'Only one' }]
+  assert.throws(() => lockRepresentativeWorks(one), /只确认了 1 篇，至少需要 2 篇.*未开始逐篇引用分析/)
+  assert.equal(
+    one.events.some((item) => item.action === '代表作筛选完成'),
+    false,
+  )
 })
 test('按英文署名和机构核对，排除同名错误机构', async () => {
   const run = newRun(input)

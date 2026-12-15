@@ -183,7 +183,7 @@ test('同配置重试：E05 恢复、E01 弃权，整体准确率不变但逐条
 
 test('已提交的自动结果和 Markdown 与当前数据完全一致', async () => {
   const saved = JSON.parse(await readFile('evals/results.json', 'utf8'))
-  const markdown = await readFile('evals/RESULTS.md', 'utf8')
+  const markdown = (await readFile('evals/RESULTS.md', 'utf8')).replace(/\r\n/g, '\n')
   assert.deepEqual(result, saved)
   assert.equal(renderMarkdown(result), markdown)
   assert.match(markdown, /E08：过滤→未知（金标支持）/)
