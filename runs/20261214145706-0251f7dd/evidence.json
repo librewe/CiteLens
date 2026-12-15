@@ -1,0 +1,993 @@
+[
+  {
+    "id": "E01",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+    "year": 2022,
+    "authors": [
+      {
+        "name": "Zi-Neng Tang",
+        "id": "2125564044",
+        "affiliations": [
+          "University of North Carolina at Chapel Hill",
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5022885986"
+      },
+      {
+        "name": "Zi-Yi Yang",
+        "id": "2155459391",
+        "affiliations": [
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5103178888"
+      },
+      {
+        "name": "Guo-Xin Wang",
+        "id": "2107947686",
+        "affiliations": [
+          "Microsoft Azure Visual Document Intelligence"
+        ],
+        "openalex": "https://openalex.org/A5101457292"
+      },
+      {
+        "name": "Yuwei Fang",
+        "id": "51444591",
+        "affiliations": [
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5102952667"
+      },
+      {
+        "name": "Yang Liu",
+        "id": "2152797401",
+        "affiliations": [
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5100749600"
+      },
+      {
+        "name": "Chenguang Zhu",
+        "id": "8652308",
+        "affiliations": [
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5100355246"
+      },
+      {
+        "name": "Michael Zeng",
+        "id": "48262024",
+        "affiliations": [
+          "Microsoft Azure Cognitive Services Research"
+        ],
+        "openalex": "https://openalex.org/A5089195158"
+      },
+      {
+        "name": "Cha Zhang",
+        "id": "2109292021",
+        "affiliations": [
+          "Microsoft Azure Visual Document Intelligence"
+        ],
+        "openalex": "https://openalex.org/A5103551927"
+      },
+      {
+        "name": "Mohit Bansal",
+        "id": "143977268",
+        "affiliations": [
+          "University of North Carolina at Chapel Hill"
+        ],
+        "openalex": "https://openalex.org/A5001987532"
+      }
+    ],
+    "doi": "10.1109/CVPR52729.2023.01845",
+    "url": "https://doi.org/10.1109/CVPR52729.2023.01845",
+    "overlap": [],
+    "people": [
+      {
+        "name": "Mohit Bansal",
+        "org": "University of North Carolina at Chapel Hill",
+        "year": 2025,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2025 · University of North Carolina at Chapel Hill",
+        "confidence": "verified",
+        "basis": "ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill"
+      }
+    ],
+    "institutions": [
+      "University of North Carolina at Chapel Hill"
+    ],
+    "status": "支持",
+    "reason": "在监督预训练任务中明确将 WebSRC 列为问答任务的训练数据（“We use WebSRC [3]”），属于实际使用其数据构造训练样本，而非仅背景提及。",
+    "tags": [
+      "数据复用"
+    ],
+    "attempts": [
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2212.02623",
+        "sha256": "fcd2eff8c5bd3647586f5a671008f7427b18c7b5f937d4a37b00661671353302",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2212.02623",
+    "reference": "[3] Lu Chen, Xingyu Chen, Zihan Zhao, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: A dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021",
+    "anchor": "3",
+    "sha256": "fcd2eff8c5bd3647586f5a671008f7427b18c7b5f937d4a37b00661671353302",
+    "windows": [
+      {
+        "page": 6,
+        "section": "4.2. Supervised Pretraining Tasks",
+        "marker": "[3]",
+        "context": "associated with the document image. The task prompt is “Question Answering on (Dataset Name)”, then followed by the question and all document tokens. The target is the answer. We use WebSRC [3], VisualMRC [45], DocVQA [33], InfographicsVQA [32], and WTQ (WikiTableQuestions) [35]. Document NLI. Document Natural Language Inference predicts the entailment relationship between two sentences in a document. The prompt is “Document Natural Language"
+      }
+    ],
+    "page": 6,
+    "section": "4.2. Supervised Pretraining Tasks",
+    "marker": "[3]",
+    "context": "Extraction. This task predict the entity type and location of a text query (e.g., the abstract paragraph). The task prompt is “Information Extraction on (Dataset Name) (Text Query)”. The target is the entity label and the bounding box of each token of the query. We use DocBank [28], Kleister Charity (KLC) [41], PWC [19], and DeepForm [43]. Question Answering. The task is to answer a given question associated with the document image. The task prompt is “Question Answering on (Dataset Name)”, then followed by the question and all document tokens. The target is the answer. We use WebSRC [3], VisualMRC [45], DocVQA [33], InfographicsVQA [32], and WTQ (WikiTableQuestions) [35]. Document NLI. Document Natural Language Inference predicts the entailment relationship between two sentences in a document. The prompt is “Document Natural Language Inference on (Dataset Name)”, then followed by the sentence pair. The target is the “Entailment” or ”Not Entailment”. We use TabFact [5] for this task. 5. Experimental Setup 5.1. Model Pretraining Model Configuration. In UDOP, the unified encoder and text-layout decoder follows the encoder-decoder architecture of T5-large [39]. The vision decoder is MAE-large decoder [14]. Overall UDOP has 794M trainable parameters. For tokenizer, we use T5 tokenizer and embedding from Hugging Face Transformers [51]. We also extend the vocabulary to",
+    "index": 0,
+    "quote": "Question Answering. The task is to answer a given question associated with the document image. The task prompt is “Question Answering on (Dataset Name)”, then followed by the question and all document tokens. The target is the answer. We use WebSRC [3], VisualMRC [45], DocVQA [33], InfographicsVQA [32], and WTQ (WikiTableQuestions) [35]."
+  },
+  {
+    "id": "E02",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "Unifying Multimodal Retrieval via Document Screenshot Embedding",
+    "year": 2024,
+    "authors": [
+      {
+        "name": "Xueguang Ma",
+        "id": "2461713",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5021623012"
+      },
+      {
+        "name": "Sheng-Chieh Lin",
+        "id": "122045993",
+        "affiliations": [],
+        "openalex": null
+      },
+      {
+        "name": "Minghan Li",
+        "id": "2135230554",
+        "affiliations": [
+          "University of Waterloo",
+          "School of Computer Science , University of Waterloo"
+        ],
+        "openalex": "https://openalex.org/A5100622894"
+      },
+      {
+        "name": "Wen-Hu Chen",
+        "id": "2301504205",
+        "affiliations": [
+          "University of Waterloo",
+          "School of Computer Science , University of Waterloo"
+        ],
+        "openalex": "https://openalex.org/A5103103242"
+      },
+      {
+        "name": "Jimmy Lin",
+        "id": "2257085301",
+        "affiliations": [
+          "University of Waterloo",
+          "School of Computer Science , University of Waterloo"
+        ],
+        "openalex": "https://openalex.org/A5082997975"
+      }
+    ],
+    "doi": "10.48550/arXiv.2406.11251",
+    "url": "https://doi.org/10.48550/arXiv.2406.11251",
+    "overlap": [],
+    "people": [
+      {
+        "name": "Jimmy Lin",
+        "org": "University of Waterloo",
+        "year": 2024,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2024 · University of Waterloo",
+        "confidence": "verified",
+        "basis": "ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo"
+      }
+    ],
+    "institutions": [
+      "University of Waterloo"
+    ],
+    "status": "过滤",
+    "reason": "该句仅将 WebSRC 与其他文档图像问答数据集并列枚举，作为相关工作背景介绍，未说明实际使用、改进或评价。",
+    "tags": [
+      "背景提及"
+    ],
+    "attempts": [
+      {
+        "version": "ACL Anthology",
+        "pdf": "https://aclanthology.org/2024.emnlp-main.373.pdf",
+        "reason": "版本获取或解析失败 · The operation was aborted due to timeout"
+      },
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2406.11251",
+        "sha256": "bfbbe4a2b08c84f678071e5c38d87239deb16e1edb2a8a3629d2c4c64029527b",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2406.11251",
+    "reference": "Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension",
+    "anchor": "Chen 2021",
+    "sha256": "bfbbe4a2b08c84f678071e5c38d87239deb16e1edb2a8a3629d2c4c64029527b",
+    "windows": [
+      {
+        "page": 3,
+        "section": "2.3 Document Retrieval Datasets",
+        "marker": "Chen et al., 2021)",
+        "context": "stored. On the other hand, existing datasets designed for question-answering tasks based on document images include DocVQA (Mathew et al., 2021), VisualMRC (Tanaka et al., 2021), WebSRC (Chen et al., 2021), and InfographicVQA (Mathew et al., 2022). These datasets contain document images paired with questions, focusing on reading comprehension evaluation where a ground truth document image is provided for each question. Besides, the image pools in these"
+      }
+    ],
+    "page": 3,
+    "section": "2.3 Document Retrieval Datasets",
+    "marker": "Chen et al., 2021)",
+    "context": "stored. On the other hand, existing datasets designed for question-answering tasks based on document images include DocVQA (Mathew et al., 2021), VisualMRC (Tanaka et al., 2021), WebSRC (Chen et al., 2021), and InfographicVQA (Mathew et al., 2022). These datasets contain document images paired with questions, focusing on reading comprehension evaluation where a ground truth document image is provided for each question. Besides, the image pools in these",
+    "index": 0,
+    "quote": "existing datasets designed for question-answering tasks based on document images include DocVQA (Mathew et al., 2021), VisualMRC (Tanaka et al., 2021), WebSRC (Chen et al., 2021), and InfographicVQA (Mathew et al., 2022)."
+  },
+  {
+    "id": "E03",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "Visually Guided Generative Text-Layout Pre-training for Document Intelligence",
+    "year": 2024,
+    "authors": [
+      {
+        "name": "Zhiming Mao",
+        "id": "2054290226",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5159800206"
+      },
+      {
+        "name": "Hao-Li Bai",
+        "id": "2289833742",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5080943673"
+      },
+      {
+        "name": "Lu Hou",
+        "id": "48557122",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5101663633"
+      },
+      {
+        "name": "Li-Feng Shang",
+        "id": "50812138",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5046228314"
+      },
+      {
+        "name": "Xin Jiang",
+        "id": "2257942536",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5086603207"
+      },
+      {
+        "name": "Qun Liu",
+        "id": "2273912399",
+        "affiliations": [],
+        "openalex": null
+      },
+      {
+        "name": "Kam-Fai Wong",
+        "id": "2293717684",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5008208316"
+      }
+    ],
+    "doi": "10.48550/arXiv.2403.16516",
+    "url": "https://doi.org/10.48550/arXiv.2403.16516",
+    "overlap": [],
+    "people": [
+      {
+        "name": "Qun Liu",
+        "org": "Huawei",
+        "year": 2021,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2021 · Huawei",
+        "confidence": "possible",
+        "basis": "仅有全名匹配，缺少一致的作者级机构证据。"
+      },
+      {
+        "name": "Kam-Fai Wong",
+        "org": "The Chinese University of Hong Kong",
+        "year": 2020,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2020 · The Chinese University of Hong Kong",
+        "confidence": "possible",
+        "basis": "仅有全名匹配，缺少一致的作者级机构证据。"
+      }
+    ],
+    "institutions": [],
+    "status": "过滤",
+    "reason": "该句仅将 Chen et al., 2021 与 Lee et al., 2022 并列作为空间布局信息重要性的背景支撑，未说明采用其方法、复用其数据或给出具体褒义评价。",
+    "tags": [
+      "背景提及"
+    ],
+    "attempts": [
+      {
+        "version": "ACL Anthology",
+        "pdf": "https://aclanthology.org/2024.naacl-long.264.pdf",
+        "reason": "版本获取或解析失败 · The operation was aborted due to timeout"
+      },
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2403.16516",
+        "sha256": "38541b2e2ff654982d0d3993254ad371a656dcfb95882a8167613fe36543cc64",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2403.16516",
+    "reference": "Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension",
+    "anchor": "Chen 2021",
+    "sha256": "38541b2e2ff654982d0d3993254ad371a656dcfb95882a8167613fe36543cc64",
+    "windows": [
+      {
+        "page": 1,
+        "section": "1 Introduction",
+        "marker": "Chen et al., 2021",
+        "context": "Among these inputs, spatial layout information plays an essential role in connecting visual and textual features, as well as developing thorough reasoning of document structures (Chen et al., 2021; Lee et al., 2022). Though effective, the performance of most existing VDU approaches relies heavily on the OCR pipelines, because the pre-processed OCR texts and corresponding 2D coordinates are used as intermediate inputs to pre-trained VDU models."
+      }
+    ],
+    "page": 1,
+    "section": "1 Introduction",
+    "marker": "Chen et al., 2021",
+    "context": "Among these inputs, spatial layout information plays an essential role in connecting visual and textual features, as well as developing thorough reasoning of document structures (Chen et al., 2021; Lee et al., 2022). Though effective, the performance of most existing VDU approaches relies heavily on the OCR pipelines, because the pre-processed OCR texts and corresponding 2D coordinates are used as intermediate inputs to pre-trained VDU models.",
+    "index": 0,
+    "quote": "spatial layout information plays an essential role in connecting visual and textual features, as well as developing thorough reasoning of document structures (Chen et al., 2021; Lee et al., 2022)"
+  },
+  {
+    "id": "E04",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "Atomic-to-Compositional Generalization for Mobile Agents with A New Benchmark and Scheduling System",
+    "year": 2025,
+    "authors": [
+      {
+        "name": "Yuan Guo",
+        "id": "2362797764",
+        "affiliations": [
+          "Shanghai Jiao Tong University",
+          "Langboat Technology"
+        ],
+        "openalex": "https://openalex.org/A5113010580"
+      },
+      {
+        "name": "Ting-Jia Miao",
+        "id": "2367185011",
+        "affiliations": [
+          "Shanghai Jiao Tong University"
+        ],
+        "openalex": "https://openalex.org/A5120696480"
+      },
+      {
+        "name": "Zheng Wu",
+        "id": "2348359519",
+        "affiliations": []
+      },
+      {
+        "name": "Peng-Zhou Cheng",
+        "id": "1988975660",
+        "affiliations": [
+          "Shanghai Jiao Tong University"
+        ],
+        "openalex": "https://openalex.org/A5009313267"
+      },
+      {
+        "name": "Ming Zhou",
+        "id": "2277255677",
+        "affiliations": []
+      },
+      {
+        "name": "Zhuo-Sheng Zhang",
+        "id": "2284695096",
+        "affiliations": [
+          "Shanghai Jiao Tong University"
+        ],
+        "openalex": "https://openalex.org/A5070962435"
+      }
+    ],
+    "doi": "10.48550/arXiv.2506.08972",
+    "url": "https://doi.org/10.48550/arXiv.2506.08972",
+    "overlap": [],
+    "people": [
+      {
+        "name": "Ming Zhou",
+        "org": "Langboat Ltd.",
+        "year": 2023,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2023 · Langboat Ltd.",
+        "confidence": "possible",
+        "basis": "仅有全名匹配，缺少一致的作者级机构证据。"
+      }
+    ],
+    "institutions": [
+      "Shanghai Jiao Tong University"
+    ],
+    "status": "过滤",
+    "reason": "该句仅在GUI智能体评测基准分类中把[46–48]列为界面理解类基准的枚举示例，未说明具体使用、改进或评价，属背景介绍。",
+    "tags": [
+      "背景提及"
+    ],
+    "attempts": [
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2506.08972",
+        "sha256": "17d42e15c1b73476abbac4777745d8b1512dbd81a267aa9aabb647b93114809f",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2506.08972",
+    "reference": "[47] Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: a dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021",
+    "anchor": "47",
+    "sha256": "17d42e15c1b73476abbac4777745d8b1512dbd81a267aa9aabb647b93114809f",
+    "windows": [
+      {
+        "page": 4,
+        "section": "2.2 GUI Agent Evaluation",
+        "marker": "[46–48]",
+        "context": "skill benchmarks evaluate models and agents on GUI-specific tasks. These benchmarks include fundamental domain-specific skills like visual grounding [20, 11, 44, 45], interface comprehension [46–48] and information processing [49]. • Offline action prediction benchmarks test GUI agents’ step-level action accuracy against static golden trajectories. Agents predict the next action given task details, current observation and history, evaluated against"
+      }
+    ],
+    "page": 4,
+    "section": "2.2 GUI Agent Evaluation",
+    "marker": "[46–48]",
+    "context": "Aguvis [43], and UI-TARS [9] that achieve competitive performance on many well-established interactive benchmarks like AndroidWorld [14]. 2.2 GUI Agent Evaluation Currently, there are three main types of benchmarks to evaluate abilities of GUI agents: domain skill evaluation, offline action prediction evaluation and end-to-end task fulfillment evaluation. • Domain skill benchmarks evaluate models and agents on GUI-specific tasks. These benchmarks include fundamental domain-specific skills like visual grounding [20, 11, 44, 45], interface comprehension [46–48] and information processing [49]. • Offline action prediction benchmarks test GUI agents’ step-level action accuracy against static golden trajectories. Agents predict the next action given task details, current observation and history, evaluated against annotated golden actions. Benchmarks like Android-in-the-Wild [16], AndroidControl [19], Meta-GUI [50] and Mind2Web [51] provide large-scale annotated GUI data split into training and test sets for offline evaluation. • End-to-end task fulfillment benchmarks put agents in an interactive environment like Android Emulator, virtual machines and web environment, and let the agent fulfill the user goal end-toend. Representative end-to-end GUI operation benchmarks include MobileAgentBench [52], SPA- bench [24], AndroidLab [15], A3 [13] for mobile device tasks and OSWorld [53],",
+    "index": 0,
+    "quote": "interface comprehension [46–48] and information processing [49]"
+  },
+  {
+    "id": "E05",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "\\textrm{DuReader}_{\\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering",
+    "year": 2022,
+    "authors": [
+      {
+        "name": "Le Qi",
+        "id": "49231145",
+        "affiliations": [
+          "Harbin Institute of Technology",
+          "Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology, Harbin, China"
+        ],
+        "openalex": "https://openalex.org/A5020716844"
+      },
+      {
+        "name": "Shangwen Lv",
+        "id": "28128416",
+        "affiliations": [
+          "Baidu (China)",
+          "Baidu Inc"
+        ],
+        "openalex": "https://openalex.org/A5055701748"
+      },
+      {
+        "name": "Hong-Yu Li",
+        "id": "2115262377",
+        "affiliations": [
+          "Baidu (China)",
+          "Baidu Inc"
+        ],
+        "openalex": "https://openalex.org/A5100402298"
+      },
+      {
+        "name": "Jing Liu",
+        "id": "46700619",
+        "affiliations": [
+          "Baidu (China)",
+          "Baidu Inc"
+        ],
+        "openalex": "https://openalex.org/A5108392430"
+      },
+      {
+        "name": "Yu Zhang",
+        "id": "1682848",
+        "affiliations": [
+          "Harbin Institute of Technology",
+          "Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology, Harbin, China"
+        ],
+        "openalex": "https://openalex.org/A5100433666"
+      },
+      {
+        "name": "Q. She",
+        "id": "40430110",
+        "affiliations": []
+      },
+      {
+        "name": "Huan Wu",
+        "id": "2119107401",
+        "affiliations": []
+      },
+      {
+        "name": "Haifeng Wang",
+        "id": "144270731",
+        "affiliations": [
+          "Baidu (China)",
+          "Baidu Inc"
+        ],
+        "openalex": "https://openalex.org/A5100386405"
+      },
+      {
+        "name": "Ting Liu",
+        "id": "2324777587",
+        "affiliations": [
+          "Harbin Institute of Technology",
+          "Research Center for Social Computing and Information Retrieval, Harbin Institute of Technology, Harbin, China"
+        ],
+        "openalex": "https://openalex.org/A5100418165"
+      }
+    ],
+    "doi": "10.18653/v1/2022.findings-acl.105",
+    "url": "https://doi.org/10.18653/v1/2022.findings-acl.105",
+    "overlap": [],
+    "people": [
+      {
+        "name": "Haifeng Wang",
+        "org": "Baidu",
+        "year": 2016,
+        "source": "https://www.aclweb.org/aclwiki/ACL_Fellows",
+        "detail": "ACL Fellow · 2016 · Baidu",
+        "confidence": "verified",
+        "basis": "ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Baidu (China)"
+      }
+    ],
+    "institutions": [
+      "Harbin Institute of Technology",
+      "Baidu (China)"
+    ],
+    "status": "未知",
+    "reason": "版本获取或解析失败 · The operation was aborted due to timeout",
+    "tags": [
+      "用途未知"
+    ],
+    "attempts": [
+      {
+        "version": "ACL Anthology",
+        "pdf": "https://aclanthology.org/2022.findings-acl.105.pdf",
+        "reason": "版本获取或解析失败 · The operation was aborted due to timeout"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105"
+  },
+  {
+    "id": "E06",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "Language Is Not All You Need: Aligning Perception with Language Models",
+    "year": 2023,
+    "authors": [
+      {
+        "name": "Shao-Han Huang",
+        "id": "3110003",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127860967"
+      },
+      {
+        "name": "Li Dong",
+        "id": "145307652",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127853050"
+      },
+      {
+        "name": "Wen-Hui Wang",
+        "id": "51456429",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127805534"
+      },
+      {
+        "name": "Y. Hao",
+        "id": "34128716",
+        "affiliations": []
+      },
+      {
+        "name": "Saksham Singhal",
+        "id": "14839052",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5023837971"
+      },
+      {
+        "name": "Shu-Ming Ma",
+        "id": "2118866998",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5113130010"
+      },
+      {
+        "name": "Teng-Chao Lv",
+        "id": "1379581011",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5031963349"
+      },
+      {
+        "name": "Lei Cui",
+        "id": "2114843952",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127819401"
+      },
+      {
+        "name": "O. Mohammed",
+        "id": "1381993925",
+        "affiliations": []
+      },
+      {
+        "name": "Barun Patra",
+        "id": "27419446",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5076387701"
+      },
+      {
+        "name": "Qiang Liu",
+        "id": "47362268",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127853572"
+      },
+      {
+        "name": "Kriti Aggarwal",
+        "id": "2120571220",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127831055"
+      },
+      {
+        "name": "Zewen Chi",
+        "id": "46221722",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5077329331"
+      },
+      {
+        "name": "Nils Johan Bertil Bjorck",
+        "id": "2160643729",
+        "affiliations": []
+      },
+      {
+        "name": "Vishrav Chaudhary",
+        "id": "113810201",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5053028004"
+      },
+      {
+        "name": "Subhojit Som",
+        "id": "47348950",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5020732660"
+      },
+      {
+        "name": "Xia Song",
+        "id": "50706785",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5127859423"
+      },
+      {
+        "name": "Furu Wei",
+        "id": "49807919",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5014662947"
+      }
+    ],
+    "doi": "10.48550/arXiv.2302.14045",
+    "url": "https://doi.org/10.48550/arXiv.2302.14045",
+    "overlap": [],
+    "people": [],
+    "institutions": [],
+    "status": "支持",
+    "reason": "该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。",
+    "tags": [
+      "数据复用"
+    ],
+    "attempts": [
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2302.14045",
+        "sha256": "a6a848b830a5ceabaf4fd1cbd38d32572edca05d7db513398bca459f3cf6352a",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2302.14045",
+    "reference": "[CZC+21] Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021",
+    "anchor": "CZC+21",
+    "sha256": "a6a848b830a5ceabaf4fd1cbd38d32572edca05d7db513398bca459f3cf6352a",
+    "windows": [
+      {
+        "page": 12,
+        "section": "4.4.1 Evaluation Setup",
+        "marker": "[CZC+21]",
+        "context": "from the web page. Besides using the same prompt, KOSMOS-1 prepends the image before the prompt. Two example images from WebSRC are shown in Appendix C.3. Following the original paper [CZC+21], we use exact match (EM) and F1 scores as our evaluation metrics. 4.4.2 Results The experimental results are summarized in Table 8. We observe that KOSMOS-1 outperforms the LLM, indicating that KOSMOS-1 can benefit from the layout and style information of"
+      },
+      {
+        "page": 12,
+        "section": "4.4.1 Evaluation Setup",
+        "marker": "[CZC+21]",
+        "context": "model’s ability to understand the semantics and the structure of web pages. 4.4.1 Evaluation Setup We compare the performance on the Web-based Structural Reading Comprehension (WebSRC) dataset [CZC+21]. For comparisons, we train a language model (LLM) on the same text corpora with the same training setup as in KOSMOS-1. The LLM takes the text extracted from the web page as input. Its template of the prompt is “Given the context below from web page,"
+      },
+      {
+        "page": 4,
+        "section": "正文",
+        "marker": "[CZC+21]",
+        "context": "CIDEr, etc. 3 3 Flicker30k [YLHH14] Image captioning CIDEr, etc. 3 3 VQAv2 [GKSS+17] Visual question answering VQA acc. 3 3 VizWiz [GLS+18] Visual question answering VQA acc. 3 3 WebSRC [CZC+21] Web page question answering F1 score 3 Vision tasks ImageNet [DDS+09] Zero-shot image classification Top-1 acc. 3 CUB [WBW+11] Zero-shot image classification with descriptions Accuracy 3 Table 1: We evaluate the capabilities of KOSMOS-1 on language,"
+      },
+      {
+        "page": 26,
+        "section": "C.3 WebSRC Task Examples",
+        "marker": "[CZC+21]",
+        "context": "tasks in four categories: • Cloze and completion tasks: StoryCloze [MRL+17], HellaSwag [ZHB+19] • Winograd-style tasks: Winograd [LDM12b], Winogrande [SBBC20] • Commonsense reasoning: PIQA [BZB+20] • Three datasets from SuperGLUE benchmark [WPN+19]: BoolQ [CLC+19], CB [dMST19], COPA [RBG11] C.3 WebSRC Task Examples (a) Question is “What is the type of this drive?” (b) Question is “Who is the author of \"Cicada\"?” Figure 8: Examples form WebSRC [CZC+21]. 26"
+      },
+      {
+        "page": 12,
+        "section": "4.4.2 Results",
+        "marker": "WebSRC",
+        "context": "does not sacrifice its language abilities. Models EM F1 Using extracted text LLM 7.6 17.9 KOSMOS-1 15.8 31.3 Without using extracted text KOSMOS-1 3.8 10.6 Table 8: Zero-shot performance on WebSRC task. We report exact match (EM) and F1 scores. 4.5 Multimodal Chain-of-Thought Prompting Chain-of-thought prompting [WWS+22] allows large language models to generate a series of reasoning steps and decompose a multi-step problem into intermediate steps,"
+      }
+    ],
+    "page": 12,
+    "section": "4.4.1 Evaluation Setup",
+    "marker": "[CZC+21]",
+    "context": "model’s ability to understand the semantics and the structure of web pages. 4.4.1 Evaluation Setup We compare the performance on the Web-based Structural Reading Comprehension (WebSRC) dataset [CZC+21]. For comparisons, we train a language model (LLM) on the same text corpora with the same training setup as in KOSMOS-1. The LLM takes the text extracted from the web page as input. Its template of the prompt is “Given the context below from web page,",
+    "index": 1,
+    "quote": "We compare the performance on the Web-based Structural Reading Comprehension (WebSRC) dataset [CZC+21]."
+  },
+  {
+    "id": "E07",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+    "year": 2023,
+    "authors": [
+      {
+        "name": "Izzeddin Gur",
+        "id": "3737312",
+        "affiliations": [
+          "Google DeepMind (United Kingdom)",
+          "Google DeepMind"
+        ],
+        "openalex": "https://openalex.org/A5048764935"
+      },
+      {
+        "name": "Hiroki Furuta",
+        "id": "2052903664",
+        "affiliations": [
+          "Google DeepMind (United Kingdom)",
+          "The University of Tokyo",
+          "Google DeepMind"
+        ],
+        "openalex": "https://openalex.org/A5104017904"
+      },
+      {
+        "name": "Austin L. Huang",
+        "id": "2054859790",
+        "affiliations": []
+      },
+      {
+        "name": "Mustafa Safdari",
+        "id": "2093894693",
+        "affiliations": [
+          "Google DeepMind (United Kingdom)",
+          "Google DeepMind"
+        ],
+        "openalex": "https://openalex.org/A5034764475"
+      },
+      {
+        "name": "Yutaka Matsuo",
+        "id": "2153732825",
+        "affiliations": [
+          "The University of Tokyo"
+        ],
+        "openalex": "https://openalex.org/A5090592819"
+      },
+      {
+        "name": "Douglas Eck",
+        "id": "2396681",
+        "affiliations": [
+          "Google DeepMind (United Kingdom)",
+          "Google DeepMind"
+        ],
+        "openalex": "https://openalex.org/A5055592482"
+      },
+      {
+        "name": "Aleksandra Faust",
+        "id": "145520045",
+        "affiliations": [
+          "Google DeepMind (United Kingdom)",
+          "Google DeepMind"
+        ],
+        "openalex": "https://openalex.org/A5002971435"
+      }
+    ],
+    "doi": "10.48550/arXiv.2307.12856",
+    "url": "https://doi.org/10.48550/arXiv.2307.12856",
+    "overlap": [],
+    "people": [],
+    "institutions": [
+      "Google DeepMind (United Kingdom)",
+      "The University of Tokyo"
+    ],
+    "status": "支持",
+    "reason": "作者在WebSRC开发集上实际评测WebAgent，属于将该数据集用于测试；表中仅列成绩，未体现方法采用或对原工作的改进。",
+    "tags": [
+      "数据复用"
+    ],
+    "attempts": [
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2307.12856",
+        "sha256": "23b1129aa8b95ee0555d27fb5a5711717c482451b31dd1c4df64ad8cc2267d1a",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2307.12856",
+    "reference": "Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pp. 4173–4185, 2021b",
+    "anchor": "Chen 2021b",
+    "sha256": "23b1129aa8b95ee0555d27fb5a5711717c482451b31dd1c4df64ad8cc2267d1a",
+    "windows": [
+      {
+        "page": 6,
+        "section": "4 EXPERIMENTAL RESULTS",
+        "marker": "Chen et al., 2021b)",
+        "context": "automation by overcoming open-endedness and long context documents, we execute instruction-following tasks on real websites (Section 4.1). In Appendix E, we also test WebAgent on WebSRC (Chen et al., 2021b), a static HTML comprehension benchmark, compared to prior transformer models specialized for structured documents (Li et al., 2021b; Zhao et al., 2022). In addition, we quantify the performance of HTML-T5 itself on simulated web benchmark, MiniWoB++,"
+      },
+      {
+        "page": 19,
+        "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+        "marker": "Chen et al., 2021b)",
+        "context": "conference paper at ICLR 2024 E WEBSRC: STATIC HTML COMPREHENSION To emphasize the advantage of our modular approach, we test WebAgent on a static website comprehension benchmark, WebSRC (Chen et al., 2021b), which is a contextual QA dataset with HTML documents. The questions require an understanding of the spatial and logical structure of websites, and the answers are either text span on HTML or yes/no. For the comprehensive evaluation, WebSRC has three"
+      },
+      {
+        "page": 19,
+        "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+        "marker": "Chen et al., 2021b)",
+        "context": "(Zhao et al., 2022) 81.66 86.24 Flan-U-PaLM 40.01 47.56 HTML-T5-Large 73.09 76.66 HTML-T5-XL 74.73 78.73 WebAgent 75.50 85.75 WebAgent (oracle) 76.91 86.64 Table 6: Evaluation on WebSRC (Chen et al., 2021b) with dev set. WebAgent, our collaborative LLMs, enhances the performance from both single generalist (Flan-U-PaLM) or specialist LLMs (HTML-T5). WebAgent (oracle) uses oracle snippets that are guaranteed to include the answers, instead of those"
+      },
+      {
+        "page": 19,
+        "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+        "marker": "Chen et al., 2021b)",
+        "context": "for KV and Table tasks, compared to other baselines, which suggest that generalist LLMs are still not suitable for recognizing structural data such as table. Models EM F1 T-PLM (Chen et al., 2021b) 61.67 69.85 H-PLM (Chen et al., 2021b) 70.12 74.14 V-PLM (Chen et al., 2021b) 73.22 76.16 MarkupLM-Large (Li et al., 2021b) 74.43 80.54 TIE-Large (Zhao et al., 2022) 81.66 86.24 Flan-U-PaLM 40.01 47.56 HTML-T5-Large 73.09 76.66 HTML-T5-XL 74.73 78.73"
+      },
+      {
+        "page": 19,
+        "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+        "marker": "WebSRC",
+        "context": "documents. The questions require an understanding of the spatial and logical structure of websites, and the answers are either text span on HTML or yes/no. For the comprehensive evaluation, WebSRC has three different types of websites, KV, Comparison, and Table. KV task is a value extraction from the attribute key. Comparison task has several entities with the same attributes. Table task requires a structural understanding with header columns and"
+      },
+      {
+        "page": 19,
+        "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+        "marker": "WebSRC",
+        "context": "or specialist LLMs (HTML-T5). WebAgent (oracle) uses oracle snippets that are guaranteed to include the answers, instead of those predicted by finetuned HTML-T5.KV Compare Table EM 60 65 70 75 80 85 80.32 72.28 61.98 79.63 82.55 82.28 79.34 84.75 64.49 KV Compare Table F1 65 70 75 80 85 90 95 87.73 83.24 67.8 86.29 83.95 85.2885.9 90.82 80.6 MarkupLM TIE WebAgent Figure 7: The performance comparison on different types of websites in WebSRC dev set. 19"
+      }
+    ],
+    "page": 19,
+    "section": "E WEBSRC: STATIC HTML COMPREHENSION",
+    "marker": "Chen et al., 2021b)",
+    "context": "(Zhao et al., 2022) 81.66 86.24 Flan-U-PaLM 40.01 47.56 HTML-T5-Large 73.09 76.66 HTML-T5-XL 74.73 78.73 WebAgent 75.50 85.75 WebAgent (oracle) 76.91 86.64 Table 6: Evaluation on WebSRC (Chen et al., 2021b) with dev set. WebAgent, our collaborative LLMs, enhances the performance from both single generalist (Flan-U-PaLM) or specialist LLMs (HTML-T5). WebAgent (oracle) uses oracle snippets that are guaranteed to include the answers, instead of those",
+    "index": 2,
+    "quote": "Table 6: Evaluation on WebSRC (Chen et al., 2021b) with dev set."
+  },
+  {
+    "id": "E08",
+    "target": "10.18653/v1/2021.emnlp-main.343",
+    "title": "LMMs-Eval: Reality Check on the Evaluation of Large Multimodal Models",
+    "year": 2024,
+    "authors": [
+      {
+        "name": "Kai-Chen Zhang",
+        "id": "2386208144",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5040275077"
+      },
+      {
+        "name": "Bo Li",
+        "id": "2310709478",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5107839929"
+      },
+      {
+        "name": "Pei-Yuan Zhang",
+        "id": "2265621323",
+        "affiliations": [],
+        "openalex": null
+      },
+      {
+        "name": "Fanyi Pu",
+        "id": "2219698305",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5109714657"
+      },
+      {
+        "name": "J. A. Cahyono",
+        "id": "2309248954",
+        "affiliations": []
+      },
+      {
+        "name": "Kai-Rui Hu",
+        "id": "2312180931",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5109778666"
+      },
+      {
+        "name": "Yuhao Dong",
+        "id": "2292401742",
+        "affiliations": []
+      },
+      {
+        "name": "Shuai Liu",
+        "id": "2257375680",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5101711521"
+      },
+      {
+        "name": "Yuan-Han Zhang",
+        "id": "2145784327",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5044677327"
+      },
+      {
+        "name": "Jingkang Yang",
+        "id": "2295601",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5075948339"
+      },
+      {
+        "name": "Chun-Yuan Li",
+        "id": "2264692022",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5107893340"
+      },
+      {
+        "name": "Ziwei Liu",
+        "id": "2279869111",
+        "affiliations": [],
+        "openalex": "https://openalex.org/A5115589625"
+      }
+    ],
+    "doi": "10.18653/v1/2025.findings-naacl.51",
+    "url": "https://doi.org/10.18653/v1/2025.findings-naacl.51",
+    "overlap": [],
+    "people": [],
+    "institutions": [],
+    "status": "未知",
+    "reason": "二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。",
+    "tags": [
+      "用途未知"
+    ],
+    "attempts": [
+      {
+        "version": "ACL Anthology",
+        "pdf": "https://aclanthology.org/2025.findings-naacl.51.pdf",
+        "sha256": "c976d44c5095c767535bf36a3ea7a9b1af91ce79389f09131ca864dea26874e5",
+        "reason": "二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。"
+      },
+      {
+        "version": "arXiv",
+        "pdf": "https://arxiv.org/pdf/2407.12772",
+        "sha256": "de1be6b20813613cb1de527483d95806253d8b2527276bc84c0a5b24125fcb86",
+        "reason": "已定位正文"
+      }
+    ],
+    "identityUrl": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51",
+    "version": "arXiv",
+    "pdf": "https://arxiv.org/pdf/2407.12772",
+    "reference": "Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension",
+    "anchor": "Chen 2021",
+    "sha256": "de1be6b20813613cb1de527483d95806253d8b2527276bc84c0a5b24125fcb86",
+    "windows": [
+      {
+        "page": 34,
+        "section": "F.1 Unified Evaluation Results with",
+        "marker": "Chen et al., 2021)",
+        "context": "et al., 2019b) Text Understanding Short Answer 5000 / 5734 val / test VisualWebBench (Liu et al., 2024b) Webpage Understanding / OCR / Reasoning Short Answer / Muiti-Choice 1536 test VizwizVQA (Gurari et al., 2018) Low Quality Image Understanding Short Answer 8000 / 4319 test / val VQAv2 (Goyal et al., 2017) Visual QA Free-form 447793 / 214354 test / val WebSRC (Chen et al., 2021) Structure of Webpage Short Answer / Yes or No 40357 / 52826 test / dev"
+      }
+    ],
+    "page": 34,
+    "section": "F.1 Unified Evaluation Results with",
+    "marker": "Chen et al., 2021)",
+    "context": "et al., 2019b) Text Understanding Short Answer 5000 / 5734 val / test VisualWebBench (Liu et al., 2024b) Webpage Understanding / OCR / Reasoning Short Answer / Muiti-Choice 1536 test VizwizVQA (Gurari et al., 2018) Low Quality Image Understanding Short Answer 8000 / 4319 test / val VQAv2 (Goyal et al., 2017) Visual QA Free-form 447793 / 214354 test / val WebSRC (Chen et al., 2021) Structure of Webpage Short Answer / Yes or No 40357 / 52826 test / dev"
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "http": 30,
+  "calls": 12,
+  "hits": 0,
+  "found": 141,
+  "unique": 140,
+  "eligible": 99,
+  "checked": 6,
+  "supported": 3,
+  "filtered": 3,
+  "unknown": 2
+}

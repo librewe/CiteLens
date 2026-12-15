@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "target": {
+    "title": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension",
+    "year": 2021,
+    "doi": "10.18653/v1/2021.emnlp-main.343"
+  },
+  "scope": "WebSRC 试点同批 8 篇后续引用文献。三轮运行的 E01–E08 指向同一批论文，可作小样本配对评测。",
+  "adjudication": {
+    "status": "assistant-review-draft",
+    "reviewedOn": "2026-12-15",
+    "note": "参考标签由既有运行保存的短引/语境与 WSL 本地缓存 PDF 全文复核形成，是单评审草稿，不是已经多人标注的正式金标；正式提交前应由组员逐条确认并记录意见。"
+  },
+  "labelPolicy": {
+    "statuses": ["支持", "过滤"],
+    "unknown": "“未知”是系统弃权，不是引用意图的金标类别；端到端准确率把弃权记为未答对，覆盖内准确率只统计实际给出支持/过滤的条目。",
+    "support": "方法采用、工作扩展、数据复用或有明确正面评价；仅使用数据集属于数据复用，不等于方法采用或正面评价。",
+    "filter": "明确的背景提及、方法区别、基线比较或局限讨论。"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "gold": { "status": "支持", "tags": ["数据复用"], "confidence": "high" },
+      "source": "arXiv:2212.02623，第 6 页，§4.2 Supervised Pretraining Tasks 的 Question Answering 段",
+      "basis": "原文在监督预训练任务中写“We use WebSRC [3], ...”，并描述用问答任务模板把文档与答案构造成训练目标；属于实际用其数据构造训练样本，不只是背景。"
+    },
+    {
+      "id": "E02",
+      "title": "Unifying Multimodal Retrieval via Document Screenshot Embedding",
+      "gold": { "status": "过滤", "tags": ["背景提及"], "confidence": "high" },
+      "source": "arXiv:2406.11251，第 3 页，§2.3 Document Retrieval Datasets",
+      "basis": "原句以“existing datasets ... include ... WebSRC”并列介绍文档图像问答数据集；没有实际使用、评测或评价目标的证据。"
+    },
+    {
+      "id": "E03",
+      "title": "Visually Guided Generative Text-Layout Pre-training for Document Intelligence",
+      "gold": { "status": "过滤", "tags": ["背景提及"], "confidence": "high" },
+      "source": "arXiv:2403.16516，第 1 页，Introduction",
+      "basis": "原文把 Chen et al. (2021) 与 Lee et al. (2022) 并列作为“空间布局信息很重要”的背景支撑，没有明确采用、数据复用或正面评价。"
+    },
+    {
+      "id": "E04",
+      "title": "Atomic-to-Compositional Generalization for Mobile Agents with A New Benchmark and Scheduling System",
+      "gold": { "status": "过滤", "tags": ["背景提及"], "confidence": "high" },
+      "source": "arXiv:2506.08972，第 4 页，§2.2 GUI Agent Evaluation",
+      "basis": "原文把 [46–48] 列为界面理解类基准的分类示例；扩读后仍是相关工作/基准综述，不是本文实际使用目标数据集或方法的证据。目标书目编号为 [47]。"
+    },
+    {
+      "id": "E05",
+      "title": "\\textrm{DuReader}_{\\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering",
+      "gold": { "status": "过滤", "tags": ["背景提及"], "confidence": "high" },
+      "source": "ACL Findings 2022，第 4 页，§3.2.3；见第二轮归档 E05 的已核验短引",
+      "basis": "原文明确写“We do not ... utilize DOM structures as in (Chen et al., 2021) to represent web-pages”，属于方法区别；不构成正向影响。"
+    },
+    {
+      "id": "E06",
+      "title": "Language Is Not All You Need: Aligning Perception with Language Models",
+      "gold": { "status": "支持", "tags": ["数据复用"], "confidence": "high" },
+      "source": "arXiv:2302.14045，第 12 页，§4.4.1 Evaluation Setup",
+      "basis": "原文明确在 WebSRC 数据集上比较模型表现（短引“We compare the performance on the ... WebSRC dataset ...”），属于实际使用该数据集做评测，而不是方法采用或正面评价。"
+    },
+    {
+      "id": "E07",
+      "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+      "gold": { "status": "支持", "tags": ["数据复用"], "confidence": "high" },
+      "source": "arXiv:2307.12856，第 19 页，Appendix E / Table 6",
+      "basis": "表 6 标题为“Evaluation on WebSRC (Chen et al., 2021b) with dev set”，作者在 WebSRC 开发集上实际评测 WebAgent 及基线；只支持数据复用。"
+    },
+    {
+      "id": "E08",
+      "title": "LMMs-Eval: Reality Check on the Evaluation of Large Multimodal Models",
+      "gold": { "status": "支持", "tags": ["数据复用"], "confidence": "medium" },
+      "source": "ACL Findings 2025，第 34 页，Table 25 “Dataset Statistics in LMMS-EVAL”",
+      "basis": "完整 PDF 第 34 页表题与表注写明该表是 LMMS-EVAL 的“initial set of tasks”、列出“diverse datasets employed”，其中 WebSRC 一行给出任务类型、样本量和划分，说明它属于评测框架实际采用的任务集合，倾向数据复用。原系统短窗口漏掉表题/表注，所以该条作为中等置信度参考标签。",
+      "sensitivity": "若小组认为表注仍不足以证明实际使用，可将本条改判“未知”；评测同时报告排除 E08 的高置信度子集。"
+    }
+  ]
+}

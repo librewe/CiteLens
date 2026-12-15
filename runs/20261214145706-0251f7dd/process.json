@@ -1,0 +1,527 @@
+[
+  {
+    "time": "2026-12-14T14:57:06.601Z",
+    "stage": "任务",
+    "action": "开始探索",
+    "detail": "陈露 · 2021–2023",
+    "url": ""
+  },
+  {
+    "time": "2026-12-14T14:57:06.720Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "x-lance.sjtu.edu.cn · 63 KB",
+    "url": "https://x-lance.sjtu.edu.cn/js/members-data.js"
+  },
+  {
+    "time": "2026-12-14T14:57:06.720Z",
+    "stage": "消歧",
+    "action": "实验室名录命中",
+    "detail": "上海交通大学 X-LANCE · 陈露 / Lu Chen · 另逐篇核对机构",
+    "url": "https://x-lance.sjtu.edu.cn/js/members-data.js"
+  },
+  {
+    "time": "2026-12-14T14:57:07.761Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 25 KB",
+    "url": "https://aclanthology.org/people/lu-chen/"
+  },
+  {
+    "time": "2026-12-14T14:57:07.776Z",
+    "stage": "消歧",
+    "action": "追查同名页",
+    "detail": "发现 4 个相同英文署名的入口，最多展开 8 个。按机构和合作者复核。",
+    "url": "https://aclanthology.org/people/lu-chen/"
+  },
+  {
+    "time": "2026-12-14T14:57:09.564Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 166 KB",
+    "url": "https://aclanthology.org/people/lu-chen/unverified/"
+  },
+  {
+    "time": "2026-12-14T14:57:10.804Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 23 KB",
+    "url": "https://aclanthology.org/people/lu-chen-0405/"
+  },
+  {
+    "time": "2026-12-14T14:57:12.093Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 32 KB",
+    "url": "https://aclanthology.org/people/lu-chen-3876/"
+  },
+  {
+    "time": "2026-12-14T14:57:13.437Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 63 KB",
+    "url": "https://aclanthology.org/people/lu-chen-4806/"
+  },
+  {
+    "time": "2026-12-14T14:57:13.446Z",
+    "stage": "选篇",
+    "action": "汇总发表记录",
+    "detail": "5 个作者页 · 时间范围内 14 个不同题名",
+    "url": ""
+  },
+  {
+    "time": "2026-12-14T14:57:14.999Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 22 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.naacl-main.132"
+  },
+  {
+    "time": "2026-12-14T14:57:15.891Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 26 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343"
+  },
+  {
+    "time": "2026-12-14T14:57:15.891Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension · 通讯作者，OpenAlex 被引 146 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343"
+  },
+  {
+    "time": "2026-12-14T14:57:17.155Z",
+    "stage": "检索",
+    "action": "稍后重试",
+    "detail": "www.aclweb.org · fetch failed",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:57:18.806Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "www.aclweb.org · 43 KB",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:57:18.824Z",
+    "stage": "身份",
+    "action": "加载学术名录",
+    "detail": "获取 107 条公开名录记录，用于筛选与复核。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-14T14:57:20.300Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.semanticscholar.org · 116 KB",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&limit=500"
+  },
+  {
+    "time": "2026-12-14T14:57:20.339Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "141 条记录 → 140 条去重 → 99 条年份与来源合格 → 取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&limit=500"
+  },
+  {
+    "time": "2026-12-14T14:57:20.344Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E01 · Unifying Vision, Text, and Layout for Universal Document Processing",
+    "url": "https://doi.org/10.1109/CVPR52729.2023.01845"
+  },
+  {
+    "time": "2026-12-14T14:57:21.236Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 21 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845"
+  },
+  {
+    "time": "2026-12-14T14:57:21.237Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E01 · Mohit Bansal · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:57:37.895Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 8820 KB",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-14T14:57:38.227Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E01 · 3 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-14T14:57:38.878Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E01 · 首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-14T14:57:39.585Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E01 · 在监督预训练任务中明确将 WebSRC 列为问答任务的训练数据（“We use WebSRC [3]”），属于实际使用其数据构造训练样本，而非仅背景提及。",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-14T14:57:39.589Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E02 · Unifying Multimodal Retrieval via Document Screenshot Embedding",
+    "url": "https://doi.org/10.48550/arXiv.2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:57:41.227Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 18 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:57:41.228Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E02 · Jimmy Lin · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:58:11.233Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "aclanthology.org · The operation was aborted due to timeout",
+    "url": "https://aclanthology.org/2024.emnlp-main.373.pdf"
+  },
+  {
+    "time": "2026-12-14T14:58:11.233Z",
+    "stage": "核查",
+    "action": "切换公开版本",
+    "detail": "E02 · 版本获取或解析失败 · The operation was aborted due to timeout 改查 arXiv",
+    "url": "https://arxiv.org/pdf/2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:58:16.496Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 6642 KB",
+    "url": "https://arxiv.org/pdf/2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:58:16.813Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E02 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:58:17.985Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E02 · 该句仅将 WebSRC 与其他文档图像问答数据集并列枚举，作为相关工作背景介绍，未说明实际使用、改进或评价。",
+    "url": "https://arxiv.org/pdf/2406.11251"
+  },
+  {
+    "time": "2026-12-14T14:58:17.992Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E03 · Visually Guided Generative Text-Layout Pre-training for Document Intelligence",
+    "url": "https://doi.org/10.48550/arXiv.2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:58:19.068Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 18 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:58:19.069Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E03 · Qun Liu · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:58:19.069Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E03 · Kam-Fai Wong · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:58:49.070Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "aclanthology.org · The operation was aborted due to timeout",
+    "url": "https://aclanthology.org/2024.naacl-long.264.pdf"
+  },
+  {
+    "time": "2026-12-14T14:58:49.071Z",
+    "stage": "核查",
+    "action": "切换公开版本",
+    "detail": "E03 · 版本获取或解析失败 · The operation was aborted due to timeout 改查 arXiv",
+    "url": "https://arxiv.org/pdf/2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:59:06.793Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 17137 KB",
+    "url": "https://arxiv.org/pdf/2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:59:07.154Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E03 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:59:07.857Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E03 · 该句仅将 Chen et al., 2021 与 Lee et al., 2022 并列作为空间布局信息重要性的背景支撑，未说明采用其方法、复用其数据或给出具体褒义评价。",
+    "url": "https://arxiv.org/pdf/2403.16516"
+  },
+  {
+    "time": "2026-12-14T14:59:07.865Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E04 · Atomic-to-Compositional Generalization for Mobile Agents with A New Benchmark and Scheduling System",
+    "url": "https://doi.org/10.48550/arXiv.2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:09.470Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 21 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:09.471Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E04 · Ming Zhou · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:59:11.737Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 3481 KB",
+    "url": "https://arxiv.org/pdf/2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:11.957Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E04 · 47 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:12.724Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E04 · 首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+    "url": "https://arxiv.org/pdf/2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:13.559Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E04 · 该句仅在GUI智能体评测基准分类中把[46–48]列为界面理解类基准的枚举示例，未说明具体使用、改进或评价，属背景介绍。",
+    "url": "https://arxiv.org/pdf/2506.08972"
+  },
+  {
+    "time": "2026-12-14T14:59:13.563Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E05 · \\textrm{DuReader}_{\\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering",
+    "url": "https://doi.org/10.18653/v1/2022.findings-acl.105"
+  },
+  {
+    "time": "2026-12-14T14:59:14.861Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 22 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105"
+  },
+  {
+    "time": "2026-12-14T14:59:14.863Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E05 · Haifeng Wang · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Baidu (China)",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-14T14:59:44.865Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "aclanthology.org · The operation was aborted due to timeout",
+    "url": "https://aclanthology.org/2022.findings-acl.105.pdf"
+  },
+  {
+    "time": "2026-12-14T14:59:44.865Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E05 · 版本获取或解析失败 · The operation was aborted due to timeout",
+    "url": "https://doi.org/10.18653/v1/2022.findings-acl.105"
+  },
+  {
+    "time": "2026-12-14T14:59:44.872Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E06 · Language Is Not All You Need: Aligning Perception with Language Models",
+    "url": "https://doi.org/10.48550/arXiv.2302.14045"
+  },
+  {
+    "time": "2026-12-14T14:59:48.588Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 26 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045"
+  },
+  {
+    "time": "2026-12-14T14:59:50.469Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 3656 KB",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-14T14:59:50.693Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E06 · CZC+21 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-14T14:59:51.868Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E06 · 该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-14T14:59:51.874Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E07 · A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+    "url": "https://doi.org/10.48550/arXiv.2307.12856"
+  },
+  {
+    "time": "2026-12-14T14:59:52.732Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 22 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856"
+  },
+  {
+    "time": "2026-12-14T14:59:55.425Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 1968 KB",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-14T14:59:55.669Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E07 · Chen 2021b · 找到 6 处正文语境",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-14T14:59:56.513Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E07 · 作者在WebSRC开发集上实际评测WebAgent，属于将该数据集用于测试；表中仅列成绩，未体现方法采用或对原工作的改进。",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-14T14:59:56.518Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E08 · LMMs-Eval: Reality Check on the Evaluation of Large Multimodal Models",
+    "url": "https://doi.org/10.18653/v1/2025.findings-naacl.51"
+  },
+  {
+    "time": "2026-12-14T14:59:57.382Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "api.openalex.org · 20 KB",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51"
+  },
+  {
+    "time": "2026-12-14T15:00:02.872Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "aclanthology.org · 24400 KB",
+    "url": "https://aclanthology.org/2025.findings-naacl.51.pdf"
+  },
+  {
+    "time": "2026-12-14T15:00:03.177Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E08 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://aclanthology.org/2025.findings-naacl.51.pdf"
+  },
+  {
+    "time": "2026-12-14T15:00:09.666Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E08 · 首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+    "url": "https://aclanthology.org/2025.findings-naacl.51.pdf"
+  },
+  {
+    "time": "2026-12-14T15:00:11.097Z",
+    "stage": "核查",
+    "action": "切换公开版本",
+    "detail": "E08 · 二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。 改查 arXiv",
+    "url": "https://arxiv.org/pdf/2407.12772"
+  },
+  {
+    "time": "2026-12-14T15:00:40.869Z",
+    "stage": "检索",
+    "action": "读取来源",
+    "detail": "arxiv.org · 24329 KB",
+    "url": "https://arxiv.org/pdf/2407.12772"
+  },
+  {
+    "time": "2026-12-14T15:00:41.124Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E08 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2407.12772"
+  },
+  {
+    "time": "2026-12-14T15:00:42.070Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E08 · 首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+    "url": "https://arxiv.org/pdf/2407.12772"
+  },
+  {
+    "time": "2026-12-14T15:00:42.778Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E08 · 二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。",
+    "url": "https://arxiv.org/pdf/2407.12772"
+  },
+  {
+    "time": "2026-12-14T15:00:42.786Z",
+    "stage": "任务",
+    "action": "结束探索",
+    "detail": "已保存 8 条证据记录",
+    "url": ""
+  }
+]

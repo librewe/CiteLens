@@ -1,0 +1,1029 @@
+{
+  "schemaVersion": 1,
+  "method": "evals/gold.json 的单评审参考标签对照 runs/ 中三轮真实输出；未知按弃权处理。消融为对已保存模型响应的离线反事实回放。",
+  "sample": {
+    "cases": 8,
+    "support": 4,
+    "filter": 4,
+    "highConfidence": 7,
+    "commonRetrievable": 7,
+    "excludedFromCommon": [
+      "E05"
+    ],
+    "adjudicationStatus": "assistant-review-draft"
+  },
+  "cases": [
+    {
+      "id": "E01",
+      "title": "Unifying Vision, Text, and Layout for Universal Document Processing",
+      "goldStatus": "支持",
+      "goldTags": [
+        "数据复用"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E02",
+      "title": "Unifying Multimodal Retrieval via Document Screenshot Embedding",
+      "goldStatus": "过滤",
+      "goldTags": [
+        "背景提及"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E03",
+      "title": "Visually Guided Generative Text-Layout Pre-training for Document Intelligence",
+      "goldStatus": "过滤",
+      "goldTags": [
+        "背景提及"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E04",
+      "title": "Atomic-to-Compositional Generalization for Mobile Agents with A New Benchmark and Scheduling System",
+      "goldStatus": "过滤",
+      "goldTags": [
+        "背景提及"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E05",
+      "title": "\\textrm{DuReader}_{\\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering",
+      "goldStatus": "过滤",
+      "goldTags": [
+        "背景提及"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E06",
+      "title": "Language Is Not All You Need: Aligning Perception with Language Models",
+      "goldStatus": "支持",
+      "goldTags": [
+        "数据复用"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E07",
+      "title": "A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis",
+      "goldStatus": "支持",
+      "goldTags": [
+        "数据复用"
+      ],
+      "confidence": "high"
+    },
+    {
+      "id": "E08",
+      "title": "LMMs-Eval: Reality Check on the Evaluation of Large Multimodal Models",
+      "goldStatus": "支持",
+      "goldTags": [
+        "数据复用"
+      ],
+      "confidence": "medium"
+    }
+  ],
+  "experiments": [
+    {
+      "id": "r1",
+      "label": "第一轮 · 初始提示词",
+      "note": "首轮模型返回 stop 时直接记未知，归档实际结果。",
+      "runId": "20261214020543-5a6fff08",
+      "predictions": {
+        "E01": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E02": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        },
+        "E03": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        },
+        "E04": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        },
+        "E05": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        },
+        "E06": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E07": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E08": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        }
+      },
+      "retrievalFailures": [],
+      "trace": {
+        "decided": 3,
+        "complete": 3,
+        "rate": 1,
+        "checks": {
+          "quoteLength": 3,
+          "quoteInContext": 3,
+          "markerWithinQuote": 3,
+          "page": 3,
+          "section": 3,
+          "source": 3,
+          "fingerprint": 3,
+          "labelSchema": 3
+        },
+        "failures": []
+      },
+      "usage": {
+        "calls": 8,
+        "http": 14,
+        "cacheHits": 12,
+        "httpBudget": 80,
+        "modelBudget": 18,
+        "counts": {
+          "found": 141,
+          "unique": 140,
+          "eligible": 99,
+          "supported": 3,
+          "filtered": 0,
+          "unknown": 5
+        },
+        "tokens": {
+          "prompt": 5989,
+          "completion": 671,
+          "total": 6660
+        }
+      },
+      "metrics": {
+        "total": 8,
+        "decided": 3,
+        "coverage": 0.375,
+        "correct": 3,
+        "endToEndAccuracy": 0.375,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "macroF1": 0.4286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 0,
+            "未知": 4
+          }
+        }
+      },
+      "highConfidence": {
+        "total": 7,
+        "decided": 3,
+        "coverage": 0.4286,
+        "correct": 3,
+        "endToEndAccuracy": 0.4286,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "过滤": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "macroF1": 0.5,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 0,
+            "未知": 4
+          }
+        }
+      },
+      "commonRetrievable": {
+        "total": 7,
+        "decided": 3,
+        "coverage": 0.4286,
+        "correct": 3,
+        "endToEndAccuracy": 0.4286,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0,
+            "recall": 0,
+            "f1": 0
+          }
+        },
+        "macroF1": 0.4286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 0,
+            "未知": 3
+          }
+        }
+      }
+    },
+    {
+      "id": "r2",
+      "label": "第二轮 · 修订提示词并扩读",
+      "note": "修订提示词并允许首轮 stop/expand 后扩读；尚无结果表守卫。",
+      "runId": "20261214020845-f34fe8e9",
+      "predictions": {
+        "E01": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E02": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E03": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E04": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E05": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E06": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E07": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E08": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        }
+      },
+      "retrievalFailures": [],
+      "trace": {
+        "decided": 8,
+        "complete": 8,
+        "rate": 1,
+        "checks": {
+          "quoteLength": 8,
+          "quoteInContext": 8,
+          "markerWithinQuote": 8,
+          "page": 8,
+          "section": 8,
+          "source": 8,
+          "fingerprint": 8,
+          "labelSchema": 8
+        },
+        "failures": []
+      },
+      "usage": {
+        "calls": 9,
+        "http": 0,
+        "cacheHits": 26,
+        "httpBudget": 80,
+        "modelBudget": 18,
+        "counts": {
+          "found": 141,
+          "unique": 140,
+          "eligible": 99,
+          "supported": 3,
+          "filtered": 5,
+          "unknown": 0
+        },
+        "tokens": {
+          "prompt": 7065,
+          "completion": 784,
+          "total": 7849
+        }
+      },
+      "metrics": {
+        "total": 8,
+        "decided": 8,
+        "coverage": 1,
+        "correct": 7,
+        "endToEndAccuracy": 0.875,
+        "selectiveAccuracy": 0.875,
+        "tagExactAccuracyOnDecided": 0.875,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8889
+          }
+        },
+        "macroF1": 0.873,
+        "falseSupports": 0,
+        "falseFilters": 1,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 1,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "highConfidence": {
+        "total": 7,
+        "decided": 7,
+        "coverage": 1,
+        "correct": 7,
+        "endToEndAccuracy": 1,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 1,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "commonRetrievable": {
+        "total": 7,
+        "decided": 7,
+        "coverage": 1,
+        "correct": 6,
+        "endToEndAccuracy": 0.8571,
+        "selectiveAccuracy": 0.8571,
+        "tagExactAccuracyOnDecided": 0.8571,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0.75,
+            "recall": 1,
+            "f1": 0.8571
+          }
+        },
+        "macroF1": 0.8571,
+        "falseSupports": 0,
+        "falseFilters": 1,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 1,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "r3",
+      "label": "当前版 · 结果表守卫与身份修复",
+      "note": "最新真实运行；新增结果表守卫，身份修复生效。E05 本次 PDF 超时，属于基础设施失败。",
+      "runId": "20261214145706-0251f7dd",
+      "predictions": {
+        "E01": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E02": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E03": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E04": {
+          "status": "过滤",
+          "tags": [
+            "背景提及"
+          ],
+          "retrievalFailure": false
+        },
+        "E05": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": true
+        },
+        "E06": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E07": {
+          "status": "支持",
+          "tags": [
+            "数据复用"
+          ],
+          "retrievalFailure": false
+        },
+        "E08": {
+          "status": "未知",
+          "tags": [
+            "用途未知"
+          ],
+          "retrievalFailure": false
+        }
+      },
+      "retrievalFailures": [
+        "E05"
+      ],
+      "trace": {
+        "decided": 6,
+        "complete": 6,
+        "rate": 1,
+        "checks": {
+          "quoteLength": 6,
+          "quoteInContext": 6,
+          "markerWithinQuote": 6,
+          "page": 6,
+          "section": 6,
+          "source": 6,
+          "fingerprint": 6,
+          "labelSchema": 6
+        },
+        "failures": []
+      },
+      "usage": {
+        "calls": 12,
+        "http": 30,
+        "cacheHits": 0,
+        "httpBudget": 80,
+        "modelBudget": 18,
+        "counts": {
+          "found": 141,
+          "unique": 140,
+          "eligible": 99,
+          "supported": 3,
+          "filtered": 3,
+          "unknown": 2
+        },
+        "tokens": {
+          "prompt": 10534,
+          "completion": 1140,
+          "total": 11674
+        }
+      },
+      "metrics": {
+        "total": 8,
+        "decided": 6,
+        "coverage": 0.75,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          }
+        },
+        "macroF1": 0.8571,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "highConfidence": {
+        "total": 7,
+        "decided": 6,
+        "coverage": 0.8571,
+        "correct": 6,
+        "endToEndAccuracy": 0.8571,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          }
+        },
+        "macroF1": 0.9286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "commonRetrievable": {
+        "total": 7,
+        "decided": 6,
+        "coverage": 0.8571,
+        "correct": 6,
+        "endToEndAccuracy": 0.8571,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 1,
+            "f1": 1
+          }
+        },
+        "macroF1": 0.9286,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 0
+          }
+        }
+      }
+    }
+  ],
+  "ablations": [
+    {
+      "id": "r2-expansion-off",
+      "label": "第二轮 · 关闭首轮后的扩读",
+      "baseExperiment": "r2",
+      "module": "上下文扩读",
+      "counterfactual": "仅保留每条证据的首个原始模型响应；首轮为 expand 或 stop 时记未知。不调用模型。",
+      "metrics": {
+        "total": 8,
+        "decided": 7,
+        "coverage": 0.875,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 0.8571,
+        "tagExactAccuracyOnDecided": 0.8571,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          }
+        },
+        "macroF1": 0.8036,
+        "falseSupports": 0,
+        "falseFilters": 1,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 1,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "baselineMetrics": {
+        "total": 8,
+        "decided": 8,
+        "coverage": 1,
+        "correct": 7,
+        "endToEndAccuracy": 0.875,
+        "selectiveAccuracy": 0.875,
+        "tagExactAccuracyOnDecided": 0.875,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0.8,
+            "recall": 1,
+            "f1": 0.8889
+          }
+        },
+        "macroF1": 0.873,
+        "falseSupports": 0,
+        "falseFilters": 1,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 1,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 4,
+            "未知": 0
+          }
+        }
+      },
+      "differences": [
+        {
+          "id": "E04",
+          "gold": "过滤",
+          "off": {
+            "status": "未知",
+            "tags": [
+              "用途未知"
+            ]
+          },
+          "full": {
+            "status": "过滤",
+            "tags": [
+              "背景提及"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-expansion-off",
+      "label": "当前版 · 关闭首轮后的扩读",
+      "baseExperiment": "r3",
+      "module": "上下文扩读",
+      "counterfactual": "仅保留每条证据的首个原始模型响应；不调用模型。",
+      "metrics": {
+        "total": 8,
+        "decided": 4,
+        "coverage": 0.5,
+        "correct": 4,
+        "endToEndAccuracy": 0.5,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 0.5,
+            "f1": 0.6667
+          }
+        },
+        "macroF1": 0.6667,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 2,
+            "过滤": 0,
+            "未知": 2
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 2,
+            "未知": 2
+          }
+        }
+      },
+      "baselineMetrics": {
+        "total": 8,
+        "decided": 6,
+        "coverage": 0.75,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          }
+        },
+        "macroF1": 0.8571,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "differences": [
+        {
+          "id": "E01",
+          "gold": "支持",
+          "off": {
+            "status": "未知",
+            "tags": [
+              "用途未知"
+            ]
+          },
+          "full": {
+            "status": "支持",
+            "tags": [
+              "数据复用"
+            ]
+          }
+        },
+        {
+          "id": "E04",
+          "gold": "过滤",
+          "off": {
+            "status": "未知",
+            "tags": [
+              "用途未知"
+            ]
+          },
+          "full": {
+            "status": "过滤",
+            "tags": [
+              "背景提及"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "r3-guard-off",
+      "label": "当前版 · 忽略结果表过滤守卫",
+      "baseExperiment": "r3",
+      "module": "结果表过滤守卫",
+      "counterfactual": "忽略结果表守卫，取每条证据首个可接受的原始 decide；保留已记录的扩读与版本切换。不调用模型。",
+      "metrics": {
+        "total": 8,
+        "decided": 7,
+        "coverage": 0.875,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 0.8571,
+        "tagExactAccuracyOnDecided": 0.8571,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          }
+        },
+        "macroF1": 0.8036,
+        "falseSupports": 0,
+        "falseFilters": 1,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 1,
+            "未知": 0
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "baselineMetrics": {
+        "total": 8,
+        "decided": 6,
+        "coverage": 0.75,
+        "correct": 6,
+        "endToEndAccuracy": 0.75,
+        "selectiveAccuracy": 1,
+        "tagExactAccuracyOnDecided": 1,
+        "perClass": {
+          "支持": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "过滤": {
+            "precision": 1,
+            "recall": 0.75,
+            "f1": 0.8571
+          }
+        },
+        "macroF1": 0.8571,
+        "falseSupports": 0,
+        "falseFilters": 0,
+        "confusion": {
+          "支持": {
+            "支持": 3,
+            "过滤": 0,
+            "未知": 1
+          },
+          "过滤": {
+            "支持": 0,
+            "过滤": 3,
+            "未知": 1
+          }
+        }
+      },
+      "differences": [
+        {
+          "id": "E08",
+          "gold": "支持",
+          "off": {
+            "status": "过滤",
+            "tags": [
+              "背景提及"
+            ]
+          },
+          "full": {
+            "status": "未知",
+            "tags": [
+              "用途未知"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
