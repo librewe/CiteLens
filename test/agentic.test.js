@@ -876,6 +876,33 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
     (await review({ ...baseline, tags: ['方法采用'] }, { verdict: 'uphold', tags: [], reason: '旧格式回答。' })).verdict,
     'uphold',
   )
+
+  // A practice credited to two co-cited works stays a support but is flagged for a person.
+  const follow = {
+    id: 'E10',
+    title: 'Citing',
+    status: '支持',
+    tags: ['方法采用'],
+    quote: 'We follow Wang et al. (2020) and Cao et al. (2021), using a grammar-based syntactic neural decoder.',
+    reason: '沿用解码器。',
+  }
+  const flagged = await review(follow, {
+    verdict: 'uphold',
+    tags: [],
+    role: 'component',
+    praise: 'none',
+    source: 'shared',
+    reason: '解码器同时来自两篇工作。',
+  })
+  assert.equal(flagged.verdict, 'doubt')
+  assert.match(flagged.reason, /^按规则：被采用的做法在原文中同时归于多篇并列引用的工作/)
+  assert.equal(flagged.tags, undefined)
+  assert.equal(applyReview({ ...follow }, flagged).status, '支持')
+  assert.equal(
+    (await review(follow, { verdict: 'uphold', tags: [], role: 'component', source: 'target', reason: '单独沿用目标。' }))
+      .verdict,
+    'uphold',
+  )
 })
 
 test('画像的专有名称只留本文自己的贡献，评测用的已有数据集不算', () => {

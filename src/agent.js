@@ -209,7 +209,7 @@ export const reviewPrompt = [
   '只返回 JSON 对象 {"verdict":"uphold|narrow|reject|doubt","tags":["标签"],"reason":"一至两句中文"}。',
   '逐个检查原结论的标签：方法采用要求片段表明引用方自己使用了目标的模型或算法，而不仅是比较成绩；工作扩展要求引用方直接在目标工作上改进或延伸；数据复用要求引用方实际用目标的数据训练、测试或构造样本，仅在清单或相关工作中列出不算；正面评价要求有明确褒义词句，中性描述不算。profile 说明目标贡献的是方法还是数据，只用其数据集不能算方法采用。',
   '全部标签成立返回 uphold，tags 原样返回。只有部分成立返回 narrow，tags 只保留成立的支持标签。全部不成立返回 reject，tags 从 基线比较、背景提及、局限讨论 中选择。片段有疑点但不足以推翻时返回 doubt，tags 原样返回，并在 reason 中写明需要人工核对什么。证据确实充分时不要为了反对而反对。',
-  '另外必须回答两个事实问题，写在同一个 JSON 对象里，程序会按规则核对：{"role":"component|baseline|data|none","praise":"target|shared|none"}。role 是引用方与目标方法的关系：component 指目标的模型、算法或模块成为引用方自己方法的一部分（骨干、模块、初始化、训练或解码步骤等）；baseline 指只把目标作为对比对象运行、复现或引用其成绩；data 指只用了目标的数据；none 指都不是或看不出。praise 是片段中褒义词句的对象：target 指单独评价目标；shared 指对多篇并列引用的工作的共同评价；none 指没有褒义词句。payload 中的 cocited 是短引里并列出现的引用数。',
+  '另外必须回答三个事实问题，写在同一个 JSON 对象里，程序会按规则核对：{"role":"component|baseline|data|none","praise":"target|shared|none","source":"target|shared|none"}。role 是引用方与目标方法的关系：component 指目标的模型、算法或模块成为引用方自己方法的一部分（骨干、模块、初始化、训练或解码步骤等）；baseline 指只把目标作为对比对象运行、复现或引用其成绩；data 指只用了目标的数据；none 指都不是或看不出。praise 是片段中褒义词句的对象：target 指单独评价目标；shared 指对多篇并列引用的工作的共同评价；none 指没有褒义词句。source 是被采用或被扩展的方法、模块或做法的出处：target 指片段把它单独归于目标；shared 指片段把它同时归于多篇并列引用的工作（如“following A and B”）；none 指片段不涉及采用或扩展。payload 中的 cocited 是短引里并列出现的引用数。',
 ].join('\n')
 
 export const prompts = {
@@ -391,6 +391,8 @@ const reviewRules = [
   },
 ]
 
+const sharedSource = '被采用的做法在原文中同时归于多篇并列引用的工作，不能单独归于目标，需人工核对'
+
 /**
  * Step: asymmetric review. A supporting claim carries the burden of proof, so
  * only positive decisions get a second, adversarial reading. The reviewer may
@@ -433,6 +435,7 @@ export async function reviewSupport(run, e, target, decision, windows, key, sign
   const checks = {
     ...(['component', 'baseline', 'data', 'none'].includes(obj.role) ? { role: obj.role } : {}),
     ...(['target', 'shared', 'none'].includes(obj.praise) ? { praise: obj.praise } : {}),
+    ...(['target', 'shared', 'none'].includes(obj.source) ? { source: obj.source } : {}),
   }
   const claimed = decision.tags.filter((t) => positive.includes(t))
   // What the reviewer itself confirmed.
@@ -452,7 +455,16 @@ export async function reviewSupport(run, e, target, decision, windows, key, sign
   // When a rule decides, say so first; the reviewer's own words follow.
   if (broken.length) reason = '按规则：' + broken.map((r) => r.text).join('；') + '。复审说明：' + reason
   if (confirmed.length === claimed.length) {
-    // Nothing was taken away: a "narrow" that kept every tag is an uphold.
+    // Nothing was taken away: a "narrow" that kept every tag is an uphold. A
+    // method credited to several co-cited works at once stays a support, but a
+    // person has to check what exactly came from the target.
+    if (checks.source === 'shared' && claimed.some((t) => t === '方法采用' || t === '工作扩展'))
+      return {
+        verdict: 'doubt',
+        reason: '按规则：' + sharedSource + '。复审说明：' + reason,
+        ...extra,
+        rules: [sharedSource],
+      }
     return { verdict: obj.verdict === 'doubt' ? 'doubt' : 'uphold', reason, ...extra }
   }
   if (confirmed.length) {
