@@ -407,7 +407,11 @@ export async function survey(
   }
   try {
     event(run, '任务', '开始探索', run.input.name + ' · ' + run.input.from + '–' + run.input.to)
-    if (!key) problem(run, '未配置 DEEPSEEK_API_KEY_NLP。只检索与定位，自动判读将标为未知。')
+    if (!key)
+      problem(
+        run,
+        '未配置模型密钥（DEEPSEEK_API_KEY_NLP，或自定义接口的 CITELENS_API_KEY）。只检索与定位，自动判读将标为未知。',
+      )
     if (locked) {
       run.works = locked.works
       run.pool = locked.pool ?? []

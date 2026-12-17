@@ -3,12 +3,13 @@ import assert from 'node:assert/strict'
 import { mkdtemp, readFile, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { validate } from '../src/core.js'
+import { apiUrl, validate } from '../src/core.js'
 import { newRun, survey } from '../src/survey.js'
 import { coverageOrder, discover, reputation } from '../src/sources.js'
 import { replay, replayRun, replayTable } from '../src/replay.js'
 import {
   applyReview,
+  jsonText,
   labelDirections,
   profileWork,
   prompts,
@@ -638,4 +639,23 @@ test('离线回放：归档证据按分层统计，同样预算下比较两种�
   } finally {
     await rm(root, { recursive: true, force: true })
   }
+})
+
+test('模型接口可用环境变量替换：地址规范化、仅本机允许 http、回答可带代码块', () => {
+  assert.equal(apiUrl(''), 'https://api.deepseek.com/chat/completions')
+  assert.equal(apiUrl('https://llm.example.org/v1'), 'https://llm.example.org/v1/chat/completions')
+  assert.equal(apiUrl('https://llm.example.org/v1/'), 'https://llm.example.org/v1/chat/completions')
+  assert.equal(
+    apiUrl('https://llm.example.org/v1/chat/completions'),
+    'https://llm.example.org/v1/chat/completions',
+  )
+  assert.equal(apiUrl('http://127.0.0.1:8080/v1'), 'http://127.0.0.1:8080/v1/chat/completions')
+  assert.throws(() => apiUrl('http://llm.example.org/v1'), /需使用 https/)
+  assert.throws(() => apiUrl('https://user:pass@llm.example.org/v1'), /不能包含账号信息/)
+  assert.throws(() => apiUrl('not a url'), /不是有效地址/)
+
+  assert.equal(jsonText('{"a":1}'), '{"a":1}')
+  assert.equal(jsonText('```json\n{"a":1}\n```'), '{"a":1}')
+  assert.equal(jsonText('结果如下：{"a":{"b":2}} 以上。'), '{"a":{"b":2}}')
+  assert.equal(jsonText('没有 JSON'), '没有 JSON')
 })

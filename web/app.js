@@ -134,7 +134,7 @@ function side() {
   ${action('new', '新建探索', 'plus', 'new primary')}
   <div class="recents">${icon('history', 16)}探索历史 <b>${index.list.length}</b></div>
   <div class="history">${index.list.map((i) => action('open:' + i.id, `<div><strong>${x(i.name)}<small>${x(i.focus || '学术引用')}</small></strong><span>${date(i.createdAt, true).slice(5)} · ${i.status === 'completed' ? i.total + ' 篇后续论文' : statuses[i.status]}</span></div>`, 'book-open', i.id === run?.id ? 'current' : '')).join('') || '<p>还没有探索记录</p>'}</div>
-  <div class="bottom">${action('guide', '使用说明', 'circle-help')}<div class="model"><i class="dot ${index.ready ? '' : 'off'}"></i>deepseek-flash <span>${index.ready ? '已配置' : '未配置'}</span></div></div>`
+  <div class="bottom">${action('guide', '使用说明', 'circle-help')}<div class="model"><i class="dot ${index.ready ? '' : 'off'}"></i>${x(index.model || 'deepseek-flash')} <span>${index.ready ? '已配置' : '未配置'}</span></div></div>`
 }
 function render() {
   $('side').innerHTML = side()
@@ -445,7 +445,7 @@ function form(i, readonly = false) {
     ${
       readonly
         ? `<p>${run.stats.http} 次检索 · ${run.stats.hits} 次缓存 · ${run.stats.calls} 次模型调用</p>${run.rules.map((s) => `<p>${x(s)}</p>`).join('')}${action('reuse', '沿用配置', 'copy', 'primary')}`
-        : `<p>${index.ready ? '公开论文题名与引文片段将发送至 DeepSeek 判读，按实际调用计费。' : '未配置密钥，只定位引文，不自动判读。'} 历史记录保存在本机。</p><p id="error"></p>
+        : `<p>${index.ready ? `公开论文题名与引文片段将发送至 ${x(index.provider || 'DeepSeek')}（${x(index.model || 'deepseek-flash')}）判读，按实际调用计费。` : '未配置密钥，只定位引文，不自动判读。'} 历史记录保存在本机。</p><p id="error"></p>
     <button class="primary" type="submit" ${index.active ? 'disabled' : ''}>${icon('play', 16)}${index.active ? '已有任务运行中' : '开始探索'}</button>`
     }</form>`,
   )

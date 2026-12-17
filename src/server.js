@@ -1,7 +1,7 @@
 import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { files, newRun, survey, history } from './survey.js'
-import { counts, getKey } from './core.js'
+import { counts, getKey, model, api } from './core.js'
 import defaults from '../examples/chen.json' with { type: 'json' }
 
 const port = Number(process.env.PORT || 4317)
@@ -83,6 +83,8 @@ const server = createServer(async (req, res) => {
       await sync()
       return respond({
         ready: !!key,
+        model,
+        provider: api.native ? 'DeepSeek' : '自定义接口',
         defaults,
         active: current?.run.id,
         list: [...catalog.values()]
@@ -129,5 +131,12 @@ const server = createServer(async (req, res) => {
   }
 })
 server.listen(port, '127.0.0.1', () =>
-  console.log('引迹 CiteLens  http://127.0.0.1:' + port + '  ·  DeepSeek ' + (key ? '已配置' : '未配置')),
+  console.log(
+    '引迹 CiteLens  http://127.0.0.1:' +
+      port +
+      '  ·  ' +
+      (api.native ? 'DeepSeek' : '自定义接口 ' + model) +
+      ' ' +
+      (key ? '已配置' : '未配置'),
+  ),
 )

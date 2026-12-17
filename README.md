@@ -28,6 +28,8 @@ npm run dev
 
 服务端读取环境变量 `DEEPSEEK_API_KEY_NLP`。在 Windows 上，若当前进程尚未继承该变量，会再读取同名用户级环境变量。设置后重新启动服务。不要把密钥填进表单、输入文件或仓库。接口为 `https://api.deepseek.com/chat/completions`，模型为 `deepseek-flash`，temperature 为 0，关闭思考模式，JSON 输出，单次生成上限 1000 tokens。
 
+如需改用其他 OpenAI 兼容接口，只通过环境变量指定，地址和密钥都不写进仓库或运行记录：`CITELENS_API_URL`（如 `https://<主机>/v1`，仅本机地址允许 http）、`CITELENS_MODEL`（模型名）、`CITELENS_API_KEY`。设置了 `CITELENS_API_URL` 后不再读取 DeepSeek 密钥，运行记录只保存模型名。不同模型的结果不能与已归档的 deepseek-flash 运行直接比较，对照实验应在同一接口上各跑一遍。
+
 新任务会访问公开学术网站，向模型提交目标与后续论文的题名、有限的公开正文窗口和核查指令。预算按请求次数控制，费用取决于实际 token 用量。没有密钥或模型预算为 0 时只定位证据，不能自动判定的用途归入未知。源代码不读取 .env 文件。
 
 ### 命令行

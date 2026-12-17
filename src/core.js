@@ -3,7 +3,54 @@ import { readFile, writeFile, mkdir, rename, stat, unlink } from 'node:fs/promis
 import { setTimeout as delay } from 'node:timers/promises'
 import { execFileSync } from 'node:child_process'
 
-export const model = 'deepseek-flash'
+// The judging model sits behind an OpenAI-compatible chat-completions API.
+// DeepSeek is the default. Another endpoint is selected with environment
+// variables only, so that no address or key is ever stored in the repository
+// or in a run record: CITELENS_API_URL, CITELENS_MODEL, CITELENS_API_KEY.
+const defaultApi = 'https://api.deepseek.com/chat/completions'
+function setting(name) {
+  if (process.env[name]?.trim()) return process.env[name].trim()
+  if (process.platform === 'win32' && /^[A-Z_]+$/.test(name)) {
+    try {
+      return execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-NonInteractive',
+          '-Command',
+          `[Environment]::GetEnvironmentVariable('${name}','User')`,
+        ],
+        { encoding: 'utf8', windowsHide: true, timeout: 5000 },
+      ).trim()
+    } catch {}
+  }
+  return ''
+}
+/** Normalize a configured endpoint to a chat-completions URL; plain http only on this machine. */
+export function apiUrl(value) {
+  if (!value) return defaultApi
+  let url
+  try {
+    url = new URL(value)
+  } catch {
+    throw Error('CITELENS_API_URL 不是有效地址')
+  }
+  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local))
+    throw Error('CITELENS_API_URL 需使用 https（本机地址可用 http）')
+  if (url.username || url.password) throw Error('CITELENS_API_URL 不能包含账号信息')
+  if (!/\/chat\/completions\/?$/.test(url.pathname))
+    url.pathname = url.pathname.replace(/\/$/, '') + '/chat/completions'
+  return url.href
+}
+const customApi = process.env.CITELENS_API_URL?.trim() || ''
+export const api = {
+  url: apiUrl(customApi),
+  // DeepSeek-only request fields are sent to DeepSeek alone.
+  native: !customApi,
+}
+export const model = process.env.CITELENS_MODEL?.trim() || 'deepseek-flash'
+
 export const minWorks = 2
 const aclProfile = /^https:\/\/aclanthology\.org\/people\/[\w-]+\/(?:unverified\/)?$/
 export function normalizeOpenAlexAuthorId(value) {
@@ -13,22 +60,8 @@ export function normalizeOpenAlexAuthorId(value) {
   return match[1].toUpperCase()
 }
 export function getKey() {
-  if (process.env.DEEPSEEK_API_KEY_NLP) return process.env.DEEPSEEK_API_KEY_NLP.trim()
-  if (process.platform === 'win32') {
-    try {
-      return execFileSync(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-NonInteractive',
-          '-Command',
-          "[Environment]::GetEnvironmentVariable('DEEPSEEK_API_KEY_NLP','User')",
-        ],
-        { encoding: 'utf8', windowsHide: true, timeout: 5000 },
-      ).trim()
-    } catch {}
-  }
-  return ''
+  // A custom endpoint never receives the DeepSeek key.
+  return customApi ? setting('CITELENS_API_KEY') : setting('DEEPSEEK_API_KEY_NLP')
 }
 
 export function validate(raw) {
