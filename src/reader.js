@@ -2,6 +2,15 @@
 // In particular a model name alone cannot establish that this is the cited work.
 const flat = (str) => str.replace(/\s+/gu, ' ').trim()
 const escapeRegex = (str) => str.replace(/[.*+?^$()|[\]\\]/g, '\\$&')
+/** Find the literal marker used in an exact quote from this window. */
+export function citationMarker(window, quote) {
+  if (window.marker && quote.includes(window.marker)) return window.marker
+  return window.alternateMarkers?.find((marker) => {
+    const end = /[\p{L}\p{N}]$/u.test(marker) ? '(?![\\p{L}\\p{N}])' : ''
+    return new RegExp('(?<![\\p{L}\\p{N}])' + escapeRegex(marker) + end, 'u').test(quote)
+  })
+}
+
 const surname = (name) => (name ?? '').trim().split(',')[0].trim().split(/\s+/).at(-1)
 const clean = (str) =>
   str
@@ -123,10 +132,12 @@ function findEntry(refs, target) {
 }
 
 function numericHits(text, number) {
-  const groups = text.matchAll(/\[\s*\d{1,4}(?:\s*[,;–—-]\s*\d{1,4})*\s*\]/g)
+  const groups = text.matchAll(
+    /\[\s*\d{1,4}\s*\]\s*[–—-]\s*\[\s*\d{1,4}\s*\]|\[\s*\d{1,4}(?:\s*[,;–—-]\s*\d{1,4})*\s*\]/g,
+  )
   return [...groups].filter((m) =>
     m[0]
-      .slice(1, -1)
+      .replace(/[\[\]]/g, '')
       .split(/[,;]/)
       .some((part) => {
         const [lo, hi = lo] = part.split(/[–—-]/).map(Number)
@@ -134,7 +145,6 @@ function numericHits(text, number) {
       }),
   )
 }
-
 function clip(text, index, size, length) {
   const start = Math.max(0, Math.min(index - Math.floor((size - length) * 0.43), text.length - size))
   const end = start + size
@@ -201,6 +211,7 @@ export function locate(pages, target) {
     return { ...result, reason: '已匹配参考文献，但正文未定位到对应的明确引文标记。' }
   }
   for (const { text, section, headings, hits, page } of body) {
+    const linkedMarkers = entry.number || entry.authorYear ? [...new Set(hits.map((hit) => hit[0]))] : []
     if (linked) {
       const pattern = new RegExp('\\b' + escapeRegex(alias) + '\\b', 'gi')
       for (const m of text.matchAll(pattern)) {
@@ -213,13 +224,19 @@ export function locate(pages, target) {
     for (const m of hits) {
       const context = clip(text, m.index, 460, m[0].length)
       if (!context.includes(m[0])) continue
+      const expanded = clip(text, m.index, 1400, m[0].length)
+      // Nearby hits share a window. Retain the other forms matched to this bibliography entry.
+      const alternateMarkers = linkedMarkers.filter(
+        (marker) => marker !== m[0] && expanded.includes(marker),
+      )
       const score = (context.match(active)?.length || 0) + (m.isAlias ? 0 : 4)
       candidates.push({
         page,
         section: headings.findLast((h) => h.index <= m.index)?.title || section,
         marker: m[0],
         context,
-        expanded: clip(text, m.index, 1400, m[0].length),
+        expanded,
+        ...(alternateMarkers.length ? { alternateMarkers } : {}),
         index: m.index,
         score,
         direct: !m.isAlias,

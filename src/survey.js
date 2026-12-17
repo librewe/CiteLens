@@ -291,13 +291,15 @@ async function investigate(run, w, p, registry, io, key, signal, meta = {}, shar
       e.reason = data.reason
       continue
     }
-    e.windows = data.windows.map(({ page, section, marker, context }) => ({
+    e.windows = data.windows.map(({ page, section, marker, context, alternateMarkers }) => ({
       page,
       section,
       marker,
       context,
+      ...(alternateMarkers ? { alternateMarkers } : {}),
     }))
-    Object.assign(e, e.windows[0])
+    const { page, section, marker, context } = e.windows[0]
+    Object.assign(e, { page, section, marker, context })
     event(
       run,
       '核查',

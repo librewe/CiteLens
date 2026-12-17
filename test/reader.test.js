@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { locate, readPdf } from '../src/reader.js'
+import { verifyDecision } from '../src/agent.js'
 
 const target = {
   title: 'DText: A Multilingual Dataset for Text Generation',
@@ -30,6 +31,24 @@ test('matches body mentions, removes line wraps and excludes the bibliography', 
     assert.ok(w.context.includes(w.marker))
     assert.ok(w.expanded.includes(w.context))
     assert.doesNotMatch(w.context, /References/)
+  }
+})
+
+test('an exact quote may use another verified citation marker in the same window', () => {
+  const quote = 'Chen et al. (2021) describe a two-stage pipeline and its limits.'
+  const other = 'Chen et al. (2021a) describe a different pipeline.'
+  const out = locate(
+    ['Earlier work (Chen et al., 2021) is introduced here. ' + quote + ' ' + other, 'References\n' + ref],
+    target,
+  )
+  assert.equal(out.windows.length, 1)
+  assert.equal(out.windows[0].marker, 'Chen et al., 2021)')
+  const decision = { action: 'decide', index: 0, tags: ['背景提及'], reason: '引用介绍两阶段流程。' }
+  const accepted = verifyDecision({ ...decision, quote }, out.windows)
+  assert.equal(accepted.status, '过滤')
+  assert.equal(accepted.marker, 'Chen et al. (2021)')
+  for (const invalid of [other, quote.replace('describe', 'develop')]) {
+    assert.equal(typeof verifyDecision({ ...decision, quote: invalid }, out.windows), 'string')
   }
 })
 
@@ -199,4 +218,22 @@ test('parses in-memory PDF bytes, leaves the caller buffer intact', async () => 
   assert.ok(out.head.length <= 1200)
   assert.equal(out.windows.length, 1, out.reason)
   assert.match(out.windows[0].context, /We adopt DText/)
+})
+
+test('a numeric range in the same window may bind its included numbered entry', () => {
+  const refs =
+    'Bibliography\n[1] Jane Kim, 2019. Other.\n[7] L. Chen, A. Li and H. Wu. ' +
+    target.title +
+    '. Proceedings of ACL, 2021.\n[8] J. Smith, 2022. Yet another.'
+  const page = 'Earlier work [7] is reviewed. We surveyed models [2]–[9] for text-to-SQL.'
+  const quote = 'We surveyed models [2]–[9] for text-to-SQL.'
+  const out = locate([page, refs], target)
+  assert.equal(out.windows.length, 1)
+  assert.equal(out.windows[0].marker, '[7]')
+  assert.deepEqual(out.windows[0].alternateMarkers, ['[2]–[9]'])
+  const decision = { action: 'decide', index: 0, tags: ['背景提及'], reason: '引用介绍了相关模型的背景。' }
+  const accepted = verifyDecision({ ...decision, quote }, out.windows)
+  assert.equal(accepted.status, '过滤')
+  assert.equal(accepted.marker, '[2]–[9]')
+  assert.equal(typeof verifyDecision({ ...decision, quote: quote.replace('[2]–[9]', '[10]–[19]') }, out.windows), 'string')
 })
