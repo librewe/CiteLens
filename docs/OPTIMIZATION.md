@@ -216,7 +216,7 @@ fail 0
 
 ## 12. 追加判定：知名学者正向引用
 
-按作业的“一是被领域知名学者正向引用”要求，新增 [src/notability.js](../src/notability.js) 给出独立规则 `notable-positive-citation-v1`：
+按作业的“一是被领域知名学者正向引用”要求，新增 [src/notability.js](../src/notability.js) 给出独立规则 `notable-positive-citation-v1`。具体数据流、返回字段、复审顺序、展示与扩展方法见 [知名学者正向引用实现说明](NOTABILITY.md)：
 
 1. **论文正向**：证据状态为“支持”，标签属于方法采用、工作扩展、数据复用、正面评价之一。
 2. **知名学者身份**：作者中至少一人经姓名与 OpenAlex 机构交叉核实为名录学者。当前实际接入的是 ACL Fellow 官方 Wiki；诺奖、图灵奖、院士等名单尚未接入，`honor` 字段预留了扩展接口。未命中只表示当前名录未命中，不能推断没有荣誉。
