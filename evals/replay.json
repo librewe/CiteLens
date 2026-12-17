@@ -1,0 +1,177 @@
+{
+  "run": "20261215132642-8960c28e",
+  "works": 6,
+  "reads": 48,
+  "supports": 5,
+  "snippetWidth": 100,
+  "layers": {
+    "use": {
+      "read": 9,
+      "hit": 4,
+      "miss": 5,
+      "void": 0
+    },
+    "result": {
+      "read": 0,
+      "hit": 0,
+      "miss": 0,
+      "void": 0
+    },
+    "blind": {
+      "read": 3,
+      "hit": 0,
+      "miss": 0,
+      "void": 3
+    },
+    "survey": {
+      "read": 10,
+      "hit": 1,
+      "miss": 6,
+      "void": 3
+    },
+    "background": {
+      "read": 26,
+      "hit": 0,
+      "miss": 25,
+      "void": 1
+    }
+  },
+  "curve": [
+    {
+      "budget": 1,
+      "read": 6,
+      "fixed": 1,
+      "adaptive": 2,
+      "fixedIds": [
+        "E17"
+      ],
+      "adaptiveIds": [
+        "E22",
+        "E27"
+      ]
+    },
+    {
+      "budget": 2,
+      "read": 12,
+      "fixed": 1,
+      "adaptive": 4,
+      "fixedIds": [
+        "E17"
+      ],
+      "adaptiveIds": [
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 3,
+      "read": 18,
+      "fixed": 2,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E27"
+      ],
+      "adaptiveIds": [
+        "E22",
+        "E23",
+        "E17",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 4,
+      "read": 24,
+      "fixed": 2,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E27"
+      ],
+      "adaptiveIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 5,
+      "read": 30,
+      "fixed": 2,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E27"
+      ],
+      "adaptiveIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 6,
+      "read": 36,
+      "fixed": 3,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E22",
+        "E27"
+      ],
+      "adaptiveIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 7,
+      "read": 42,
+      "fixed": 4,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27"
+      ],
+      "adaptiveIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    },
+    {
+      "budget": 8,
+      "read": 48,
+      "fixed": 5,
+      "adaptive": 5,
+      "fixedIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ],
+      "adaptiveIds": [
+        "E17",
+        "E22",
+        "E23",
+        "E27",
+        "E40"
+      ]
+    }
+  ]
+}

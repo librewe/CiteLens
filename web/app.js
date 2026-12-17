@@ -51,6 +51,41 @@ let index,
   query = '',
   timer,
   epoch = 0
+const layerNames = {
+  use: '实质使用线索',
+  result: '结果对比线索',
+  blind: '索引无语境',
+  survey: '综述类论文',
+  background: '仅背景线索',
+}
+const channelNames = { prestige: '声望席位', yield: '收益席位' }
+const channelHints = { prestige: '谁在引用：名录线索与被引量', yield: '怎么引用：按预期证据收益' }
+const typeNames = {
+  method: '方法或模型',
+  dataset: '数据集',
+  benchmark: '评测基准',
+  tool: '工具或系统',
+  finding: '实证发现',
+  survey: '综述',
+}
+const reviewNames = { uphold: '复审维持', narrow: '复审收窄', reject: '复审改判', doubt: '复审存疑' }
+const agentic = () => run.events.some((e) => e.decision) || run.evidence.some((e) => e.channel)
+// Reads and outcomes of a group of evidence records.
+const tallyOf = (list) => ({
+  read: list.length,
+  hit: list.filter((e) => e.status === '支持').length,
+  miss: list.filter((e) => e.status === '过滤').length,
+  none: list.filter((e) => e.status !== '支持' && e.status !== '过滤').length,
+})
+const meter = (t, most) =>
+  `<div class="meter" style="width:${most ? Math.max(4, Math.round((100 * t.read) / most)) : 0}%">${[
+    ['hit', t.hit],
+    ['miss', t.miss],
+    ['none', t.none],
+  ]
+    .map(([k, n]) => (n ? `<i class="${k}" style="flex:${n}"></i>` : ''))
+    .join('')}</div>`
+const hitRate = (t) => (t.hit + t.miss ? Math.round((100 * t.hit) / (t.hit + t.miss)) + '%' : '—')
 const dialog = $('dialog')
 let toastTimer
 function toast(msg) {
@@ -121,6 +156,8 @@ function render() {
     ['works', '代表作筛选', 'book-marked'],
     ['trace', '探索过程', 'route'],
   ]
+  if (agentic()) tabs.splice(1, 0, ['agent', '阅读决策', 'brain-circuit'])
+  else if (view === 'agent') view = 'evidence'
 
   const names = new Set(
     run.evidence.flatMap((e) => e.people.filter((p) => p.confidence === 'verified').map((p) => p.name)),
@@ -130,7 +167,7 @@ function render() {
     <div>${active ? action('cancel', '停止探索', 'square', 'outline') : action('reuse', '沿用配置', 'copy', 'quiet')}
     ${!active && run.status !== 'failed' ? link(file('report.html'), '调研报告', 'outline') : ''}
     ${!active ? action('export', '导出', 'download', 'primary') : ''}</div></header>
-    <div class="wrap"><section class="intro"><div><div class="title"><h1>${x(i.name)}</h1><span class="status ${run.status}"><i class="dot"></i>${statuses[run.status]}</span></div>
+    <div class="wrap"><section class="intro"><div><div class="title"><h1>${x(i.name)}</h1><span class="status ${run.status}"><i class="dot"></i>${statuses[run.status]}</span>${run.replayOf ? `<span class="status replay" title="候选、定位与判读取自归档 ${x(run.replayOf)}，未联网、未调用模型"><i class="dot"></i>离线回放</span>` : ''}</div>
     <p>${x(i.institution === 'Shanghai Jiao Tong University' ? '上海交通大学' : i.institution)} <em></em> ${x(i.english)} <em></em> ${i.from}–${i.to} 年发表</p></div>
     ${action('settings', date(run.createdAt, true) + ' · 调研范围', 'sliders-horizontal', 'quiet')}</section>
     <section class="hero"><canvas id="field" aria-hidden="true"></canvas>
@@ -154,7 +191,7 @@ function render() {
     ${active ? `<div class="notice"><span class="dot"></span>${x(run.events.at(-1)?.detail)} · 模型调用 ${s.calls}/${i.modelBudget}</div>` : ''}
     ${run.issues.length ? `<details class="notice" ${!run.evidence.length ? 'open' : ''}><summary>查看 ${run.issues.length} 项覆盖限制</summary>${run.issues.map((v) => `<p>${x(v)}</p>`).join('')}</details>` : ''}
     <nav>${tabs.map(([k, label, ic]) => action('tab:' + k, label + (k === 'evidence' ? ' <small>' + run.evidence.length + '</small>' : ''), ic, k === view ? 'active' : '')).join('')}</nav>
-    ${view === 'evidence' ? evidence() : view === 'works' ? selection() : trace()}
+    ${view === 'evidence' ? evidence() : view === 'works' ? selection() : view === 'agent' ? agent() : trace()}
     <footer>每篇代表作与后续论文的组合仅计一次 · ${names.size} 位名录身份已核实 · 实质性判断以原文为准</footer></div>`
   draw()
   landscape()
@@ -164,12 +201,17 @@ function render() {
   }
 }
 function chips(e) {
-  return e.tags
-    .map(
-      (t) =>
-        `<span class="tag ${e.status === '支持' ? 'green' : e.status === '未知' ? 'orange' : ''}">${x(t)}</span>`,
-    )
-    .join('')
+  return (
+    e.tags
+      .map(
+        (t) =>
+          `<span class="tag ${e.status === '支持' ? 'green' : e.status === '未知' ? 'orange' : ''}">${x(t)}</span>`,
+      )
+      .join('') +
+    (reviewNames[e.review?.verdict]
+      ? `<span class="tag review ${x(e.review.verdict)}">${x(reviewNames[e.review.verdict])}</span>`
+      : '')
+  )
 }
 function evidence() {
   return `<div class="tools"><div class="filters">${['全部', '支持', '过滤', '未知', '身份线索'].map((k, j) => action('filter:' + k, ['全部', '正向', '过滤', '未知', '身份线索'][j], null, filter === k ? 'selected' : '')).join('')}</div>
@@ -194,7 +236,7 @@ function rows() {
       (
         e,
       ) => `<button class="row paper" data-act="detail:${e.id}"><span class="eid">${e.id}</span><span class="paperinfo"><strong>${x(cleanTitle(e.title))}</strong>
-    <span class="by">${x(e.authors[0]?.name)}${e.authors.length > 1 ? ' et al.' : ''} · ${x(e.year)}${e.people.length ? ` <b>${icon('badge-check', 14)}${x(e.people[0].name)} · ${e.people[0].confidence === 'verified' ? 'ACL Fellow ' + e.people[0].year : '同名待核'}</b>` : ''}</span></span>
+    <span class="by">${x(e.authors[0]?.name)}${e.authors.length > 1 ? ' et al.' : ''} · ${x(e.year)}${e.people.length ? ` <b>${icon('badge-check', 14)}${x(e.people[0].name)} · ${e.people[0].confidence === 'verified' ? 'ACL Fellow ' + e.people[0].year : '同名待核'}</b>` : ''}${e.scholars?.length ? ` <b>${icon('trending-up', 14)}${x(e.scholars[0].name)} · h 指数 ${x(e.scholars[0].h)}</b>` : ''}${e.channel ? ` <span class="why">${x(channelNames[e.channel])} · ${x(layerNames[e.stratum] ?? '')}${e.round > 1 ? ' · 补查' : ''}</span>` : ''}</span></span>
     <span class="tags">${chips(e)}</span><span class="loc">${e.page ? icon('file-text', 15) + ' p. ' + e.page : '—'}</span>${icon('chevron-right', 16)}</button>`,
     )
     .join('')}</div>`
@@ -206,9 +248,70 @@ function selection() {
     .sort((a, b) => Number(b.selected) - Number(a.selected))
     .map(
       (w) =>
-        `<div class="record"><span class="tag ${w.selected ? 'green' : ''}">${w.selected ? '入选' : '未入选'}</span><div>${link(w.url, x(cleanTitle(w.title)))}<p>${w.year} · ${x(w.reason)} ${w.identityUrl ? link(w.identityUrl, '核对署名') : ''}</p></div></div>`,
+        `<div class="record"><span class="tag ${w.selected ? 'green' : ''}">${w.selected ? '入选' : '未入选'}</span><div>${link(w.url, x(cleanTitle(w.title)))}<p>${w.year} · ${x(w.reason)} ${w.identityUrl ? link(w.identityUrl, '核对署名') : ''}</p>${profileChips(run.works.find((v) => v.doi && v.doi === w.doi))}</div></div>`,
     )
     .join('')}</section>`
+}
+function profileChips(w) {
+  const p = w?.profile
+  if (!p) return ''
+  return `<p class="profile">${(p.types ?? []).map((t) => `<span class="tag gold">${x(typeNames[t] ?? t)}</span>`).join('')}${(p.names ?? []).map((n) => `<span class="tag">${x(n)}</span>`).join('')}${w.direction ? `<span class="tag">${x(w.direction)}</span>` : ''} ${x(p.contribution)}${p.expect?.length ? ' <small>预期实质引用：' + x(p.expect.join('、')) + '</small>' : ''}</p>`
+}
+function decisionCard(v) {
+  const id = v.decision.subject
+  return `<div class="decision"><div class="dhead"><span class="tag gold">${x(v.stage)}</span><b>${x(v.action)}</b>${id ? (run.evidence.some((e) => e.id === id) ? action('detail:' + id, id, null, 'eidlink') : `<span class="subject">${x(id)}</span>`) : ''}<time>${date(v.time, true).slice(-5)}</time></div>
+    <p><span class="lbl">依据</span>${x(v.decision.trigger)}</p><p><span class="lbl">决定</span>${x(v.decision.choice)}</p></div>`
+}
+function agent() {
+  const tracked = run.evidence.filter((e) => e.channel),
+    decisions = run.events.filter((e) => e.decision),
+    channels = Object.keys(channelNames).map((k) => [k, tallyOf(tracked.filter((e) => e.channel === k))]),
+    layers = Object.keys(layerNames)
+      .map((k) => [k, tallyOf(tracked.filter((e) => e.stratum === k))])
+      .filter(([, t]) => t.read),
+    most = Math.max(1, ...layers.map(([, t]) => t.read)),
+    reviews = run.evidence.filter((e) => e.review && reviewNames[e.review.verdict]),
+    kinds = [...new Set(decisions.map((e) => e.action))]
+  return `<section class="section agent">
+  <h3>把阅读预算花在哪里</h3>
+  <p>按被引量排序读到的，多是只在相关工作里提一句的高被引论文。这里把“谁在引用”和“怎么引用”分成两条通道：声望席位照旧看名录线索与被引量；收益席位在读全文之前，先用引文索引给出的引用语境与意图把候选分层，优先读更可能给出正向证据的层，并用每次判读结果更新预期。</p>
+  ${
+    tracked.length
+      ? `<div class="channels">${channels
+          .map(
+            ([k, t]) =>
+              `<div class="channel ${k}"><span>${x(channelNames[k])}</span><small>${x(channelHints[k])}</small><strong>${t.hit}<i> / ${t.read}</i></strong><small>正向证据 / 已读 · 支持率 ${hitRate(t)}</small></div>`,
+          )
+          .join(
+            '',
+          )}<div class="channel plain"><span>反方复审</span><small>只复审正向结论</small><strong>${reviews.length}<i> 条</i></strong><small>${
+          ['uphold', 'narrow', 'reject', 'doubt']
+            .map((k) => [k, reviews.filter((e) => e.review.verdict === k).length])
+            .filter(([, n]) => n)
+            .map(([k, n]) => reviewNames[k].slice(2) + ' ' + n)
+            .join(' · ') || '本次没有需要复审的正向结论'
+        }</small></div></div>
+  <h3>各层的实际收益</h3>
+  <div class="layers">${layers.map(([k, t]) => `<div class="layer"><span>${x(layerNames[k])}</span>${meter(t, most)}<b>支持 ${t.hit} / 已读 ${t.read}</b></div>`).join('')}</div>
+  <p class="legend"><i class="hit"></i>支持 <i class="miss"></i>过滤 <i class="none"></i>未知　分层只决定读哪些论文，不作为引用性质的证据。</p>`
+      : ''
+  }
+  <h3>逐篇阅读过程</h3>
+  ${run.works
+    .map((w, j) => {
+      const list = tracked.filter((e) => e.target === w.doi),
+        t = tallyOf(list),
+        sizes = Object.entries(w.layers ?? {})
+      return `<div class="workplan"><div class="whead"><span>${String(j + 1).padStart(2, '0')}</span>${action('pickwork:' + j, x(cleanTitle(w.title)), null, 'wtitle')}<b>${t.hit} 条正向 / 读 ${t.read} 篇</b></div>
+      ${profileChips(w)}
+      ${sizes.length ? `<p class="sizes">候选分层　${sizes.map(([k, n]) => `${x(layerNames[k] ?? k)} <b>${list.filter((e) => e.stratum === k).length}</b>/${x(n)}`).join('　')}　<small>已读/候选</small></p>` : ''}
+      ${w.reading ? `<p class="stop">${icon('octagon-pause', 14)} 共 ${x(w.reading.rounds)} 轮。${x(w.reading.stop || '首批读完')}</p>` : ''}</div>`
+    })
+    .join('')}
+  <h3>决策记录 · ${decisions.length}</h3>
+  <p class="kinds">${kinds.map((k) => `<span class="tag">${x(k)} ${decisions.filter((e) => e.action === k).length}</span>`).join('')}</p>
+  ${decisions.map(decisionCard).join('') || '<p>本次运行没有记录决策。</p>'}
+  </section>`
 }
 function trace() {
   return `<div class="section"><h3>筛选路径</h3><div class="path">${['引文记录', '合并版本', '满足范围', '纳入核查'].map((v, j) => `<span>${v} <strong>${[run.stats.found, run.stats.unique, run.stats.eligible, run.evidence.length][j]}</strong></span>`).join(icon('arrow-right', 16))}</div>
@@ -217,7 +320,7 @@ function trace() {
     .map((v) => `<p>${x(v)}</p>`)
     .join('')}
   <h3>决策与记录</h3><label><input type="checkbox" id="network"> 显示网络与缓存记录</label>
-  <div class="timeline">${run.events.map((v) => `<div class="step ${v.stage === '检索' ? 'network' : ''}"><time>${date(v.time, true).slice(-5)}</time><div><b>${x(v.action)}</b> ${link(v.url, v.url ? '来源' : '')}<p>${x(v.detail)}</p></div></div>`).join('')}</div></div>`
+  <div class="timeline">${run.events.map((v) => `<div class="step ${v.stage === '检索' ? 'network' : ''} ${v.decision ? 'decided' : ''}"><time>${date(v.time, true).slice(-5)}</time><div><b>${x(v.action)}</b> ${link(v.url, v.url ? '来源' : '')}${v.decision ? `<p>${v.decision.subject ? x(v.decision.subject) + ' · ' : ''}<span class="lbl">依据</span>${x(v.decision.trigger)}</p><p><span class="lbl">决定</span>${x(v.decision.choice)}</p>` : `<p>${x(v.detail)}</p>`}</div></div>`).join('')}</div></div>`
 }
 let resize
 function landscape() {
@@ -271,13 +374,17 @@ function highlight(context, part) {
 function detail(id) {
   const e = run.evidence.find((v) => v.id === id),
     w = run.works.find((w) => w.doi === e.target)
-  const decisions = run.events.filter((a) => a.detail.startsWith(id + ' · ') && a.stage === '判读')
+  const decisions = run.events.filter(
+    (a) => a.detail.startsWith(id + ' · ') && (a.stage === '判读' || a.decision),
+  )
   show(
     '证据详情　' + id,
     `<div class="tags">${chips(e)}</div>
   <h2>${link(e.url, x(cleanTitle(e.title)))}</h2><p>${e.year} · ${x(e.authors.map((a) => a.name).join(', '))}</p>
   <div class="target">${icon('corner-down-right', 16)} 引用了 ${link(w.url, x(cleanTitle(w.title)))}</div>
   <h4>判断依据</h4><p class="reason">${x(e.reason)}</p>
+  ${reviewNames[e.review?.verdict] ? `<div class="reviewbox ${x(e.review.verdict)}"><b>${icon('scale', 15)} 反方${x(reviewNames[e.review.verdict])}</b><p>${x(e.review.reason)}</p>${e.review.before ? `<p>初判标签：${x(e.review.before.join('、'))} → 现为：${x(e.tags.join('、'))}</p>` : ''}</div>` : ''}
+  ${e.channel ? `<h4>为什么读这篇</h4><p>${x(channelNames[e.channel])} · ${x(layerNames[e.stratum] ?? '')}${e.round > 1 ? ' · 补查第 ' + x(e.round) + ' 轮' : ''}</p><p>${x(e.triage?.why)}</p>${e.triage?.signals?.length ? `<p class="signals">${e.triage.signals.map((v) => `<span class="tag">${x(v)}</span>`).join('')}</p>` : ''}` : ''}
   ${
     e.context
       ? `<h4>原文语境 ${link(e.pdf + '#page=' + e.page, '打开 PDF · p. ' + e.page)}</h4>
@@ -295,6 +402,7 @@ function detail(id) {
   <h4>署名与学术身份 ${e.identityUrl ? link(e.identityUrl, '机构来源') : ''}</h4>
   <p>${x(e.institutions.join(' · ') || e.identityIssue || '缺少可核实的机构信息')}</p>
   ${e.people.map((p) => `<p><strong>${x(p.name)} · ${p.confidence === 'verified' ? '已交叉核实' : '同名待核'}</strong> ${link(p.source, '名录')}<br>${x(p.detail)}${p.year > e.year ? '（入选晚于论文索引年份）' : ''}<br>${x(p.basis)}</p>`).join('') || '<p>本次名录未命中，不能据此判断作者的学术声望。</p>'}
+  ${(e.scholars ?? []).map((p) => `<p><strong>${x(p.name)} · 高被引学者线索</strong> ${link(p.source, 'OpenAlex 档案')}<br>h 指数 ${x(p.h)}，累计被引 ${x(p.cited)}。按作者 ID 查得，只作线索，不等同于名录荣誉。${x(p.caution)}</p>`).join('')}
   ${e.overlap.length ? `<p>与代表作有同名署名 · ${x(e.overlap.join('、'))}</p>` : ''}
   <p>共同署名不能推断个人对论文的评价。</p>
   <details><summary>核查过程与版本</summary>${e.attempts.map((a) => `<p>${link(a.pdf, x(a.version))} · ${x(a.reason)}<br><code>${x(a.sha256)}</code></p>`).join('')}${decisions.map((a) => `<p><b>${x(a.action)}</b> · ${x(a.detail)}</p>`).join('')}</details>`,
@@ -302,10 +410,12 @@ function detail(id) {
   )
 }
 function form(i, readonly = false) {
+  // Records made before these options existed ran with the fixed order and no review.
+  const legacy = { extra: 0, reading: readonly ? 'cited' : 'adaptive', review: readonly ? 'off' : 'on' }
   const field = (label, k, min, max) =>
-    `<label>${label}<input name="${k}" ${min !== undefined ? `type="number" required min="${min}" max="${max}"` : `maxlength="200" ${['focus', 'coauthor', 'authorId', 'profile'].includes(k) ? '' : 'required'}`} value="${x(i[k])}"></label>`
+    `<label>${label}<input name="${k}" ${min !== undefined ? `type="number" required min="${min}" max="${max}"` : `maxlength="200" ${['focus', 'coauthor', 'authorId', 'profile'].includes(k) ? '' : 'required'}`} value="${x(i[k] ?? legacy[k])}"></label>`
   const choice = (label, k, vs) =>
-    `<label>${label}<select name="${k}">${vs.map(([value, v]) => `<option value="${value}" ${value === i[k] ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`
+    `<label>${label}<select name="${k}">${vs.map(([value, v]) => `<option value="${value}" ${value === (i[k] ?? legacy[k]) ? 'selected' : ''}>${v}</option>`).join('')}</select></label>`
   const year = new Date().getFullYear()
   show(
     readonly ? '调研范围' : '新建探索',
@@ -321,8 +431,16 @@ function form(i, readonly = false) {
     ${choice('代表作排序', 'order', [
       ['lead', '第一或通讯作者优先'],
       ['cited', '按被引量降序'],
+      ['coverage', '先覆盖研究方向'],
     ])}${field('代表作上限', 'works', 2, 8)}</div>
-    <h4>调用预算</h4><div class="grid three">${field('每篇核查上限', 'limit', 1, 40)}${field('检索请求次数', 'httpBudget', 1, 600)}${field('模型调用次数', 'modelBudget', 0, 160)}</div>
+    <h4>阅读策略</h4><div class="grid three">${choice('阅读顺序', 'reading', [
+      ['adaptive', '证据收益自适应'],
+      ['cited', '固定排序（对照）'],
+    ])}${choice('正向结论复审', 'review', [
+      ['on', '反方复审'],
+      ['off', '不复审（对照）'],
+    ])}${field('证据不足时补查上限', 'extra', 0, 24)}</div>
+    <h4>调用预算</h4><div class="grid three">${field('每篇首批核查数', 'limit', 1, 40)}${field('检索请求次数', 'httpBudget', 1, 1200)}${field('模型调用次数', 'modelBudget', 0, 300)}</div>
     </fieldset>
     ${
       readonly
@@ -382,7 +500,7 @@ document.addEventListener('click', async (event) => {
     if (op === 'guide')
       show(
         '使用说明',
-        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。系统会先一次性筛选并锁定多篇代表作（至少 2 篇，默认 3 篇），再按代表作逐篇检索后续引文、核查正文并保存证据；若确认不足 2 篇会停止且不开始逐篇分析。填写 OpenAlex 作者 ID 时优先从 OpenAlex 读取作品，可覆盖非 ACL 论文和 2020 年之前的记录；代表作仍逐篇核对作者 ID、署名与机构，作者 ID 可能误合并，不能单独作为归属依据。未填作者 ID 时使用 ACL Anthology 作者页（2020 年起）。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
+        `<h4>从历史开始</h4><p>选中探索记录，点击后续论文查看原文。绿色代表有具体正向用途。灰色记录保留了过滤理由。黄色表示证据不足。切换到探索过程可核对筛选数量与补查动作。</p><h4>阅读决策</h4><p>新任务默认按证据收益自适应阅读：读全文前先用引文索引的引用语境把候选分层，首批四分之一为声望席位（名录线索与被引量），其余为收益席位。首批读完后，正向证据不足且预期收益够高时自动补查，否则停止并写明依据。每条正向结论再由反方复审一次。“阅读决策”页列出各通道与各层的实际收益和全部决策记录；选择固定排序与不复审可做对照。</p><h4>新建探索</h4><p>使用英文署名和英文机构全称。请同步核对合作者和方向词。系统会先一次性筛选并锁定多篇代表作（至少 2 篇，默认 3 篇），再按代表作逐篇检索后续引文、核查正文并保存证据；若确认不足 2 篇会停止且不开始逐篇分析。填写 OpenAlex 作者 ID 时优先从 OpenAlex 读取作品，可覆盖非 ACL 论文和 2020 年之前的记录；代表作仍逐篇核对作者 ID、署名与机构，作者 ID 可能误合并，不能单独作为归属依据。未填作者 ID 时使用 ACL Anthology 作者页（2020 年起）。只核查晚于代表作发表年的后续论文。</p><h4>模型与隐私</h4><p>DeepSeek 密钥只从本机环境变量 DEEPSEEK_API_KEY_NLP 读取。新任务向模型提交公开论文题名和片段，打开历史记录不发起外部请求。请在提交前核对原文。</p>`,
       )
     if (op === 'filter') {
       filter = arg

@@ -79,6 +79,95 @@ function tagGroups(rows, definitions) {
     .join('；')
 }
 
+const layerNames = {
+  use: '实质使用线索',
+  result: '结果对比线索',
+  blind: '索引无语境',
+  survey: '综述类论文',
+  background: '仅背景线索',
+}
+const channelNames = { prestige: '声望席位', yield: '收益席位' }
+const typeNames = {
+  method: '方法或模型',
+  dataset: '数据集',
+  benchmark: '评测基准',
+  tool: '工具或系统',
+  finding: '实证发现',
+  survey: '综述',
+}
+const reviewNames = {
+  uphold: '维持',
+  narrow: '收窄标签',
+  reject: '改判为过滤',
+  doubt: '存疑，建议人工核对',
+}
+const rate = (cell) =>
+  cell.hit + cell.miss ? Math.round((100 * cell.hit) / (cell.hit + cell.miss)) + '%' : '—'
+
+function profileLine(work) {
+  const profile = work.profile
+  if (!profile) return ''
+  const types = (profile.types ?? []).map((t) => typeNames[t] ?? t).join('＋')
+  return `<p class="profile"><b>贡献画像</b>　${escape(types)}${profile.names?.length ? '　专有名称 ' + escape(profile.names.join('、')) : ''}${profile.contribution ? '　' + escape(profile.contribution) : ''}　预期的实质引用形式：${escape((profile.expect ?? []).join('、') || '未记录')}。${profile.source === 'title' ? '未取得模型画像，仅据题名推断。' : '专有名称均在题名或摘要中逐字出现。'}</p>`
+}
+
+function readingLine(work, records) {
+  if (!work.reading) return ''
+  const layers = Object.entries(work.layers ?? {})
+    .map(([key, size]) => (layerNames[key] ?? key) + ' ' + size)
+    .join('，')
+  const seats = Object.keys(channelNames)
+    .map((key) => {
+      const rows = records.filter((item) => item.channel === key)
+      return rows.length
+        ? `${channelNames[key]} ${rows.length} 篇（支持 ${byStatus(rows, '支持').length}）`
+        : ''
+    })
+    .filter(Boolean)
+    .join('，')
+  return `<p class="coverage"><b>阅读决策</b>　${layers ? '读全文前按引文索引语境分层：' + escape(layers) + '。' : ''}共 ${count(work.reading.rounds)} 轮${seats ? '：' + seats : ''}。${work.reading.stop ? '停止依据：' + escape(work.reading.stop) + '。' : ''}</p>`
+}
+
+function yieldSection(run) {
+  const y = run.yield
+  if (!y?.tracked) return ''
+  const row = (name, cell) =>
+    `<tr><td>${escape(name)}</td><td>${cell.read}</td><td>${cell.hit}</td><td>${cell.miss}</td><td>${cell.void}</td><td>${rate(cell)}</td></tr>`
+  const head =
+    '<thead><tr><th>分组</th><th>已读</th><th>支持</th><th>过滤</th><th>未知</th><th>支持率</th></tr></thead>'
+  const decisions = (run.events ?? []).filter((event) => event.decision)
+  return `<section id="decisions"><h2><small>03</small> 阅读决策与收益</h2>
+    <p>阅读预算有限时，按被引量读到的多是只在相关工作里提一句的高被引论文。本次把“谁在引用”和“怎么引用”分成两个通道：声望席位按名录线索与被引量取，收益席位按引文索引给出的语境与意图分层，优先读预期更可能给出正向证据的层，并用每次判读结果更新预期。下表是本次运行的实际结果，支持率按已判定（支持与过滤）计算。</p>
+    <table class="yield">${head}<tbody>
+      ${Object.keys(channelNames)
+        .filter((key) => y.channels[key]?.read)
+        .map((key) => row(channelNames[key], y.channels[key]))
+        .join('')}
+      ${Object.keys(layerNames)
+        .filter((key) => y.layers[key]?.read)
+        .map((key) => row('分层 · ' + layerNames[key], y.layers[key]))
+        .join('')}
+      ${
+        Object.keys(y.rounds ?? {}).length > 1
+          ? Object.entries(y.rounds)
+              .map(([round, cell]) => row(round === '1' ? '首批' : '补查第 ' + round + ' 轮', cell))
+              .join('')
+          : ''
+      }
+    </tbody></table>
+    <p class="small">分层只决定读哪些论文，不作为引用性质的证据；每条结论仍以全文中可逐字回查的短引为准。样本量小，支持率只描述本次运行。</p>
+    ${
+      decisions.length
+        ? `<details open><summary>智能体决策记录（${decisions.length}）</summary>${group(
+            decisions,
+            (event) =>
+              `<span class="meta">${escape(event.stage)}　${escape(event.decision.subject ?? '')}</span><br><b>${escape(event.action)}</b>　依据：${escape(event.decision.trigger)}<br>决定：${escape(event.decision.choice)}`,
+          )}</details>`
+        : ''
+    }
+  </section>`
+}
+
 function narrative(work, records) {
   const support = byStatus(records, '支持'),
     filtered = byStatus(records, '过滤'),
@@ -125,8 +214,11 @@ function summarize(work, index, records) {
     <h3>${escape(plainTitle(work.title))}</h3>
     <p class="small">${escape(work.authors?.join(', '))}</p>
     <p>${work.identityUrl ? link(work.identityUrl, work.identity || '署名与机构记录') : escape(work.identity)}</p>
+    ${work.direction ? `<p class="small">研究方向　${escape(work.direction)}${work.seat ? '（方向覆盖席位）' : ''}</p>` : ''}
+    ${profileLine(work)}
     ${work.abstract ? `<details><summary>代表作摘要原文</summary><p lang="en">${escape(work.abstract)}</p></details>` : ''}
     <p class="coverage">收集引文记录 ${count(work.found)} 条，去重后 ${count(work.unique)} 篇，符合筛选条件 ${count(work.eligible)} 篇，纳入核查 ${records.length} 篇。</p>
+    ${readingLine(work, records)}
     ${narrative(work, records)}
     ${group(
       support,
@@ -155,6 +247,8 @@ function evidenceCard(item, works) {
     ${item.context && item.context !== item.quote ? `<details><summary>展开引用语境</summary><p lang="en">${excerpt(item.context, item.marker)}</p></details>` : ''}
     ${item.reference ? `<details><summary>后续论文中的参考条目</summary><p lang="en">${escape(item.reference)}</p></details>` : ''}
     <p>${escape(item.reason)}</p>
+    ${item.review && reviewNames[item.review.verdict] ? `<p class="review" data-verdict="${escape(item.review.verdict)}"><b>反方复审　${reviewNames[item.review.verdict]}</b>　${escape(item.review.reason)}${item.review.before ? '　初判标签：' + escape(item.review.before.join('、')) : ''}</p>` : ''}
+    ${item.channel ? `<p class="small"><b>为什么读这篇</b>　${escape(channelNames[item.channel] ?? item.channel)} · ${escape(layerNames[item.stratum] ?? item.stratum)}${item.round > 1 ? ' · 补查第 ' + escape(item.round) + ' 轮' : ''}${item.triage?.signals?.length ? '　索引线索：' + escape(item.triage.signals.join('，')) : ''}</p>` : ''}
     <div class="identity">
       ${item.overlap?.length ? `<p><b>署名重合线索</b>　${escape(item.overlap.join('、'))}。仅凭姓名无法认定自引。</p>` : ''}
       ${item.institutions?.length ? `<p><b>共同署名机构</b>　${escape(item.institutions.join('、'))}</p>` : ''}
@@ -165,6 +259,11 @@ function evidenceCard(item, works) {
         ) => `<b>${p.confidence === 'verified' ? '身份已核实' : '同名待核实'}</b>　${escape(p.name)}　${link(p.source, [p.year, '名录出处'].filter(Boolean).join(' '))}
         <br>${escape(p.detail)} ${escape(p.basis)}`,
         '<p>本次未确认名录中的学者身份。</p>',
+      )}
+      ${group(
+        item.scholars ?? [],
+        (p) =>
+          `<b>高被引学者线索</b>　${escape(p.name)}　${link(p.source, 'OpenAlex 作者档案')}<br>h 指数 ${count(p.h)}，累计被引 ${count(p.cited)}。按作者 ID 查得，只作线索，不等同于名录荣誉。${escape(p.caution ?? '')}`,
       )}
       ${item.identityIssue ? '<p>' + escape(item.identityIssue) + '</p>' : ''}
       ${item.identityUrl ? link(item.identityUrl, '作者与机构记录') : ''}
@@ -180,13 +279,14 @@ function methods(run) {
   ]
     .filter(Boolean)
     .join('　')
-  return `<section id="scope"><h2><small>03</small> 范围、筛选与局限</h2>
+  const numbered = run.yield?.tracked ? '04' : '03'
+  return `<section id="scope"><h2><small>${numbered}</small> 范围、筛选与局限</h2>
     <p>${entryLinks || '作者检索'}　${escape(input.english)}　${escape(input.institution)}
     ${input.coauthor ? '　合作者线索 ' + escape(input.coauthor) : ''}</p>
     ${input.authorId ? '<p>OpenAlex 作者 ID 只用于发现作品；代表作仍逐篇核对作者 ID、英文署名与机构，不吻合时不入选。作者 ID 可能误合并同名作者，不能单独作为归属依据。</p>' : ''}
     <p>发表年份 ${escape(input.from ?? '—')}–${escape(input.to ?? '—')}，后续文献截至 ${escape(input.until ?? '—')} 年。题名关键词${input.focus ? '为“' + escape(input.focus) + '”' : '不限'}。
     ${input.source ? '全文来源为 ' + (input.source === 'acl' ? 'ACL Anthology' : 'ACL Anthology 与 arXiv') + '。' : ''}
-    ${input.order === 'lead' ? '优先第一作者或通讯作者' : input.order === 'cited' ? '优先高被引论文' : '排序未记录'}，最多选 ${count(input.works)} 篇代表作，每篇纳入至多 ${count(input.limit)} 篇后续论文。</p>
+    ${input.order === 'lead' ? '优先第一作者或通讯作者' : input.order === 'cited' ? '优先高被引论文' : input.order === 'coverage' ? '先保证研究方向覆盖，再优先第一作者或通讯作者' : '排序未记录'}，最多选 ${count(input.works)} 篇代表作，每篇首批纳入至多 ${count(input.limit)} 篇后续论文${input.extra ? '，证据不足时全程最多再补查 ' + count(input.extra) + ' 篇' : ''}。${input.reading === 'cited' ? '阅读顺序为固定排序（对照设置）。' : input.reading === 'adaptive' ? '阅读顺序为证据收益自适应。' : ''}${input.review === 'off' ? '未启用反方复审（对照设置）。' : input.review === 'on' ? '正向结论经反方复审。' : ''}</p>
     ${group(rules, escape)}
     <p>网络请求 ${count(stats.http)} / ${count(input.httpBudget)} 次，缓存命中 ${count(stats.hits)} 次，模型调用 ${count(stats.calls)} / ${count(input.modelBudget)} 次。模型为 ${escape(run.model || '未记录')}。</p>
     ${
@@ -239,12 +339,12 @@ export function renderReport(run) {
   <meta name="referrer" content="no-referrer">
   <title>${title}</title><style>${style}</style>
 </head><body><main id="top">
-  <header><div class="mast"><b>CITELENS　/　引文调研</b><span>${escape(state)}</span></div>
+  <header><div class="mast"><b>CITELENS　/　引文调研</b><span>${escape(state)}${run.replayOf ? '　离线回放（取自归档 ' + escape(run.replayOf) + '，未联网、未调用模型）' : ''}</span></div>
     <h1>${title}</h1>
     <p class="meta">${escape(input.institution)}　${escape(dateTime(run.createdAt))}（北京时间）</p>
     <dl>${metrics.map(([label, value]) => `<div><dt>${label}</dt><dd>${count(value)}</dd></div>`).join('')}</dl>
     <p>本次从 ${count(stats.found)} 条后续引文记录中筛得 ${count(stats.eligible)} 条候选，纳入核查 ${rows.length} 条。各项合计按引用关系计数，结论限于下列证据。</p>
-    <nav><a href="#summary">01　代表作与发现</a><a href="#evidence">02　证据索引</a><a href="#scope">03　范围与局限</a></nav>
+    <nav><a href="#summary">01　代表作与发现</a><a href="#evidence">02　证据索引</a>${run.yield?.tracked ? '<a href="#decisions">03　阅读决策与收益</a><a href="#scope">04　范围与局限</a>' : '<a href="#scope">03　范围与局限</a>'}</nav>
   </header>
   <section id="summary"><h2><small>01</small> 代表作与发现</h2>
     ${
@@ -262,6 +362,7 @@ export function renderReport(run) {
   <section id="evidence"><h2><small>02</small> 证据索引</h2>
     ${rows.map((item) => evidenceCard(item, works)).join('') || '<p>没有可展示的核查记录。</p>'}
   </section>
+  ${yieldSection(run)}
   ${methods(run)}
   <footer><a href="#top">返回页首 ↑</a><span>运行编号　${escape(run.id)}</span></footer>
 </main></body></html>`
@@ -289,6 +390,11 @@ article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
 .coverage,.identity{font-size:14px;border-left:2px solid #96ac9d;padding-left:14px}
 .finding{background:#ebf0e7;border-left:3px solid var(--accent);padding:12px 16px}
+.profile{font-size:14px;background:#f1efe4;padding:10px 14px;border-left:3px solid #bf8f3e}
+.review{font-size:14px;padding:8px 14px;border-left:3px solid var(--accent);background:#eef3ec}
+.review[data-verdict="reject"],.review[data-verdict="doubt"]{border-left-color:#b4530a;background:#fbf1dd}
+.review[data-verdict="narrow"]{border-left-color:#bf8f3e;background:#f7f1e0}
+.yield td:first-child{white-space:normal}.yield td:nth-child(n+2),.yield th:nth-child(n+2){text-align:right;width:auto;font-variant-numeric:tabular-nums}
 .identity{color:#42574d}.identity p{margin:6px 0}.identity li{margin:4px 0}
 .badge{padding:3px 7px;border-radius:3px;background:#e2e6e5;color:var(--ink);font-weight:600}
 .badge[data-kind="支持"]{background:#d3e9d9;color:#125038}.badge[data-kind="未知"]{background:#f7e9cc;color:#764409}

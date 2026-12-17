@@ -397,6 +397,8 @@ export async function survey(
     io = transport(run, signal),
     ask,
     read,
+    // Already verified works (from an archive); skips discovery when given.
+    locked,
   } = {},
 ) {
   const checkpoint = async () => {
@@ -406,7 +408,11 @@ export async function survey(
   try {
     event(run, '任务', '开始探索', run.input.name + ' · ' + run.input.from + '–' + run.input.to)
     if (!key) problem(run, '未配置 DEEPSEEK_API_KEY_NLP。只检索与定位，自动判读将标为未知。')
-    await discover(run, io, (list) => labelDirections(run, list, key, signal, ask))
+    if (locked) {
+      run.works = locked.works
+      run.pool = locked.pool ?? []
+      event(run, '选篇', '沿用已核验代表作', '代表作与筛选记录取自归档，本次不重新检索发表记录。')
+    } else await discover(run, io, (list) => labelDirections(run, list, key, signal, ask))
     const selectedWorks = lockRepresentativeWorks(run)
     await checkpoint()
     const registry = await loadFellows(io.text)
@@ -494,6 +500,7 @@ export async function survey(
         continue
       }
       const tally = emptyTally(),
+        alias = plainTitle(w.title).split(':')[0].slice(0, 40),
         seats = run.input.limit >= 4 ? Math.max(1, Math.round(run.input.limit / 4)) : 0,
         goal = Math.min(goalPerWork, run.input.limit),
         supportsOf = () => run.evidence.filter((e) => e.target === w.doi && e.status === '支持').length
@@ -512,7 +519,7 @@ export async function survey(
           })
         if (!picks.length) {
           stop = halted || '没有可读候选'
-          if (!first) decide(run, '阅读', '停止补查', describe(tally, carry), stop, w.source)
+          if (!first) decide(run, '阅读', '停止补查', describe(tally, carry), stop, w.source, alias)
           break
         }
         const mix = [...new Set(picks.map((b) => b.stratum))]
@@ -532,6 +539,7 @@ export async function survey(
             '；按层为 ' +
             mix,
           w.source,
+          alias,
         )
         for (const b of picks) {
           b.paper.read = true
@@ -564,6 +572,7 @@ export async function survey(
               describe(tally, carry),
             step.reason,
             w.source,
+            alias,
           )
         if (!step.go) break
         round++

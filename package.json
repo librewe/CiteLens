@@ -13,6 +13,7 @@
     "eval": "node src/evaluate.js",
     "test": "node --test --test-isolation=none test/evaluate.test.js test/agentic.test.js test/flow.test.js test/identity.test.js test/openalex.test.js test/reader.test.js test/report.test.js test/strategy.test.js test/transport.test.js test/web.test.js",
     "verify": "node src/verify.js",
+    "replay": "node src/replay.js",
     "format": "prettier --write src web test examples package.json"
   },
   "dependencies": {

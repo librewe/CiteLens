@@ -6,6 +6,7 @@ import { join } from 'node:path'
 import { validate } from '../src/core.js'
 import { newRun, survey } from '../src/survey.js'
 import { coverageOrder, discover, reputation } from '../src/sources.js'
+import { replay, replayRun, replayTable } from '../src/replay.js'
 import {
   applyReview,
   labelDirections,
@@ -21,7 +22,8 @@ const signal = new AbortController().signal
 const reply = (obj) => async () => ({ text: JSON.stringify(obj) })
 
 test('新配置项有默认值与范围，旧配置保持可用', () => {
-  const base = validate(input)
+  const { reading, review, extra, ...legacy } = input
+  const base = validate(legacy)
   assert.equal(base.reading, 'adaptive')
   assert.equal(base.review, 'on')
   assert.equal(base.extra, 0)
@@ -591,4 +593,49 @@ test('方向覆盖接入作品发现：归类失败时退回原排序并记录',
   await discover(run, io, async () => null)
   assert.equal(run.works.length, 2)
   assert.ok(run.issues.some((s) => /方向归类未完成/.test(s)))
+})
+
+test('离线回放：归档证据按分层统计，同样预算下比较两种阅读顺序', async () => {
+  const archive = JSON.parse(await readFile('runs/20261215132642-8960c28e/run.json', 'utf8'))
+  const result = replay(archive)
+  assert.equal(result.reads, 48)
+  assert.equal(result.supports, 5)
+  // Every background-only read in the archive was filtered or unknown.
+  assert.equal(result.layers.background.hit, 0)
+  assert.ok(result.layers.background.read >= 20)
+  assert.ok(result.layers.use.hit >= 4)
+  // Reading everything gives the same total; the order only matters under a budget.
+  const last = result.curve.at(-1)
+  assert.equal(last.fixed, 5)
+  assert.equal(last.adaptive, 5)
+  for (const row of result.curve) assert.ok(row.adaptive >= row.fixed, JSON.stringify(row))
+  assert.deepEqual(
+    result.curve.slice(0, 4).map((row) => [row.read, row.fixed, row.adaptive]),
+    [
+      [6, 1, 2],
+      [12, 1, 4],
+      [18, 2, 5],
+      [24, 2, 5],
+    ],
+  )
+  assert.match(replayTable(result), /\| 4 \| 24 \| 2 \| 5 \|/)
+
+  // The full loop on the same archive agrees with the pure policy replay.
+  const root = await mkdtemp(join(tmpdir(), 'citelens-replay-'))
+  try {
+    const run = await replayRun(archive, { limit: 4, root })
+    assert.equal(run.replayOf, archive.id)
+    assert.match(run.issues[0], /^离线回放：/)
+    assert.equal(run.evidence.length, 24)
+    assert.equal(run.stats.supported, 5)
+    // Replayed verdicts are the archived ones, including the one that needed expansion.
+    for (const e of run.evidence) {
+      const old = archive.evidence.find((v) => v.title === e.title && v.target === e.target)
+      assert.equal(e.status, old.status, e.title)
+      assert.deepEqual(e.tags, old.tags)
+    }
+    assert.ok(run.events.some((e) => e.action === '扩读上下文' && e.decision))
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
 })
