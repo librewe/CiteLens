@@ -309,14 +309,18 @@ export function transport(run, signal, options = {}) {
         if (!partialBytes.length || partialBytes.length > maxBytes) partialBytes = Buffer.alloc(0)
       } catch {}
     }
-    const attempts = kind === 'pdf' ? (options.pdfAttempts ?? 12) : (options.attempts ?? 2),
+    // The citation index is shared and unauthenticated: it rate-limits in bursts,
+    // and losing it costs the citation contexts, so it gets more patience.
+    const scholarly = u.hostname.includes('semanticscholar')
+    const attempts =
+        kind === 'pdf' ? (options.pdfAttempts ?? 12) : (options.attempts ?? (scholarly ? 4 : 2)),
       timeoutMs = kind === 'pdf' ? (options.pdfTimeout ?? 180000) : (options.requestTimeout ?? 30000),
       pauseBase = options.retryDelay ?? (kind === 'pdf' ? 600 : 900)
     let lastError
     for (let attempt = 0; attempt < attempts; attempt++) {
       signal.throwIfAborted()
       if (run.stats.http >= run.input.httpBudget) throw Error('检索请求预算已用完')
-      const gap = options.minGapMs ?? (u.hostname.includes('semanticscholar') ? 1200 : 220)
+      const gap = options.minGapMs ?? (scholarly ? 1200 : 220)
       const wait = (last.get(u.hostname) || 0) + gap - Date.now()
       if (wait > 0) await delay(wait, null, { signal })
       last.set(u.hostname, Date.now())

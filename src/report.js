@@ -210,7 +210,7 @@ function summarize(work, index, records) {
   const filtered = byStatus(records, '过滤')
   const unknown = byStatus(records, '未知')
   return `<article id="w${index}">
-    <div class="meta">${escape(work.year)}　/　${link(work.url, '代表作原页')}　${work.source ? link(work.source, '后续引文索引') : ''}</div>
+    <div class="meta">${escape(work.year)}　/　${link(work.url, '代表作原页')}　${work.source ? link(work.source, '后续引文索引' + (work.index ? '（' + work.index + '）' : '')) : ''}</div>
     <h3>${escape(plainTitle(work.title))}</h3>
     <p class="small">${escape(work.authors?.join(', '))}</p>
     <p>${work.identityUrl ? link(work.identityUrl, work.identity || '署名与机构记录') : escape(work.identity)}</p>

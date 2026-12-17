@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { apiUrl, validate } from '../src/core.js'
 import { newRun, survey } from '../src/survey.js'
-import { coverageOrder, discover, reputation } from '../src/sources.js'
+import { candidates, coverageOrder, discover, reputation } from '../src/sources.js'
 import { replay, replayRun, replayTable } from '../src/replay.js'
 import {
   applyReview,
@@ -658,4 +658,143 @@ test('模型接口可用环境变量替换：地址规范化、仅本机允许 h
   assert.equal(jsonText('```json\n{"a":1}\n```'), '{"a":1}')
   assert.equal(jsonText('结果如下：{"a":{"b":2}} 以上。'), '{"a":{"b":2}}')
   assert.equal(jsonText('没有 JSON'), '没有 JSON')
+})
+
+test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，候选池保持完整', async () => {
+  const citing = (j, extra = {}) => ({
+    contexts: ['We build on Target (Ada, 2021) as our backbone.'],
+    intents: ['methodology'],
+    isInfluential: true,
+    citingPaper: {
+      paperId: 'p' + j,
+      title: 'Follow-up ' + j,
+      year: 2023,
+      citationCount: j,
+      authors: [{ name: 'Person ' + j }],
+      externalIds: { ArXiv: '2301.0000' + j },
+      ...extra,
+    },
+  })
+  const work = () => ({ year: 2021, doi: '10.18653/v1/2021.acl-long.1', title: 'Target: A Method', authors: ['Ada'] })
+  const none = () => []
+  const fail = (code) => {
+    throw Error('HTTP ' + code)
+  }
+
+  // 1. The DOI is unknown to the index, the ACL id is not: contexts survive.
+  let asked = []
+  let run = newRun(input),
+    w = work()
+  let list = await candidates(
+    run,
+    w,
+    {
+      json: async (url) => {
+        asked.push(url)
+        if (url.includes('/paper/DOI:')) fail(404)
+        assert.match(url, /\/paper\/ACL:2021\.acl-long\.1\/citations\?fields=.*contexts,intents,isInfluential/)
+        return { data: [citing(1), citing(2)] }
+      },
+    },
+    none,
+  )
+  assert.equal(asked.length, 2)
+  assert.equal(w.index, 'Semantic Scholar')
+  assert.equal(list.length, 2)
+  assert.ok(w.candidates.every((c) => c.stratum === 'use'))
+  assert.ok(run.events.some((e) => e.action === '换用其他编号' && /ACL 编号/.test(e.detail ?? e.note ?? '')))
+
+  // 2. Neither id is known, the exact title is.
+  run = newRun(input)
+  w = work()
+  list = await candidates(
+    run,
+    w,
+    {
+      json: async (url) => {
+        if (url.includes('/paper/DOI:') || url.includes('/paper/ACL:')) fail(404)
+        if (url.includes('/search/match?'))
+          return {
+            data: [
+              { paperId: 'other', title: 'Target: Another Method' },
+              { paperId: 'abc123', title: 'Target: A method' },
+            ],
+          }
+        assert.match(url, /\/paper\/abc123\/citations\?/)
+        return { data: [citing(3)] }
+      },
+    },
+    none,
+  )
+  assert.equal(w.index, 'Semantic Scholar')
+  assert.equal(list.length, 1)
+
+  // 3. The index does not have the paper at all: the second index keeps the pool,
+  // across pages, with ACL and arXiv versions, but without contexts.
+  run = newRun(input)
+  w = work()
+  asked = []
+  const oaWork = (j, more) => ({
+    id: 'https://openalex.org/W90' + j,
+    title: 'Citing ' + j,
+    publication_year: 2022,
+    cited_by_count: j,
+    authorships: [{ author: { display_name: 'Writer ' + j } }],
+    ...more,
+  })
+  list = await candidates(
+    run,
+    w,
+    {
+      json: async (url) => {
+        asked.push(url)
+        if (url.includes('semanticscholar')) fail(404)
+        if (url.startsWith('https://api.openalex.org/works/https://doi.org/'))
+          return { id: 'https://openalex.org/W777' }
+        assert.match(url, /works\?filter=cites:W777&per_page=200&select=/)
+        return url.endsWith('cursor=*')
+          ? {
+              meta: { next_cursor: 'c2' },
+              results: [
+                oaWork(1, { doi: 'https://doi.org/10.18653/v1/2022.acl-long.9' }),
+                oaWork(2, { locations: [{ landing_page_url: 'https://arxiv.org/abs/2205.01234' }] }),
+                oaWork(3, { doi: 'https://doi.org/10.1000/closed' }),
+              ],
+            }
+          : {
+              meta: { next_cursor: null },
+              results: [oaWork(4, { primary_location: { landing_page_url: 'https://aclanthology.org/2022.emnlp-main.5/' } })],
+            }
+      },
+    },
+    none,
+  )
+  assert.equal(w.index, 'OpenAlex')
+  assert.equal(w.found, 4)
+  assert.deepEqual(list.map((p) => p.title).sort(), ['Citing 1', 'Citing 2', 'Citing 4'])
+  assert.ok(list.find((p) => p.title === 'Citing 4').versions[0].pdf.endsWith('/2022.emnlp-main.5.pdf'))
+  assert.ok(w.candidates.every((c) => c.stratum === 'blind'))
+  assert.equal(asked.filter((u) => u.includes('cites:')).length, 2)
+  assert.ok(run.events.some((e) => e.action === '切换索引'))
+  assert.ok(run.issues.some((x) => /未返回引用语境/.test(x)))
+
+  // 4. A rate-limited index is not asked again under other names.
+  run = newRun(input)
+  w = work()
+  asked = []
+  await candidates(
+    run,
+    w,
+    {
+      json: async (url) => {
+        asked.push(url)
+        if (url.includes('semanticscholar')) fail(429)
+        if (url.includes('/works/https://doi.org/')) return { id: 'https://openalex.org/W1' }
+        return { meta: {}, results: [] }
+      },
+    },
+    none,
+  )
+  assert.equal(asked.filter((u) => u.includes('semanticscholar')).length, 1)
+  assert.equal(w.index, 'OpenAlex')
 })

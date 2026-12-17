@@ -441,63 +441,160 @@ export function dedup(rows, source) {
   }
   return [...set]
 }
-export async function candidates(run, w, io, match) {
-  const base =
-      'https://api.semanticscholar.org/graph/v1/paper/DOI:' +
-      w.doi +
-      '/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount',
-    plain = base + '&limit=500',
-    rich = base + ',contexts,intents,isInfluential&limit=500'
-  const adaptiveRead = run.input.reading !== 'cited'
-  let source = (w.source = adaptiveRead ? rich : plain)
-  let rows = []
-  try {
-    let res
+const scholar = 'https://api.semanticscholar.org/graph/v1/paper/'
+// The index does not know every DOI. Before giving up on it (and on the citation
+// contexts only it provides), try the other names the same paper goes by.
+function scholarKeys(w) {
+  const keys = ['DOI:' + w.doi]
+  const aclId = w.doi?.match(/^10\.18653\/v1\/([\w.-]+)$/i)?.[1]
+  if (aclId) keys.push('ACL:' + aclId)
+  const arxiv = w.doi?.match(/^10\.48550\/arxiv\.([\d.]+)$/i)?.[1]
+  if (arxiv) keys.push('ARXIV:' + arxiv)
+  return keys
+}
+async function scholarCitations(run, w, io, adaptiveRead) {
+  const fields = 'title,authors,year,externalIds,openAccessPdf,citationCount',
+    rich = fields + ',contexts,intents,isInfluential'
+  const fetchRows = async (key) => {
+    const url = (extra) => scholar + key + '/citations?fields=' + (extra ? rich : fields) + '&limit=500'
+    w.source = url(adaptiveRead)
     try {
-      res = await io.json(source)
+      return await io.json(w.source)
     } catch (e) {
       // If the index refuses the context fields, fall back to the plain query
       // once: the run continues, only without triage signals.
       if (!adaptiveRead || !/HTTP 400/.test(e.message)) throw e
       problem(run, w.title + ' · 引文索引拒绝了引用语境字段，改用不含语境的查询')
-      source = w.source = plain
-      res = await io.json(source)
+      w.source = url(false)
+      return io.json(w.source)
     }
-    // Citation-level fields describe how this paper cites the target; keep them
-    // with the citing paper so that candidates can be triaged before any PDF is read.
-    rows = res.data
-      .filter((x) => x.citingPaper)
-      .map((x) => ({
-        ...x.citingPaper,
-        contexts: Array.isArray(x.contexts) ? x.contexts.filter((c) => typeof c === 'string') : [],
-        intents: Array.isArray(x.intents) ? x.intents : [],
-        isInfluential: Boolean(x.isInfluential),
-      }))
-    if (res.next) problem(run, w.title + ' · 限于索引返回的前 500 条')
-  } catch (e) {
-    event(
-      run,
-      '引文',
-      '切换索引',
-      'Semantic Scholar ' + e.message + '，改查 OpenCitations，并按 DOI 补全元数据。',
+  }
+  let res, missing
+  for (const key of scholarKeys(w)) {
+    try {
+      res = await fetchRows(key)
+      if (missing)
+        event(run, '引文', '换用其他编号', 'Semantic Scholar 不识别该 DOI，改用 ' + key.split(':')[0] + ' 编号查到记录。', w.source)
+      break
+    } catch (e) {
+      if (!/HTTP 404/.test(e.message)) throw e
+      missing = e
+    }
+  }
+  if (!res) {
+    // Last name to try: the title itself. Accept only an exact normalized match.
+    const found = await io.json(
+      scholar + 'search/match?query=' + encodeURIComponent(w.title) + '&fields=title,externalIds',
     )
-    const fallback = (w.source = 'https://api.opencitations.net/index/v2/citations/doi:' + w.doi)
-    const links = await io.json(fallback)
-    const dois = links.map((l) => l.citing.match(/doi:(10\.18653\/v1\/[\w.-]+)/i)?.[1]).filter(Boolean)
-    problem(run, '备用索引仅补查前 20 条 ACL DOI，未覆盖其余记录')
-    for (const doi of dois.slice(0, 20)) {
-      try {
-        const d = await io.json(oa + doi)
-        rows.push({
-          title: d.title,
-          year: d.publication_year,
-          citationCount: d.cited_by_count,
-          externalIds: { DOI: doi },
-          authors: d.authorships.map((a) => ({ name: a.author.display_name })),
-        })
-      } catch {}
+    const hit = found.data?.find((p) => p.paperId && titleKey(p.title) === titleKey(w.title))
+    if (!hit) throw missing
+    res = await fetchRows(hit.paperId)
+    event(run, '引文', '换用其他编号', 'Semantic Scholar 不识别该 DOI，按题名精确匹配查到记录。', w.source)
+  }
+  if (res.next) problem(run, w.title + ' · 限于索引返回的前 500 条')
+  // Citation-level fields describe how this paper cites the target; keep them
+  // with the citing paper so that candidates can be triaged before any PDF is read.
+  return res.data
+    .filter((x) => x.citingPaper)
+    .map((x) => ({
+      ...x.citingPaper,
+      contexts: Array.isArray(x.contexts) ? x.contexts.filter((c) => typeof c === 'string') : [],
+      intents: Array.isArray(x.intents) ? x.intents : [],
+      isInfluential: Boolean(x.isInfluential),
+    }))
+}
+export const openAlexCitationPages = 2
+export function openAlexCiting(work) {
+  const places = [work.primary_location, work.best_oa_location, ...(work.locations || [])].filter(Boolean)
+  const links = places.flatMap((l) => [l.pdf_url, l.landing_page_url]).filter(Boolean)
+  const doi = openAlexDoi(work)
+  const arxiv =
+    doi.match(/^10\.48550\/arxiv\.([\d.]+)$/i)?.[1] ||
+    links.map((l) => l.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/)?.[1]).find(Boolean)
+  const aclPdf = links.find((l) => /aclanthology\.org\/[\w.-]+/.test(l))
+  return {
+    paperId: work.id,
+    title: work.title || work.display_name,
+    year: work.publication_year,
+    citationCount: work.cited_by_count,
+    externalIds: { ...(doi && { DOI: doi }), ...(arxiv && { ArXiv: arxiv }) },
+    ...(aclPdf && {
+      openAccessPdf: { url: aclPdf.replace(/\/?$/, '').replace(/(\.pdf)?$/, '.pdf') },
+    }),
+    authors: (work.authorships || [])
+      .map((a) => ({ name: a.author?.display_name || a.raw_author_name }))
+      .filter((a) => a.name),
+  }
+}
+// The second index has no citation contexts, so its candidates all land in the
+// "blind" stratum, but it keeps the candidate pool whole.
+async function openAlexCitations(run, w, io) {
+  let id = w.identityUrl?.match(/openalex\.org\/(W\d+)/)?.[1]
+  if (!id) id = (await io.json(oa + w.doi)).id?.match(/(W\d+)$/)?.[1]
+  if (!id) throw Error('OpenAlex 没有这篇代表作的记录')
+  const base =
+    openAlexWorks +
+    '?filter=cites:' +
+    id +
+    '&per_page=200&select=id,doi,title,display_name,publication_year,cited_by_count,authorships,primary_location,best_oa_location,locations'
+  const rows = []
+  let cursor = '*'
+  for (let page = 0; cursor && page < openAlexCitationPages; page++) {
+    const res = await io.json((w.source = base + '&cursor=' + encodeURIComponent(cursor)))
+    rows.push(...(res.results || []).map(openAlexCiting))
+    cursor = res.results?.length ? res.meta?.next_cursor : ''
+  }
+  if (cursor) problem(run, w.title + ' · 限于第二索引返回的前 ' + rows.length + ' 条')
+  return rows
+}
+async function openCitations(run, w, io) {
+  const rows = []
+  const fallback = (w.source = 'https://api.opencitations.net/index/v2/citations/doi:' + w.doi)
+  const links = await io.json(fallback)
+  const dois = links.map((l) => l.citing.match(/doi:(10\.18653\/v1\/[\w.-]+)/i)?.[1]).filter(Boolean)
+  problem(run, '备用索引仅补查前 20 条 ACL DOI，未覆盖其余记录')
+  for (const doi of dois.slice(0, 20)) {
+    try {
+      const d = await io.json(oa + doi)
+      rows.push({
+        title: d.title,
+        year: d.publication_year,
+        citationCount: d.cited_by_count,
+        externalIds: { DOI: doi },
+        authors: d.authorships.map((a) => ({ name: a.author.display_name })),
+      })
+    } catch {}
+  }
+  if (links.length && !rows.length) throw Error('备用索引没有可补全的 ACL 记录')
+  return rows
+}
+export async function candidates(run, w, io, match) {
+  const adaptiveRead = run.input.reading !== 'cited'
+  let rows = []
+  try {
+    rows = await scholarCitations(run, w, io, adaptiveRead)
+    w.index = 'Semantic Scholar'
+  } catch (e) {
+    try {
+      rows = await openAlexCitations(run, w, io)
+      w.index = 'OpenAlex'
+      event(
+        run,
+        '引文',
+        '切换索引',
+        'Semantic Scholar ' + e.message + '，改查 OpenAlex 后续被引（该索引不提供引用语境）。',
+        w.source,
+      )
+    } catch (second) {
+      event(
+        run,
+        '引文',
+        '切换索引',
+        'Semantic Scholar ' + e.message + '，OpenAlex ' + second.message + '，改查 OpenCitations，并按 DOI 补全元数据。',
+      )
+      rows = await openCitations(run, w, io)
+      w.index = 'OpenCitations'
     }
-    if (links.length && !rows.length) throw Error('备用索引没有可补全的 ACL 记录')
   }
   const all = dedup(rows, run.input.source)
   w.found = rows.length
