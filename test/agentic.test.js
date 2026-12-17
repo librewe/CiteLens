@@ -9,8 +9,10 @@ import { candidates, coverageOrder, discover, reputation } from '../src/sources.
 import { replay, replayRun, replayTable } from '../src/replay.js'
 import {
   applyReview,
+  cocited,
   jsonText,
   labelDirections,
+  ownName,
   profileWork,
   prompts,
   reviewSupport,
@@ -797,4 +799,98 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
   )
   assert.equal(asked.filter((u) => u.includes('semanticscholar')).length, 1)
   assert.equal(w.index, 'OpenAlex')
+})
+
+test('复审的事实问答由程序按规则核对：当基线跑不算方法采用，并列共同评价不算正面评价', async () => {
+  const run = newRun({ ...input, modelBudget: 20 })
+  const target = { title: 'LGESQL', profile: { types: ['method'], names: ['LGESQL'], contribution: '方法' } }
+  const review = (decision, obj) =>
+    reviewSupport(run, decision, target, decision, [{ context: decision.quote }], 'key', signal, reply(obj))
+
+  assert.equal(cocited('RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021)'), 3)
+  assert.equal(cocited('graph encoders [3, 5–7] and LGESQL [12]'), 5)
+  assert.equal(cocited('We adopt LGESQL as our encoder.'), 0)
+
+  // A shared compliment: the reviewer agreed with the claim, the rule does not.
+  const praise = {
+    id: 'E05',
+    title: 'Citing',
+    status: '支持',
+    tags: ['正面评价'],
+    quote: 'RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021) have been successful.',
+    reason: '称其成功。',
+  }
+  const shared = await review(praise, {
+    verdict: 'uphold',
+    tags: ['正面评价'],
+    role: 'none',
+    praise: 'shared',
+    reason: '原文有明确褒义。',
+  })
+  assert.equal(run.outputs.at(-1).payload.cocited, 3)
+  assert.equal(shared.verdict, 'reject')
+  assert.deepEqual(shared.tags, ['背景提及'])
+  assert.deepEqual(shared.checks, { role: 'none', praise: 'shared' })
+  assert.match(shared.reason, /^按规则：褒义评价是对多篇并列工作的共同评价/)
+  const e = applyReview({ ...praise }, shared)
+  assert.equal(e.status, '过滤')
+  // The same sentence about the target alone stays.
+  assert.equal(
+    (await review(praise, { verdict: 'uphold', tags: [], role: 'none', praise: 'target', reason: '单独称赞目标。' }))
+      .verdict,
+    'uphold',
+  )
+
+  // Run as a comparison baseline: adoption goes, a second confirmed tag stays.
+  const baseline = {
+    id: 'E06',
+    title: 'Citing',
+    status: '支持',
+    tags: ['方法采用', '正面评价'],
+    quote: 'We compare with the strong baseline LGESQL (Cao et al., 2021), which we re-run with its released code.',
+    reason: '运行了该模型。',
+  }
+  const narrowed = await review(baseline, {
+    verdict: 'uphold',
+    tags: [],
+    role: 'baseline',
+    praise: 'target',
+    reason: '确实运行了目标模型。',
+  })
+  assert.equal(narrowed.verdict, 'narrow')
+  assert.deepEqual(narrowed.tags, ['正面评价'])
+  assert.deepEqual(narrowed.before, ['方法采用', '正面评价'])
+  const only = await review(
+    { ...baseline, tags: ['方法采用'] },
+    { verdict: 'uphold', tags: [], role: 'baseline', praise: 'none', reason: '确实运行了目标模型。' },
+  )
+  assert.equal(only.verdict, 'reject')
+  assert.deepEqual(only.tags, ['基线比较'])
+  // A component of the citing method is adoption; missing answers change nothing.
+  assert.equal(
+    (await review({ ...baseline, tags: ['方法采用'] }, { verdict: 'uphold', tags: [], role: 'component', reason: '作为编码器。' }))
+      .verdict,
+    'uphold',
+  )
+  assert.equal(
+    (await review({ ...baseline, tags: ['方法采用'] }, { verdict: 'uphold', tags: [], reason: '旧格式回答。' })).verdict,
+    'uphold',
+  )
+})
+
+test('画像的专有名称只留本文自己的贡献，评测用的已有数据集不算', () => {
+  const work = {
+    title: 'ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser',
+    abstract:
+      'We propose ShadowGNN, which processes schemas at abstract and semantic levels. We also introduce a relation-aware module named RAT-X for the encoder. Experiments on the Spider benchmark show that ShadowGNN outperforms state-of-the-art models; we further test on SParC.',
+  }
+  assert.equal(ownName('ShadowGNN', work), true)
+  assert.equal(ownName('RAT-X', work), true)
+  assert.equal(ownName('Spider', work), false)
+  assert.equal(ownName('SParC', work), false)
+  const checked = verifyProfile(
+    { types: ['method'], names: ['ShadowGNN', 'Spider', 'RAT-X'], contribution: '提出图投影网络', expect: [] },
+    work,
+  )
+  assert.deepEqual(checked.names, ['ShadowGNN', 'RAT-X'])
 })
