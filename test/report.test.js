@@ -46,6 +46,12 @@ test('报告按代表作隔离结论，保留过滤和未知，名录同名不�
   const $ = load(renderReport(run))
   assert.match($('#w0').text(), /数据复用.*仅使用数据集/)
   assert.match($('#w0').text(), /Person A/)
+  assert.equal($('#w0 .notable-note').length, 1)
+  assert.match(
+    $('#w0 .notable-note').text(),
+    /知名学者正向引用（论文层面）.*ACL Fellow.*不能据此推断该学者个人意见/,
+  )
+  assert.equal($('#w1 .notable-note').length, 0)
   assert.doesNotMatch($('#summary').text(), /Person B|Person C|正面评价/)
   assert.match($('#w1').text(), /已过滤 1 篇/)
   assert.match($('#w1').text(), /尚无法判断用途 1 篇/)
@@ -152,6 +158,11 @@ test('综合判断逐标签回链证据，并保留共同署名与荣誉年份�
   assert.match(
     finding.text(),
     /支持性证据中有 1 篇.*ACL Fellow.*晚于引用论文索引年份.*不等于该学者个人给出肯定评价/,
+  )
+  assert.match($('dl').text(), /知名学者正向\s*1/)
+  assert.match(
+    $('#e0 .notable-note').text(),
+    /知名学者正向引用（论文层面）.*ACL Fellow.*这不等于该学者个人给出显性评价/,
   )
   assert.deepEqual(
     [

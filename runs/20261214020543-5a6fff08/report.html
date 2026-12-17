@@ -17,12 +17,14 @@ a,summary{color:var(--accent);text-decoration-thickness:1px;text-underline-offse
 a:hover,summary:hover{color:#914105}
 h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 nav{justify-content:flex-start;margin-top:26px}nav a,.ref{font-size:14px;font-weight:600;white-space:nowrap}
-dl{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:30px 0 18px;background:var(--ink);color:#fff;padding:24px}
+dl{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin:30px 0 18px;background:var(--ink);color:#fff;padding:24px}
 dt{font-size:14px;color:#dae5da}dd{font-size:32px;margin:2px 0 0;font-variant-numeric:lining-nums}
+.notable-note{margin:14px 0;padding:12px 16px;background:#fbf3df;border-left:3px solid #b88125;border-radius:4px;line-height:1.7}
 article{padding:28px 0;border-bottom:1px solid var(--line)}
 article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
 .coverage,.identity{font-size:14px;border-left:2px solid #96ac9d;padding-left:14px}
+.finding{background:#ebf0e7;border-left:3px solid var(--accent);padding:12px 16px}
 .identity{color:#42574d}.identity p{margin:6px 0}.identity li{margin:4px 0}
 .badge{padding:3px 7px;border-radius:3px;background:#e2e6e5;color:var(--ink);font-weight:600}
 .badge[data-kind="支持"]{background:#d3e9d9;color:#125038}.badge[data-kind="未知"]{background:#f7e9cc;color:#764409}
@@ -40,7 +42,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
   h1,h2,h3,.meta{break-after:avoid}blockquote,tr,dl,li{break-inside:avoid}
   h1{font-size:24pt}h2{font-size:18pt;margin-top:24pt}h3{font-size:14pt}blockquote{font-size:12pt}
   article{padding:14px 0}article:target{padding-left:0;box-shadow:none}
-  dl{grid-template-columns:repeat(6,1fr);background:white;border-block:1px solid;color:inherit;padding:12px 0}
+  dl{grid-template-columns:repeat(7,1fr);background:white;border-block:1px solid;color:inherit;padding:12px 0}
   dt,a{color:inherit}dd{font-size:20pt}a{text-decoration:none}p{orphans:3;widows:3}
 }
 </style>
@@ -48,7 +50,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
   <header><div class="mast"><b>CITELENS　/　引文调研</b><span>已完成</span></div>
     <h1>陈露的学术影响力调研</h1>
     <p class="meta">Shanghai Jiao Tong University　2026/12/14 10:05:43（北京时间）</p>
-    <dl><div><dt>代表作</dt><dd>1</dd></div><div><dt>引文去重后</dt><dd>140</dd></div><div><dt>已判定</dt><dd>3</dd></div><div><dt>支持</dt><dd>3</dd></div><div><dt>过滤</dt><dd>0</dd></div><div><dt>未知</dt><dd>5</dd></div></dl>
+    <dl><div><dt>代表作</dt><dd>1</dd></div><div><dt>引文去重后</dt><dd>140</dd></div><div><dt>已判定</dt><dd>3</dd></div><div><dt>支持</dt><dd>3</dd></div><div><dt>过滤</dt><dd>0</dd></div><div><dt>未知</dt><dd>5</dd></div><div><dt>知名学者正向</dt><dd>1</dd></div></dl>
     <p>本次从 141 条后续引文记录中筛得 99 条候选，纳入核查 8 条。各项合计按引用关系计数，结论限于下列证据。</p>
     <nav><a href="#summary">01　代表作与发现</a><a href="#evidence">02　证据索引</a><a href="#scope">03　范围与局限</a></nav>
   </header>
@@ -60,8 +62,9 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
     <p class="coverage">收集引文记录 141 条，去重后 140 篇，符合筛选条件 99 篇，纳入核查 8 篇。</p>
+    <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。其中 <b>3</b> 篇提供支持性证据（按标签计，一条证据可有多个标签）：<b>数据复用</b>（实际使用其数据，不等同于方法采用）3 篇 <a class="ref" href="#e0">[E01]</a>、<a class="ref" href="#e5">[E06]</a>、<a class="ref" href="#e6">[E07]</a>。另有 <b>5</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。支持性证据中有 <b>1</b> 篇属于<b>知名学者正向引用</b>（论文层面），其作者含经姓名与机构交叉核实的 ACL Fellow（其中部分名录年份晚于引用论文索引年份，仅说明后来入选）；这是论文层面的正向证据，不等于该学者个人给出肯定评价。以上判断仅限本次实际读取的版本与短引。</p>
     <ul><li><strong>数据复用</strong>　原文明确说明在文档问答任务中使用WebSRC作为数据集之一，属于实际数据复用。 <a class="ref" href="#e0">[E01]</a></li><li><strong>数据复用</strong>　作者在WebSRC数据集上实际评测KOSMOS-1与LLM，属于用其数据做测试；引用仅指向数据集本身，未采用其方法。 <a class="ref" href="#e5">[E06]</a></li><li><strong>数据复用</strong>　作者明确将WebAgent在WebSRC数据集上进行测试，属于实际使用该数据集作评测。 <a class="ref" href="#e6">[E07]</a></li></ul>
-    <p><b>已核实身份的共同署名者</b>　Mohit Bansal <a class="ref" href="#e0">[E01]</a>。引文表述归于整篇论文，不能据此推断个人意见。</p>
+    <div class="notable-note"><b>知名学者正向引用（论文层面）</b>　Mohit Bansal（ACL Fellow · 2025） <a class="ref" href="#e0">[E01]</a>（数据复用）。判定要求论文被判为支持性证据，且作者中含姓名与机构交叉核实的 ACL Fellow；引文表述归于整篇论文，不能据此推断该学者个人意见。</div>
     
     <p>尚无法判断用途 5 篇　<a class="ref" href="#e1">[E02]</a> <a class="ref" href="#e2">[E03]</a> <a class="ref" href="#e3">[E04]</a> <a class="ref" href="#e4">[E05]</a> <a class="ref" href="#e7">[E08]</a>。这些记录不计入正向结论。</p>
   </article>
@@ -77,11 +80,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">associated with the document image. The task prompt is “Question Answering on (Dataset Name)”, then followed by the question and all document tokens. The target is the answer. We use WebSRC <mark>[3]</mark>, VisualMRC [45], DocVQA [33], InfographicsVQA [32], and WTQ (WikiTableQuestions) [35]. Document NLI. Document Natural Language Inference predicts the entailment relationship between two sentences in a document. The prompt is “Document Natural Language</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">[3] Lu Chen, Xingyu Chen, Zihan Zhao, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: A dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>原文明确说明在文档问答任务中使用WebSRC作为数据集之一，属于实际数据复用。</p>
+    <p class="notable-note"><b>知名学者正向引用（论文层面）</b>　Mohit Bansal（ACL Fellow · 2025）；该引文被判定为 数据复用。这只说明已核实的学者参与了这篇正向引用的论文，这不等于该学者个人给出显性评价。</p>
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of North Carolina at Chapel Hill</p>
       <ul><li><b>身份已核实</b>　Mohit Bansal　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · University of North Carolina at Chapel Hill ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill</li></ul>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e1">
@@ -94,11 +99,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">stored. On the other hand, existing datasets designed for question-answering tasks based on document images include DocVQA (Mathew et al., 2021), VisualMRC (Tanaka et al., 2021), WebSRC (<mark>Chen et al., 2021)</mark>, and InfographicVQA (Mathew et al., 2022). These datasets contain document images paired with questions, focusing on reading comprehension evaluation where a ground truth document image is provided for each question. Besides, the image pools in these</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>材料不足，停止推断。该句仅将目标论文列为基于文档图像的问答数据集之一，属枚举式背景介绍，未涉及方法采用、数据复用或明确褒义评价。</p>
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Waterloo</p>
       <ul><li><b>身份已核实</b>　Jimmy Lin　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · University of Waterloo ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo</li></ul>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e2">
@@ -111,12 +118,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">Among these inputs, spatial layout information plays an essential role in connecting visual and textual features, as well as developing thorough reasoning of document structures (<mark>Chen et al., 2021</mark>; Lee et al., 2022). Though effective, the performance of most existing VDU approaches relies heavily on the OCR pipelines, because the pre-processed OCR texts and corresponding 2D coordinates are used as intermediate inputs to pre-trained VDU models.</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>材料不足，停止推断。该引文仅在并列引用中泛泛提及空间布局信息对文档结构推理的作用，属背景性描述，未涉及对目标数据集的具体使用或评价。</p>
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Qun Liu　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2021 名录出处 ↗</a>
         <br>ACL Fellow · 2021 · Huawei 仅有全名匹配，缺少一致的作者级机构证据。</li><li><b>同名待核实</b>　Kam-Fai Wong　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2020 名录出处 ↗</a>
         <br>ACL Fellow · 2020 · The Chinese University of Hong Kong 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e3">
@@ -129,16 +138,18 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">skill benchmarks evaluate models and agents on GUI-specific tasks. These benchmarks include fundamental domain-specific skills like visual grounding [20, 11, 44, 45], interface comprehension <mark>[46–48]</mark> and information processing [49]. • Offline action prediction benchmarks test GUI agents’ step-level action accuracy against static golden trajectories. Agents predict the next action given task details, current observation and history, evaluated against</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">[47] Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: a dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>材料不足，停止推断。该引文仅在GUI基准分类中把[46–48]列为界面理解类基准的枚举，属背景提及，未显示对目标论文的具体使用或评价。</p>
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Shanghai Jiao Tong University</p>
       <ul><li><b>同名待核实</b>　Ming Zhou　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2023 名录出处 ↗</a>
         <br>ACL Fellow · 2023 · Langboat Ltd. 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e4">
     <div class="meta"><b>E05</b>　<span class="badge" data-kind="未知">未知</span>　用途未知</div>
-    <h3><a href="https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">\textrm{DuReader}_{\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering ↗</a></h3>
+    <h3><a href="https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">DuReader vis: A Chinese Dataset for Open-domain Document Visual Question Answering ↗</a></h3>
     <p class="small">2022　Le Qi, Shangwen Lv, Hong-Yu Li, Jing Liu, Yu Zhang, Q. She, Huan Wu, Haifeng Wang, Ting Liu</p>
     <p class="small">引用了 <a href="#w0">WebSRC: A Dataset for Web-Based Structural Reading Comprehension</a></p>
     <p class="muted">无可展示的正文短引。</p>
@@ -146,11 +157,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">images. Each annotated sample consists of a question, one 3We do not extract clean texts from web-pages with complex extractors or utilize DOM (Document Object Model) structures as in (<mark>Chen et al., 2021)</mark> to represent web-pages because we aim to propose a scalable extractor for different document input formats, and we take the web-pages as one kind of data sources to verify the effectiveness. 4Available at https://github.com/puppeteer/puppeteer. of</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, Jiabao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension</p></details>
     <p>材料不足，停止推断。该窗口仅说明本文不采用目标论文的DOM结构表示方法，属于方法选择的否定性说明，未使用其方法、数据或给出正面评价，无法支持任何标签。</p>
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Haifeng Wang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2016 名录出处 ↗</a>
         <br>ACL Fellow · 2016 · Baidu 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      <p>机构未确认 · 题名与 DOI 元数据不一致</p>
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e5">
@@ -163,10 +176,12 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">model’s ability to understand the semantics and the structure of web pages. 4.4.1 Evaluation Setup We compare the performance on the Web-based Structural Reading Comprehension (WebSRC) dataset <mark>[CZC+21]</mark>. For comparisons, we train a language model (LLM) on the same text corpora with the same training setup as in KOSMOS-1. The LLM takes the text extracted from the web page as input. Its template of the prompt is “Given the context below from web page,</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">[CZC+21] Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021</p></details>
     <p>作者在WebSRC数据集上实际评测KOSMOS-1与LLM，属于用其数据做测试；引用仅指向数据集本身，未采用其方法。</p>
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e6">
@@ -179,10 +194,12 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">conference paper at ICLR 2024 E WEBSRC: STATIC HTML COMPREHENSION To emphasize the advantage of our modular approach, we test WebAgent on a static website comprehension benchmark, WebSRC (<mark>Chen et al., 2021b)</mark>, which is a contextual QA dataset with HTML documents. The questions require an understanding of the spatial and logical structure of websites, and the answers are either text span on HTML or yes/no. For the comprehensive evaluation, WebSRC has three</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pp. 4173–4185, 2021b</p></details>
     <p>作者明确将WebAgent在WebSRC数据集上进行测试，属于实际使用该数据集作评测。</p>
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Google DeepMind (United Kingdom)、The University of Tokyo</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article><article id="e7">
@@ -195,10 +212,12 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>展开引用语境</summary><p lang="en">et al., 2019b) Text Understanding Short Answer 5000 / 5734 val / test VisualWebBench (Liu et al., 2024b) Webpage Understanding / OCR / Reasoning Short Answer / Muiti-Choice 1536 test VizwizVQA (Gurari et al., 2018) Low Quality Image Understanding Short Answer 8000 / 4319 test / val VQAv2 (Goyal et al., 2017) Visual QA Free-form 447793 / 214354 test / val WebSRC (<mark>Chen et al., 2021)</mark> Structure of Webpage Short Answer / Yes or No 40357 / 52826 test / dev914</p></details>
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension</p></details>
     <p>材料不足，停止推断。该引文仅出现在数据集清单表头中，列出任务类型与样本划分，未说明本文实际使用其数据或方法，也无褒义评价，属背景枚举。</p>
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article>
@@ -206,6 +225,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
   <section id="scope"><h2><small>03</small> 范围、筛选与局限</h2>
     <p><a href="https://aclanthology.org/people/lu-chen/" target="_blank" rel="noopener noreferrer">ACL 作者页 ↗</a>　Lu Chen　Shanghai Jiao Tong University
     　合作者线索 Kai Yu</p>
+    
     <p>发表年份 2021–2023，后续文献截至 2025 年。题名关键词为“Web”。
     全文来源为 ACL Anthology 与 arXiv。
     优先第一作者或通讯作者，最多选 1 篇代表作，每篇纳入至多 8 篇后续论文。</p>
@@ -217,6 +237,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     </details>
     <h3>解读边界</h3>
     <p>仅统计本次核查的引用关系。同一后续论文引用多篇代表作时，按代表作分别计数。同一关系中的多处引用或多个标签只计一次。已判定包括支持和过滤，用途未知单列。</p>
+    <p><b>“知名学者正向引用”判定：</b>同时满足两项条件才计入：① 这篇后续论文被判定为<b>支持</b>（方法采用、工作扩展、数据复用或明确正面评价）；② 作者中至少一人经姓名与 OpenAlex 机构交叉核实为名录学者（当前接入 ACL Fellow，可继续扩展其他荣誉名录）。这是<b>论文层面</b>的判定；若名录学者为第一、通讯或末位作者会单独标明，但共同署名或论文中的评价仍不能自动等同于该学者个人作出显性评价；名单未命中也不代表没有荣誉。</p>
     <p>数据复用只支持资源层面的结论。共同署名与机构信息无法证明个人评价或机构认可。名录覆盖有限，未匹配不代表没有相关荣誉。索引缺漏、版本差异和正文解析误差均可能影响判断，短引与页码供复核。</p>
     
     <details><summary>过程记录（64）</summary><ul><li><span class="meta">2026-12-14T02:05:43.904Z　任务</span><br><b>开始探索</b>　陈露 · 2021–2023 </li><li><span class="meta">2026-12-14T02:05:43.909Z　检索</span><br><b>复用缓存</b>　x-lance.sjtu.edu.cn · 2026-12-13T17:59:03.903Z <a href="https://x-lance.sjtu.edu.cn/js/members-data.js" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:43.910Z　消歧</span><br><b>实验室名录命中</b>　上海交通大学 X-LANCE · 陈露 / Lu Chen · 另逐篇核对机构 <a href="https://x-lance.sjtu.edu.cn/js/members-data.js" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:43.924Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T17:59:08.423Z <a href="https://aclanthology.org/people/lu-chen/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:43.946Z　消歧</span><br><b>追查同名页</b>　发现 4 个相同英文署名的入口，最多展开 8 个。按机构和合作者复核。 <a href="https://aclanthology.org/people/lu-chen/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:43.962Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T17:59:10.090Z <a href="https://aclanthology.org/people/lu-chen/unverified/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.041Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T17:59:11.111Z <a href="https://aclanthology.org/people/lu-chen-0405/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.057Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T17:59:12.179Z <a href="https://aclanthology.org/people/lu-chen-3876/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.095Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T17:59:13.728Z <a href="https://aclanthology.org/people/lu-chen-4806/" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.108Z　选篇</span><br><b>汇总发表记录</b>　5 个作者页 · 时间范围内 14 个不同题名 </li><li><span class="meta">2026-12-14T02:05:44.112Z　检索</span><br><b>复用缓存</b>　api.openalex.org · 2026-12-13T17:59:16.912Z <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.naacl-main.132" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.117Z　检索</span><br><b>复用缓存</b>　api.openalex.org · 2026-12-13T17:59:19.304Z <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:44.117Z　选篇</span><br><b>入选代表作</b>　WebSRC: A Dataset for Web-Based Structural Reading Comprehension · 通讯作者，OpenAlex 被引 146 次 <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:45.156Z　检索</span><br><b>读取来源</b>　www.aclweb.org · 43 KB <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:45.171Z　身份</span><br><b>加载学术名录</b>　获取 107 条公开名录记录，用于筛选与复核。 </li><li><span class="meta">2026-12-14T02:05:45.179Z　检索</span><br><b>复用缓存</b>　api.semanticscholar.org · 2026-12-13T18:00:00.466Z <a href="https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&amp;limit=500" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:45.224Z　引文</span><br><b>按后续被引筛选</b>　141 条记录 → 140 条去重 → 99 条年份与来源合格 → 取 8 篇 <a href="https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&amp;limit=500" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:48.312Z　核查</span><br><b>读取后续论文</b>　E01 · Unifying Vision, Text, and Layout for Universal Document Processing <a href="https://doi.org/10.1109/CVPR52729.2023.01845" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:49.076Z　检索</span><br><b>读取来源</b>　api.openalex.org · 21 KB <a href="https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:49.077Z　身份</span><br><b>交叉核实</b>　E01 · Mohit Bansal · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:51.445Z　检索</span><br><b>读取来源</b>　arxiv.org · 8820 KB <a href="https://arxiv.org/pdf/2212.02623" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:55.716Z　核查</span><br><b>定位引文</b>　E01 · 3 · 找到 1 处正文语境 <a href="https://arxiv.org/pdf/2212.02623" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:56.416Z　判读</span><br><b>纳入证据</b>　E01 · 原文明确说明在文档问答任务中使用WebSRC作为数据集之一，属于实际数据复用。 <a href="https://arxiv.org/pdf/2212.02623" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:56.463Z　核查</span><br><b>读取后续论文</b>　E02 · Unifying Multimodal Retrieval via Document Screenshot Embedding <a href="https://doi.org/10.48550/arXiv.2406.11251" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:58.207Z　检索</span><br><b>读取来源</b>　api.openalex.org · 18 KB <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:05:58.211Z　身份</span><br><b>交叉核实</b>　E02 · Jimmy Lin · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:05.176Z　检索</span><br><b>读取来源</b>　aclanthology.org · 6537 KB <a href="https://aclanthology.org/2024.emnlp-main.373.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:05.687Z　核查</span><br><b>定位引文</b>　E02 · Chen 2021 · 找到 1 处正文语境 <a href="https://aclanthology.org/2024.emnlp-main.373.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:06.583Z　判读</span><br><b>停止推断</b>　E02 · 材料不足，停止推断。该句仅将目标论文列为基于文档图像的问答数据集之一，属枚举式背景介绍，未涉及方法采用、数据复用或明确褒义评价。 <a href="https://aclanthology.org/2024.emnlp-main.373.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:06.611Z　核查</span><br><b>读取后续论文</b>　E03 · Visually Guided Generative Text-Layout Pre-training for Document Intelligence <a href="https://doi.org/10.48550/arXiv.2403.16516" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:07.520Z　检索</span><br><b>读取来源</b>　api.openalex.org · 18 KB <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:07.521Z　身份</span><br><b>保留同名线索</b>　E03 · Qun Liu · 仅有全名匹配，缺少一致的作者级机构证据。 <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:07.521Z　身份</span><br><b>保留同名线索</b>　E03 · Kam-Fai Wong · 仅有全名匹配，缺少一致的作者级机构证据。 <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:13.199Z　检索</span><br><b>读取来源</b>　aclanthology.org · 16978 KB <a href="https://aclanthology.org/2024.naacl-long.264.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:13.577Z　核查</span><br><b>定位引文</b>　E03 · Chen 2021 · 找到 1 处正文语境 <a href="https://aclanthology.org/2024.naacl-long.264.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:14.281Z　判读</span><br><b>停止推断</b>　E03 · 材料不足，停止推断。该引文仅在并列引用中泛泛提及空间布局信息对文档结构推理的作用，属背景性描述，未涉及对目标数据集的具体使用或评价。 <a href="https://aclanthology.org/2024.naacl-long.264.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:14.306Z　核查</span><br><b>读取后续论文</b>　E04 · Atomic-to-Compositional Generalization for Mobile Agents with A New Benchmark and Scheduling System <a href="https://doi.org/10.48550/arXiv.2506.08972" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:15.078Z　检索</span><br><b>读取来源</b>　api.openalex.org · 21 KB <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:15.078Z　身份</span><br><b>保留同名线索</b>　E04 · Ming Zhou · 仅有全名匹配，缺少一致的作者级机构证据。 <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:17.006Z　检索</span><br><b>读取来源</b>　arxiv.org · 3481 KB <a href="https://arxiv.org/pdf/2506.08972" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:17.437Z　核查</span><br><b>定位引文</b>　E04 · 47 · 找到 1 处正文语境 <a href="https://arxiv.org/pdf/2506.08972" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:17.932Z　判读</span><br><b>停止推断</b>　E04 · 材料不足，停止推断。该引文仅在GUI基准分类中把[46–48]列为界面理解类基准的枚举，属背景提及，未显示对目标论文的具体使用或评价。 <a href="https://arxiv.org/pdf/2506.08972" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:17.958Z　核查</span><br><b>读取后续论文</b>　E05 · \textrm{DuReader}_{\textrm{vis}}: A Chinese Dataset for Open-domain Document Visual Question Answering <a href="https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:18.516Z　检索</span><br><b>读取来源</b>　api.openalex.org · 22 KB <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:18.516Z　身份</span><br><b>保留同名线索</b>　E05 · Haifeng Wang · 仅有全名匹配，缺少一致的作者级机构证据。 <a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:21.135Z　检索</span><br><b>读取来源</b>　aclanthology.org · 2291 KB <a href="https://aclanthology.org/2022.findings-acl.105.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:21.424Z　核查</span><br><b>定位引文</b>　E05 · Chen 2021 · 找到 1 处正文语境 <a href="https://aclanthology.org/2022.findings-acl.105.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:21.901Z　判读</span><br><b>停止推断</b>　E05 · 材料不足，停止推断。该窗口仅说明本文不采用目标论文的DOM结构表示方法，属于方法选择的否定性说明，未使用其方法、数据或给出正面评价，无法支持任何标签。 <a href="https://aclanthology.org/2022.findings-acl.105.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:21.935Z　核查</span><br><b>读取后续论文</b>　E06 · Language Is Not All You Need: Aligning Perception with Language Models <a href="https://doi.org/10.48550/arXiv.2302.14045" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:22.358Z　检索</span><br><b>读取来源</b>　api.openalex.org · 26 KB <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:22.380Z　检索</span><br><b>复用缓存</b>　arxiv.org · 2026-12-13T18:00:02.474Z <a href="https://arxiv.org/pdf/2302.14045" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:23.129Z　核查</span><br><b>定位引文</b>　E06 · CZC+21 · 找到 5 处正文语境 <a href="https://arxiv.org/pdf/2302.14045" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:23.682Z　判读</span><br><b>纳入证据</b>　E06 · 作者在WebSRC数据集上实际评测KOSMOS-1与LLM，属于用其数据做测试；引用仅指向数据集本身，未采用其方法。 <a href="https://arxiv.org/pdf/2302.14045" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:23.730Z　核查</span><br><b>读取后续论文</b>　E07 · A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis <a href="https://doi.org/10.48550/arXiv.2307.12856" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:24.082Z　检索</span><br><b>读取来源</b>　api.openalex.org · 22 KB <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:24.104Z　检索</span><br><b>复用缓存</b>　arxiv.org · 2026-12-13T18:00:02.772Z <a href="https://arxiv.org/pdf/2307.12856" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:24.519Z　核查</span><br><b>定位引文</b>　E07 · Chen 2021b · 找到 6 处正文语境 <a href="https://arxiv.org/pdf/2307.12856" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:25.047Z　判读</span><br><b>纳入证据</b>　E07 · 作者明确将WebAgent在WebSRC数据集上进行测试，属于实际使用该数据集作评测。 <a href="https://arxiv.org/pdf/2307.12856" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:25.073Z　核查</span><br><b>读取后续论文</b>　E08 · LMMs-Eval: Reality Check on the Evaluation of Large Multimodal Models <a href="https://doi.org/10.18653/v1/2025.findings-naacl.51" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:25.647Z　检索</span><br><b>读取来源</b>　api.openalex.org · 20 KB <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:25.665Z　检索</span><br><b>复用缓存</b>　aclanthology.org · 2026-12-13T18:00:09.794Z <a href="https://aclanthology.org/2025.findings-naacl.51.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:25.940Z　核查</span><br><b>定位引文</b>　E08 · Chen 2021 · 找到 1 处正文语境 <a href="https://aclanthology.org/2025.findings-naacl.51.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:26.681Z　判读</span><br><b>停止推断</b>　E08 · 材料不足，停止推断。该引文仅出现在数据集清单表头中，列出任务类型与样本划分，未说明本文实际使用其数据或方法，也无褒义评价，属背景枚举。 <a href="https://aclanthology.org/2025.findings-naacl.51.pdf" target="_blank" rel="noopener noreferrer">来源 ↗</a></li><li><span class="meta">2026-12-14T02:06:26.730Z　任务</span><br><b>结束探索</b>　已保存 8 条证据记录 </li></ul></details>

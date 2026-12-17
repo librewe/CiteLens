@@ -24,6 +24,25 @@ const cleanTitle = (value) => {
 }
 const icon = (i, s = 17) => `<i data-lucide="${i}" width="${s}" height="${s}" stroke-width="1.8"></i>`
 const draw = () => window.lucide?.createIcons()
+const positiveImpactTags = ['方法采用', '工作扩展', '数据复用', '正面评价']
+const notableCitation = (e) => {
+  const scholars = (e.people ?? []).filter((person) => person.confidence === 'verified')
+  const tags = (e.tags ?? []).filter((tag) => positiveImpactTags.includes(tag))
+  if (e.status !== '支持' || !scholars.length || !tags.length) return null
+  const lead = scholars.some(
+    (person) => person.corresponding || ['first', 'last'].includes(person.authorPosition),
+  )
+  return { level: lead ? 'lead' : 'other', scholars, tags }
+}
+const authorshipLabel = (person) => {
+  if (person.corresponding && person.authorPosition === 'first') return '第一作者兼通讯作者'
+  if (person.corresponding && person.authorPosition === 'last') return '末位作者兼通讯作者'
+  if (person.corresponding) return '通讯作者'
+  if (person.authorPosition === 'first') return '第一作者'
+  if (person.authorPosition === 'last') return '末位作者'
+  if (person.authorPosition === 'middle') return '共同署名作者'
+  return ''
+}
 const statuses = {
   running: '探索中',
   completed: '已完成',
@@ -145,6 +164,7 @@ function render() {
       ['正向证据', s.supported, 'circle-check-big', '支持'],
       ['已过滤', s.filtered, 'list-filter', '过滤'],
       ['用途未知', s.unknown, 'circle-dashed', '未知'],
+      ['知名学者正向', run.evidence.filter((e) => notableCitation(e)).length, 'award', '知名学者正向'],
     ]
       .map(
         ([label, count, ic, d], n) =>
@@ -172,7 +192,7 @@ function chips(e) {
     .join('')
 }
 function evidence() {
-  return `<div class="tools"><div class="filters">${['全部', '支持', '过滤', '未知', '身份线索'].map((k, j) => action('filter:' + k, ['全部', '正向', '过滤', '未知', '身份线索'][j], null, filter === k ? 'selected' : '')).join('')}</div>
+  return `<div class="tools"><div class="filters">${['全部', '支持', '过滤', '未知', '身份线索', '知名学者正向'].map((k, j) => action('filter:' + k, ['全部', '正向', '过滤', '未知', '身份线索', '知名学者正向'][j], null, filter === k ? 'selected' : '')).join('')}</div>
     ${run.works.length > 1 ? `<select id="work"><option value="">所有代表作</option>${run.works.map((w, j) => `<option ${w.doi === work ? 'selected' : ''} value="${x(w.doi)}">${j + 1} · ${x(cleanTitle(w.title).slice(0, 28))}</option>`).join('')}</select>` : ''}
     <label class="search" aria-label="搜索论文或作者">${icon('search', 16)}<input id="search" type="search" placeholder="搜索论文、作者或原文" value="${x(query)}"></label></div>
     <div id="rows">${rows()}</div>`
@@ -181,7 +201,12 @@ function rows() {
   const list = run.evidence.filter(
     (e) =>
       (!work || e.target === work) &&
-      (filter === '全部' || (filter === '身份线索' ? e.people.length : e.status === filter)) &&
+      (filter === '全部' ||
+        (filter === '身份线索'
+          ? e.people.length
+          : filter === '知名学者正向'
+            ? notableCitation(e)
+            : e.status === filter)) &&
       [e.id, e.title, e.reason, e.quote, ...e.tags, ...e.authors.map((a) => a.name), ...e.institutions]
         .join(' ')
         .toLowerCase()
@@ -195,7 +220,7 @@ function rows() {
         e,
       ) => `<button class="row paper" data-act="detail:${e.id}"><span class="eid">${e.id}</span><span class="paperinfo"><strong>${x(cleanTitle(e.title))}</strong>
     <span class="by">${x(e.authors[0]?.name)}${e.authors.length > 1 ? ' et al.' : ''} · ${x(e.year)}${e.people.length ? ` <b>${icon('badge-check', 14)}${x(e.people[0].name)} · ${e.people[0].confidence === 'verified' ? 'ACL Fellow ' + e.people[0].year : '同名待核'}</b>` : ''}</span></span>
-    <span class="tags">${chips(e)}</span><span class="loc">${e.page ? icon('file-text', 15) + ' p. ' + e.page : '—'}</span>${icon('chevron-right', 16)}</button>`,
+    <span class="tags">${chips(e)}${notableCitation(e) ? `<span class="tag notable">${icon('award', 13)}知名学者正向</span>` : ''}</span><span class="loc">${e.page ? icon('file-text', 15) + ' p. ' + e.page : '—'}</span>${icon('chevron-right', 16)}</button>`,
     )
     .join('')}</div>`
     : `<div class="blank">${icon('search-x', 28)}${run.evidence.length ? '没有符合当前条件的记录' : '暂无证据记录'}${run.evidence.length ? action('clear', '重置筛选') : ''}</div>`
@@ -270,7 +295,8 @@ function highlight(context, part) {
 }
 function detail(id) {
   const e = run.evidence.find((v) => v.id === id),
-    w = run.works.find((w) => w.doi === e.target)
+    w = run.works.find((w) => w.doi === e.target),
+    notable = notableCitation(e)
   const decisions = run.events.filter((a) => a.detail.startsWith(id + ' · ') && a.stage === '判读')
   show(
     '证据详情　' + id,
@@ -278,6 +304,11 @@ function detail(id) {
   <h2>${link(e.url, x(cleanTitle(e.title)))}</h2><p>${e.year} · ${x(e.authors.map((a) => a.name).join(', '))}</p>
   <div class="target">${icon('corner-down-right', 16)} 引用了 ${link(w.url, x(cleanTitle(w.title)))}</div>
   <h4>判断依据</h4><p class="reason">${x(e.reason)}</p>
+  ${
+    notable
+      ? `<div class="notable-box"><h4>知名学者正向引用（论文层面）</h4><p>${notable.scholars.map((p) => `<strong>${x(p.name)}</strong>（${x(p.honor || 'ACL Fellow')}${p.year ? ' · ' + x(p.year) : ''}${authorshipLabel(p) ? ' · ' + x(authorshipLabel(p)) : ''}）`).join('、')}。该论文被判定为 ${x(notable.tags.join('、'))}，作者含经姓名与 OpenAlex 机构交叉核实的 ACL Fellow。${notable.level === 'lead' ? '其中至少一位为该论文第一、通讯或末位作者。' : '现有记录未将其标为第一、通讯或末位作者，只按论文层面的共同署名线索呈现。'}这不等于该学者个人给出显性评价。</p></div>`
+      : ''
+  }
   ${
     e.context
       ? `<h4>原文语境 ${link(e.pdf + '#page=' + e.page, '打开 PDF · p. ' + e.page)}</h4>

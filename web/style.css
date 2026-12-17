@@ -428,7 +428,7 @@ h2 {
 }
 .metrics {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   padding: 20px 0 16px;
   margin-bottom: 12px;
 }
@@ -472,6 +472,13 @@ h2 {
   color: #08724e;
 }
 .m4 svg {
+  color: #b27c2a;
+}
+.m5 span,
+.m5 strong {
+  color: #7b5416;
+}
+.m5 svg {
   color: #b27c2a;
 }
 .metric:hover {
@@ -626,6 +633,14 @@ select {
 .green {
   background: #e2f3e9;
   color: #117352;
+}
+.tag.notable {
+  background: #f6e8c8;
+  color: #79500e;
+}
+.tag.notable svg {
+  vertical-align: -2px;
+  margin-right: 3px;
 }
 .orange {
   background: #fcf0dc;
@@ -811,6 +826,19 @@ body:has(dialog[open]) {
 .inner .reason {
   font-size: 15px;
   color: var(--ink);
+}
+.notable-box {
+  margin: 14px 0;
+  padding: 11px 14px;
+  background: #fbf3df;
+  border-left: 3px solid #b88125;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.notable-box h4 {
+  margin: 0 0 4px;
+  color: #6f4810;
 }
 blockquote {
   font:
@@ -1007,6 +1035,7 @@ form .primary {
     font-size: 11px;
   }
   .metrics {
+    grid-template-columns: repeat(3, 1fr);
     padding: 13px 0 8px;
     gap: 0;
   }

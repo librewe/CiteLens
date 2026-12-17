@@ -18,6 +18,7 @@ import { loadFellows, matchFellows, verifyFellows } from './fellows.js'
 import { readPdf } from './reader.js'
 import { judge, systemPrompt } from './agent.js'
 import { renderReport } from './report.js'
+import { assessNotableCitation } from './notability.js'
 
 const sharedRules = [
   '从 Semantic Scholar 每篇最多读取前 500 条后续记录。合并相同 DOI、ACL ID、arXiv ID 或规范化题名。只核查晚于代表作年份、截止年以内且能构建指定 PDF 链接的论文。同年因先后不明整年排除。',
@@ -242,6 +243,25 @@ async function investigate(run, w, p, registry, io, key, signal) {
     }
     Object.assign(e, decision)
     break
+  }
+  const notable = assessNotableCitation(e)
+  if (notable) {
+    e.notableCitation = notable
+    event(
+      run,
+      '判读',
+      '知名学者正向引用',
+      id +
+        ' · ' +
+        notable.scholars.map((person) => person.name + '（' + person.honor + '）').join('、') +
+        ' · 论文层面' +
+        (notable.level === 'lead'
+          ? ' · 第一/通讯/末位作者'
+          : notable.level === 'coauthor'
+            ? ' · 共同署名'
+            : ' · 署名位置未记录'),
+      e.pdf || e.url,
+    )
   }
   event(
     run,

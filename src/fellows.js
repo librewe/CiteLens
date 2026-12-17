@@ -33,6 +33,7 @@ export function parseFellows(html) {
       org,
       year,
       source: directory,
+      honor: 'ACL Fellow',
       detail: 'ACL Fellow · ' + year + (org ? ' · ' + org : ''),
     })
   }
@@ -56,6 +57,8 @@ export function matchFellows(authors, entries) {
     result.push({
       ...person,
       confidence: affiliation ? 'verified' : 'possible',
+      authorPosition: matches[0].authorPosition || 'unknown',
+      corresponding: Boolean(matches[0].isCorresponding),
       basis: affiliation
         ? 'ACL 名录全名与 OpenAlex 同一署名的机构吻合 · ' + affiliation
         : '仅有全名匹配，缺少一致的作者级机构证据。',

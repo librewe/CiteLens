@@ -47,10 +47,19 @@ test('离线界面可从真实历史生成证据列表、筛选结果、证据�
     })
   assert.equal(load(nodes.main.innerHTML)('.paper').length, 8)
   assert.doesNotMatch(load(nodes.main.innerHTML)('.paper').text(), /textrm|_\{/)
+  assert.equal(load(nodes.main.innerHTML)('.tag.notable').length, 1)
+  assert.match(load(nodes.main.innerHTML)('.metrics').text(), /知名学者正向\s*1/)
+  await click('filter:知名学者正向')
+  assert.equal(load(nodes.main.innerHTML)('.paper').length, 1)
+  assert.match(load(nodes.main.innerHTML)('.paper').text(), /Mohit Bansal/)
   await click('filter:支持')
   assert.equal(load(nodes.main.innerHTML)('.paper').length, 3)
   await click('detail:E01')
   assert.equal(load(nodes.dialog.innerHTML)('mark').text(), run.evidence[0].quote)
+  assert.match(
+    load(nodes.dialog.innerHTML)('.notable-box').text(),
+    /知名学者正向引用（论文层面）.*Mohit Bansal.*这不等于该学者个人给出显性评价/,
+  )
   await click('tab:trace')
   assert.match(nodes.main.innerHTML, /扩读上下文/)
   await click('new')

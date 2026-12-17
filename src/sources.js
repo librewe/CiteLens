@@ -488,6 +488,8 @@ export async function affiliation(e, io, externalIds = {}) {
           ]),
         ]
         a.openalex = row.author.id
+        a.authorPosition = row.author_position || 'unknown'
+        a.isCorresponding = Boolean(row.is_corresponding)
       }
     }
     e.institutions = [

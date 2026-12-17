@@ -1,5 +1,6 @@
 // Standalone, script-free report. Treat all source, model, and user text as untrusted.
 import { plainTitle } from './core.js'
+import { assessNotableCitation } from './notability.js'
 
 const escape = (value) =>
   String(value ?? '').replace(
@@ -52,9 +53,26 @@ const count = (value) => (Number.isSafeInteger(value) ? value : '—')
 const status = (item) => (['支持', '过滤'].includes(item.status) ? item.status : '未知')
 const cite = (item) => `<a class="ref" href="#e${item.index}">[${escape(item.id)}]</a>`
 const labels = (item) => escape((item.tags ?? []).join(' · ') || '用途未知')
-const names = (people) => escape(people.map((p) => p.name).join('、'))
-const verified = (item) => (item.people ?? []).filter((person) => person.confidence === 'verified')
 const byStatus = (items, category) => items.filter((item) => status(item) === category)
+const authorshipLabel = (person) => {
+  if (person.corresponding && person.authorPosition === 'first') return '第一作者兼通讯作者'
+  if (person.corresponding && person.authorPosition === 'last') return '末位作者兼通讯作者'
+  if (person.corresponding) return '通讯作者'
+  if (person.authorPosition === 'first') return '第一作者'
+  if (person.authorPosition === 'last') return '末位作者'
+  if (person.authorPosition === 'middle') return '共同署名作者'
+  return ''
+}
+const scholarLabels = (assessment) =>
+  assessment.scholars
+    .map(
+      (person) =>
+        person.name +
+        '（' +
+        [person.honor, person.year, authorshipLabel(person)].filter(Boolean).join(' · ') +
+        '）',
+    )
+    .join('、')
 const positiveTags = [
   ['方法采用', '明确采用原方法'],
   ['工作扩展', '直接改进或扩展原工作'],
@@ -104,11 +122,17 @@ function narrative(work, records) {
     findings.push(
       `另有 <b>${unknown.length}</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。`,
     )
-  const notable = support.filter((item) => verified(item).length)
+  const notable = support
+    .map((item) => ({ item, assessment: assessNotableCitation(item) }))
+    .filter((entry) => entry.assessment)
   if (notable.length) {
-    const late = notable.some((item) => verified(item).some((p) => Number(p.year) > Number(item.year)))
+    const lead = notable.filter((entry) => entry.assessment.level === 'lead').length
+    const honors = [...new Set(notable.flatMap((entry) => entry.assessment.scholars.map((p) => p.honor)))]
+    const late = notable.some((entry) =>
+      entry.assessment.scholars.some((person) => Number(person.year) > Number(entry.item.year)),
+    )
     findings.push(
-      `支持性证据中有 <b>${notable.length}</b> 篇含经姓名与机构交叉核实的 ACL Fellow 共同署名${late ? '（其中部分名录年份晚于引用论文索引年份，仅说明后来入选）' : ''}；共同署名只说明其参与论文，不等于该学者个人给出肯定评价。`,
+      `支持性证据中有 <b>${notable.length}</b> 篇属于<b>知名学者正向引用</b>（论文层面），其作者含经姓名与机构交叉核实的 ${honors.map(escape).join('、')}${lead ? `，其中 ${lead} 篇该学者为第一、通讯或末位作者` : ''}${late ? '（其中部分名录年份晚于引用论文索引年份，仅说明后来入选）' : ''}；这是论文层面的正向证据，不等于该学者个人给出肯定评价。`,
     )
   }
   findings.push('以上判断仅限本次实际读取的版本与短引。')
@@ -117,7 +141,9 @@ function narrative(work, records) {
 
 function summarize(work, index, records) {
   const support = byStatus(records, '支持')
-  const notable = support.filter((item) => verified(item).length)
+  const notable = support
+    .map((item) => ({ item, assessment: assessNotableCitation(item) }))
+    .filter((entry) => entry.assessment)
   const filtered = byStatus(records, '过滤')
   const unknown = byStatus(records, '未知')
   return `<article id="w${index}">
@@ -133,7 +159,7 @@ function summarize(work, index, records) {
       (item) => `<strong>${labels(item)}</strong>　${escape(item.reason)} ${cite(item)}`,
       `<p>${records.length ? '本次核查尚无充分证据支持正向结论。' : '本次未取得可供核查的后续论文记录。'}</p>`,
     )}
-    ${notable.length ? `<p><b>已核实身份的共同署名者</b>　${notable.map((item) => names(verified(item)) + ' ' + cite(item)).join('，')}。引文表述归于整篇论文，不能据此推断个人意见。</p>` : ''}
+    ${notable.length ? `<div class="notable-note"><b>知名学者正向引用（论文层面）</b>　${notable.map(({ item, assessment }) => escape(scholarLabels(assessment)) + ' ' + cite(item) + '（' + labels(item) + '）').join('；')}。判定要求论文被判为支持性证据，且作者中含姓名与机构交叉核实的 ACL Fellow；引文表述归于整篇论文，不能据此推断该学者个人意见。</div>` : ''}
     ${filtered.length ? `<p>已过滤 ${filtered.length} 篇　${filtered.map((item) => labels(item) + ' ' + cite(item)).join('，')}。</p>` : ''}
     ${unknown.length ? `<p>尚无法判断用途 ${unknown.length} 篇　${unknown.map(cite).join(' ')}。这些记录不计入正向结论。</p>` : ''}
   </article>`
@@ -141,6 +167,7 @@ function summarize(work, index, records) {
 
 function evidenceCard(item, works) {
   const work = works.findIndex((w) => w.doi === item.target)
+  const notable = assessNotableCitation(item)
   const where = [item.version, item.page ? 'PDF 第 ' + item.page + ' 页' : '', item.section]
     .filter(Boolean)
     .join(' · ')
@@ -155,6 +182,7 @@ function evidenceCard(item, works) {
     ${item.context && item.context !== item.quote ? `<details><summary>展开引用语境</summary><p lang="en">${excerpt(item.context, item.marker)}</p></details>` : ''}
     ${item.reference ? `<details><summary>后续论文中的参考条目</summary><p lang="en">${escape(item.reference)}</p></details>` : ''}
     <p>${escape(item.reason)}</p>
+    ${notable ? `<p class="notable-note"><b>知名学者正向引用（论文层面）</b>　${escape(scholarLabels(notable))}；该引文被判定为 ${escape(notable.positiveTags.join('、'))}。这只说明已核实的学者参与了这篇正向引用的论文，这不等于该学者个人给出显性评价。</p>` : ''}
     <div class="identity">
       ${item.overlap?.length ? `<p><b>署名重合线索</b>　${escape(item.overlap.join('、'))}。仅凭姓名无法认定自引。</p>` : ''}
       ${item.institutions?.length ? `<p><b>共同署名机构</b>　${escape(item.institutions.join('、'))}</p>` : ''}
@@ -199,6 +227,7 @@ function methods(run) {
     }
     <h3>解读边界</h3>
     <p>仅统计本次核查的引用关系。同一后续论文引用多篇代表作时，按代表作分别计数。同一关系中的多处引用或多个标签只计一次。已判定包括支持和过滤，用途未知单列。</p>
+    <p><b>“知名学者正向引用”判定：</b>同时满足两项条件才计入：① 这篇后续论文被判定为<b>支持</b>（方法采用、工作扩展、数据复用或明确正面评价）；② 作者中至少一人经姓名与 OpenAlex 机构交叉核实为名录学者（当前接入 ACL Fellow，可继续扩展其他荣誉名录）。这是<b>论文层面</b>的判定；若名录学者为第一、通讯或末位作者会单独标明，但共同署名或论文中的评价仍不能自动等同于该学者个人作出显性评价；名单未命中也不代表没有荣誉。</p>
     <p>数据复用只支持资源层面的结论。共同署名与机构信息无法证明个人评价或机构认可。名录覆盖有限，未匹配不代表没有相关荣誉。索引缺漏、版本差异和正文解析误差均可能影响判断，短引与页码供复核。</p>
     ${issues.length ? '<h3>本次运行限制</h3>' + group(issues, escape) : ''}
     ${
@@ -232,6 +261,7 @@ export function renderReport(run) {
     ['支持', stats.supported],
     ['过滤', stats.filtered],
     ['未知', stats.unknown],
+    ['知名学者正向', rows.filter((item) => assessNotableCitation(item)).length],
   ]
   return `<!doctype html>
 <html lang="zh-CN"><head>
@@ -282,8 +312,9 @@ a,summary{color:var(--accent);text-decoration-thickness:1px;text-underline-offse
 a:hover,summary:hover{color:#914105}
 h3 a{color:inherit;text-decoration:none}h3 a:hover{text-decoration:underline}
 nav{justify-content:flex-start;margin-top:26px}nav a,.ref{font-size:14px;font-weight:600;white-space:nowrap}
-dl{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:30px 0 18px;background:var(--ink);color:#fff;padding:24px}
+dl{display:grid;grid-template-columns:repeat(7,1fr);gap:16px;margin:30px 0 18px;background:var(--ink);color:#fff;padding:24px}
 dt{font-size:14px;color:#dae5da}dd{font-size:32px;margin:2px 0 0;font-variant-numeric:lining-nums}
+.notable-note{margin:14px 0;padding:12px 16px;background:#fbf3df;border-left:3px solid #b88125;border-radius:4px;line-height:1.7}
 article{padding:28px 0;border-bottom:1px solid var(--line)}
 article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
@@ -306,7 +337,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
   h1,h2,h3,.meta{break-after:avoid}blockquote,tr,dl,li{break-inside:avoid}
   h1{font-size:24pt}h2{font-size:18pt;margin-top:24pt}h3{font-size:14pt}blockquote{font-size:12pt}
   article{padding:14px 0}article:target{padding-left:0;box-shadow:none}
-  dl{grid-template-columns:repeat(6,1fr);background:white;border-block:1px solid;color:inherit;padding:12px 0}
+  dl{grid-template-columns:repeat(7,1fr);background:white;border-block:1px solid;color:inherit;padding:12px 0}
   dt,a{color:inherit}dd{font-size:20pt}a{text-decoration:none}p{orphans:3;widows:3}
 }
 `
