@@ -57,17 +57,25 @@ export function validate(raw) {
     ['until', firstYear, year],
     ['works', minWorks, 8],
     ['limit', 1, 40],
-    ['httpBudget', 1, 600],
-    ['modelBudget', 0, 160],
+    ['httpBudget', 1, 1200],
+    ['modelBudget', 0, 300],
   ]) {
     if (!Number.isInteger(raw[field]) || raw[field] < min || raw[field] > max)
       throw Error(field + ' 应为 ' + min + ' 至 ' + max + ' 的整数')
     input[field] = raw[field]
   }
   if (input.from > input.to || input.until < input.to) throw Error('请检查发表年份与后续论文截止年')
-  if (!['lead', 'cited'].includes(raw.order) || !['both', 'acl'].includes(raw.source))
+  if (!['lead', 'cited', 'coverage'].includes(raw.order) || !['both', 'acl'].includes(raw.source))
     throw Error('请选择代表作排序规则与全文来源')
-  return { ...input, order: raw.order, source: raw.source }
+  // Optional reading-strategy fields. Inputs written before they existed keep
+  // validating; `reading: 'cited'` reproduces the earlier fixed order.
+  const reading = raw.reading === undefined || raw.reading === '' ? 'adaptive' : raw.reading
+  if (!['adaptive', 'cited'].includes(reading)) throw Error('请选择阅读策略')
+  const extra = raw.extra === undefined || raw.extra === '' ? 0 : raw.extra
+  if (!Number.isInteger(extra) || extra < 0 || extra > 24) throw Error('extra 应为 0 至 24 的整数')
+  const review = raw.review === undefined || raw.review === '' ? 'on' : raw.review
+  if (!['on', 'off'].includes(review)) throw Error('请选择是否复审正向证据')
+  return { ...input, order: raw.order, source: raw.source, reading, extra, review }
 }
 export const hash = (data) => createHash('sha256').update(data).digest('hex')
 export const norm = (text) =>
@@ -175,6 +183,21 @@ export async function atomic(path, content) {
 }
 export function event(run, stage, action, detail, url = '') {
   run.events.push({ time: new Date().toISOString(), stage, action, detail, url })
+}
+/**
+ * Record a decision that intermediate evidence triggered: what was observed,
+ * and what the agent chose to do next. Kept as a normal event so older readers
+ * of process.json still see it, with the two parts also stored separately.
+ */
+export function decide(run, stage, action, trigger, choice, url = '', subject = '') {
+  run.events.push({
+    time: new Date().toISOString(),
+    stage,
+    action,
+    detail: (subject ? subject + ' · ' : '') + '依据：' + trigger + ' → 决定：' + choice,
+    url,
+    decision: { trigger, choice, ...(subject ? { subject } : {}) },
+  })
 }
 export function problem(run, detail) {
   if (!run.issues.includes(detail)) run.issues.push(detail)

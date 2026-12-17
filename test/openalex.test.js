@@ -63,7 +63,10 @@ test('OpenAlex 作者 ID 接受裸 ID 与作者链接，并放开旧年份', () 
   assert.equal(openAlex.profile, '')
   assert.equal(openAlex.from, 1990)
   assert.match(newRun(openAlexInput).rules[0], /OpenAlex 作者 ID/)
-  assert.equal(newRun(openAlexInput).rules.length, 6)
+  // The fixed-order reading keeps the original six rules; adaptive reading states its own.
+  assert.equal(newRun({ ...openAlexInput, reading: 'cited' }).rules.length, 6)
+  assert.equal(newRun(openAlexInput).rules.length, 8)
+  assert.match(newRun(openAlexInput).rules[3], /期望收益/)
   // ACL remains the default entry and keeps its 2020+ listing contract.
   assert.throws(() => validate({ ...input, from: 1990 }), /from 应为 2020/)
   assert.match(newRun(input).rules[0], /ACL Anthology/)

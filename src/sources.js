@@ -1,8 +1,10 @@
 import { load } from 'cheerio'
-import { event, problem, norm, titleKey, titlesAgree, orgMatches } from './core.js'
+import { event, decide, problem, norm, titleKey, titlesAgree, orgMatches } from './core.js'
+import { classify, stratumLabel, strata } from './strategy.js'
 const acl = 'https://aclanthology.org'
 const oa = 'https://api.openalex.org/works/https://doi.org/'
 const openAlexWorks = 'https://api.openalex.org/works'
+const openAlexAuthors = 'https://api.openalex.org/authors'
 const openAlexResearchTypes = new Set([
   'article',
   'book',
@@ -42,10 +44,73 @@ export function institutionMatches(names, institution) {
   return names.some((name) => orgMatches(name, institution))
 }
 export const ordering = (order) => (a, b) =>
-  (order === 'lead' ? Number(b.lead) - Number(a.lead) : 0) ||
+  (order !== 'cited' ? Number(b.lead) - Number(a.lead) : 0) ||
   b.count - a.count ||
   a.year - b.year ||
   a.title.localeCompare(b.title)
+/** OpenAlex stores abstracts as an inverted index; rebuild plain text for the profile step. */
+export function abstractText(index) {
+  if (!index || typeof index !== 'object') return ''
+  const words = []
+  for (const [word, places] of Object.entries(index))
+    if (Array.isArray(places))
+      for (const at of places) if (Number.isInteger(at) && at < 4000) words[at] = word
+  return words.filter(Boolean).join(' ').slice(0, 4000)
+}
+
+/**
+ * Direction-coverage selection. The model only labels each verified paper with
+ * a research direction; this rule then decides. Each direction whose best
+ * paper is influential enough gets one seat first, remaining seats follow the
+ * base order. `list` must already be in base order.
+ */
+export function coverageOrder(list, limit) {
+  const floor = Math.max(10, (list[0]?.count ?? 0) * 0.1),
+    seen = new Set(),
+    seats = [],
+    skipped = []
+  for (const w of list) {
+    if (seen.has(w.direction)) continue
+    seen.add(w.direction)
+    if (w.count >= floor && seats.length < limit) seats.push(w)
+    else skipped.push(w.direction)
+  }
+  return { order: [...seats, ...list.filter((w) => !seats.includes(w))], seats, skipped, floor }
+}
+
+async function rank(run, verified, direct) {
+  const i = run.input,
+    base = [...verified].sort(ordering(i.order))
+  if (i.order !== 'coverage') return base
+  let labels = null
+  try {
+    labels = direct ? await direct(base) : null
+  } catch {}
+  if (!labels) {
+    problem(run, '方向归类未完成，代表作按第一或通讯作者优先、被引量降序选取')
+    return base
+  }
+  base.forEach((w, j) => (w.direction = labels[j]))
+  const { order, seats, skipped, floor } = coverageOrder(base, i.works)
+  const plain = base.slice(0, i.works),
+    chosen = order.slice(0, i.works),
+    swappedIn = chosen.filter((w) => !plain.includes(w)),
+    swappedOut = plain.filter((w) => !chosen.includes(w))
+  for (const w of seats) w.seat = true
+  decide(
+    run,
+    '选篇',
+    '方向覆盖选篇',
+    `${base.length} 篇已核验作品被归入 ${new Set(labels).size} 个方向（${[...new Set(labels)].join('、')}）；只按被引量取前 ${i.works} 篇会集中在 ${new Set(plain.map((w) => w.direction)).size} 个方向`,
+    `每个方向先保证 1 篇（该方向最高被引不低于 ${Math.round(floor)} 次才占席位），其余按原排序补足` +
+      (swappedIn.length
+        ? `；换入 ${swappedIn.map((w) => w.title.split(':')[0]).join('、')}，换出 ${swappedOut.map((w) => w.title.split(':')[0]).join('、')}`
+        : '；结果与按被引量选取一致') +
+      (skipped.length ? `；未占席位的方向：${[...new Set(skipped)].join('、')}` : ''),
+  )
+  return order
+}
+
 export function openAlexDoi(work) {
   return typeof work?.doi === 'string'
     ? work.doi.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '')
@@ -77,13 +142,24 @@ export function openAlexRecords(rows) {
   }
   return [...seen.values()].map(({ cited_by_count, ...record }) => record)
 }
-async function discoverOpenAlex(run, io) {
+function select(run, verified, abstracts) {
+  for (const w of verified.slice(0, run.input.works)) {
+    w.selected = true
+    if (w.direction) w.reason += ' · 方向：' + w.direction + (w.seat ? '（方向覆盖席位）' : '')
+    run.works.push({ ...w, abstract: abstracts.get(w) || '', found: 0, unique: 0, eligible: 0 })
+    event(run, '选篇', '入选代表作', w.title + ' · ' + w.reason, w.identityUrl)
+  }
+}
+async function discoverOpenAlex(run, io, direct) {
   const i = run.input
   const query = new URL(openAlexWorks)
   query.searchParams.set('filter', `author.id:${i.authorId},publication_year:${i.from}-${i.to}`)
   query.searchParams.set('sort', 'cited_by_count:desc')
   query.searchParams.set('per-page', '200')
-  query.searchParams.set('select', 'id,doi,title,publication_year,authorships,cited_by_count,type')
+  query.searchParams.set(
+    'select',
+    'id,doi,title,publication_year,authorships,cited_by_count,type,abstract_inverted_index',
+  )
   let data
   try {
     data = await io.json(query.href)
@@ -110,6 +186,7 @@ async function discoverOpenAlex(run, io) {
     throw Error('OpenAlex 作者在指定年份范围内没有可读取的作品。请核对作者 ID 与年份范围。')
   let n = 0,
     excluded = 0
+  const abstracts = new Map()
   for (const w of pool) {
     if (!openAlexResearchTypes.has(w.type)) {
       w.reason = '作品类型不纳入研究论文（' + (w.type || '未记录') + '）'
@@ -160,23 +237,24 @@ async function discoverOpenAlex(run, io) {
     w.count = paper.cited_by_count ?? 0
     w.authorId = author.author.id
     w.identityUrl = paper.id || w.url
+    abstracts.set(w, abstractText(paper.abstract_inverted_index))
     w.identity = i.english + ' · ' + i.institution + ' · ' + w.role + ' · OpenAlex 作者 ID ' + i.authorId
     w.reason = w.role + '，OpenAlex 作者 ID、署名与机构吻合，被引 ' + w.count + ' 次'
   }
   if (excluded) event(run, '选篇', '排除非论文类型', excluded + ' 条记录（数据集、预注册、评论等）')
-  const verified = pool.filter((w) => w.identity).sort(ordering(i.order))
-  for (const w of verified.slice(0, i.works)) {
-    w.selected = true
-    run.works.push({ ...w, found: 0, unique: 0, eligible: 0 })
-    event(run, '选篇', '入选代表作', w.title + ' · ' + w.reason, w.identityUrl)
-  }
+  const verified = await rank(
+    run,
+    pool.filter((w) => w.identity),
+    direct,
+  )
+  select(run, verified, abstracts)
   if (!run.works.length)
     throw Error(
       '没有可确认归属的代表作。请核对 OpenAlex 作者 ID、英文署名、机构英文名、年份与方向词；逐篇机构或署名不吻合的作品不会入选。',
     )
   if (run.works.length < i.works) problem(run, '可确认的代表作少于设定上限')
 }
-async function discoverAcl(run, io) {
+async function discoverAcl(run, io, direct) {
   const i = run.input
   const pages = [i.profile],
     seen = new Map()
@@ -237,6 +315,7 @@ async function discoverAcl(run, io) {
     pages.length + ' 个作者页 · 时间范围内 ' + pool.length + ' 个不同题名',
   )
   let n = 0
+  const abstracts = new Map()
   for (const w of pool) {
     if (i.coauthor && !w.authors.some((a) => norm(a) === norm(i.coauthor))) {
       w.reason = '缺少指定合作者'
@@ -276,6 +355,7 @@ async function discoverAcl(run, io) {
           : '共同作者'
       w.count = paper.cited_by_count ?? 0
       w.authorId = author.author.id
+      abstracts.set(w, abstractText(paper.abstract_inverted_index))
       w.identity =
         i.english +
         ' · ' +
@@ -289,7 +369,11 @@ async function discoverAcl(run, io) {
       problem(run, '部分发表记录无法核验 · ' + e.message)
     }
   }
-  const verified = pool.filter((w) => w.identity).sort(ordering(i.order))
+  const verified = await rank(
+    run,
+    pool.filter((w) => w.identity),
+    direct,
+  )
   if (new Set(verified.map((w) => w.authorId)).size > 1)
     event(
       run,
@@ -297,18 +381,14 @@ async function discoverAcl(run, io) {
       '发现多个作者 ID',
       '同名与机构交叉命中，但 OpenAlex 的作者 ID 不一致。保留逐篇核验结果，不合并个人档案。',
     )
-  for (const w of verified.slice(0, i.works)) {
-    w.selected = true
-    run.works.push({ ...w, found: 0, unique: 0, eligible: 0 })
-    event(run, '选篇', '入选代表作', w.title + ' · ' + w.reason, w.identityUrl)
-  }
+  select(run, verified, abstracts)
   if (!run.works.length)
     throw Error('没有可确认归属的代表作。请核查 ACL 作者页、英文署名、机构、年份与方向词。')
   if (run.works.length < i.works) problem(run, '可确认的代表作少于设定上限')
 }
 
-export async function discover(run, io) {
-  return run.input.authorId ? discoverOpenAlex(run, io) : discoverAcl(run, io)
+export async function discover(run, io, direct) {
+  return run.input.authorId ? discoverOpenAlex(run, io, direct) : discoverAcl(run, io, direct)
 }
 
 export function versions(paper, source) {
@@ -348,6 +428,9 @@ export function dedup(rows, source) {
         ids: [...rec.ids, ...other.ids],
         externalIds: { ...other.externalIds, ...rec.externalIds },
         citationCount: Math.max(rec.citationCount || 0, other.citationCount || 0),
+        contexts: [...new Set([...(rec.contexts || []), ...(other.contexts || [])])],
+        intents: [...new Set([...(rec.intents || []), ...(other.intents || [])])],
+        isInfluential: Boolean(rec.isInfluential || other.isInfluential),
         versions: [...new Map([...rec.versions, ...other.versions].map((v) => [v.pdf, v])).values()].sort(
           (a, b) => a.version.localeCompare(b.version, 'en', { caseFirst: 'upper' }),
         ),
@@ -359,14 +442,37 @@ export function dedup(rows, source) {
   return [...set]
 }
 export async function candidates(run, w, io, match) {
-  const source = (w.source =
-    'https://api.semanticscholar.org/graph/v1/paper/DOI:' +
-    w.doi +
-    '/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount&limit=500')
+  const base =
+      'https://api.semanticscholar.org/graph/v1/paper/DOI:' +
+      w.doi +
+      '/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount',
+    plain = base + '&limit=500',
+    rich = base + ',contexts,intents,isInfluential&limit=500'
+  const adaptiveRead = run.input.reading !== 'cited'
+  let source = (w.source = adaptiveRead ? rich : plain)
   let rows = []
   try {
-    const res = await io.json(source)
-    rows = res.data.map((x) => x.citingPaper).filter(Boolean)
+    let res
+    try {
+      res = await io.json(source)
+    } catch (e) {
+      // If the index refuses the context fields, fall back to the plain query
+      // once: the run continues, only without triage signals.
+      if (!adaptiveRead || !/HTTP 400/.test(e.message)) throw e
+      problem(run, w.title + ' · 引文索引拒绝了引用语境字段，改用不含语境的查询')
+      source = w.source = plain
+      res = await io.json(source)
+    }
+    // Citation-level fields describe how this paper cites the target; keep them
+    // with the citing paper so that candidates can be triaged before any PDF is read.
+    rows = res.data
+      .filter((x) => x.citingPaper)
+      .map((x) => ({
+        ...x.citingPaper,
+        contexts: Array.isArray(x.contexts) ? x.contexts.filter((c) => typeof c === 'string') : [],
+        intents: Array.isArray(x.intents) ? x.intents : [],
+        isInfluential: Boolean(x.isInfluential),
+      }))
     if (res.next) problem(run, w.title + ' · 限于索引返回的前 500 条')
   } catch (e) {
     event(
@@ -408,6 +514,7 @@ export async function candidates(run, w, io, match) {
     p.overlap = (p.authors || [])
       .filter((a) => w.authors.some((b) => norm(b) === norm(a.name)))
       .map((a) => a.name)
+    p.triage = classify(p, w.profile?.names)
   }
   eligible.sort(
     (a, b) =>
@@ -416,6 +523,7 @@ export async function candidates(run, w, io, match) {
       (b.citationCount || 0) - (a.citationCount || 0),
   )
   w.eligible = eligible.length
+  const adaptive = run.input.reading !== 'cited'
   w.candidates = eligible.map((p, j) => ({
     title: p.title,
     year: p.year,
@@ -424,8 +532,11 @@ export async function candidates(run, w, io, match) {
     count: p.citationCount,
     matched: p.people.map((x) => x.name),
     overlap: p.overlap,
-    selected: j < run.input.limit,
+    stratum: p.triage.stratum,
+    signals: p.triage.signals,
+    selected: !adaptive && j < run.input.limit,
   }))
+  eligible.forEach((p, j) => (p.listing = w.candidates[j]))
   event(
     run,
     '引文',
@@ -435,12 +546,79 @@ export async function candidates(run, w, io, match) {
       w.unique +
       ' 条去重 → ' +
       w.eligible +
-      ' 条年份与来源合格 → 取 ' +
+      ' 条年份与来源合格 → ' +
+      (adaptive ? '首批取 ' : '取 ') +
       Math.min(run.input.limit, w.eligible) +
       ' 篇',
     w.source,
   )
-  return eligible.slice(0, run.input.limit)
+  if (!adaptive) return eligible.slice(0, run.input.limit)
+  const sizes = strata
+    .map((layer) => [layer, eligible.filter((p) => p.triage.stratum === layer.key).length])
+    .filter(([, size]) => size)
+  w.layers = Object.fromEntries(sizes.map(([layer, size]) => [layer.key, size]))
+  if (eligible.length)
+    event(
+      run,
+      '引文',
+      '候选分诊',
+      '未读全文前，先按引文索引给出的引用语境与意图把 ' +
+        eligible.length +
+        ' 篇候选分层：' +
+        sizes.map(([layer, size]) => stratumLabel(layer.key) + ' ' + size).join('，'),
+      w.source,
+    )
+  if (eligible.length && eligible.every((p) => p.triage.stratum === 'blind'))
+    problem(run, w.title + ' · 引文索引未返回引用语境，候选无法分层，阅读顺序退化为按被引量')
+  return eligible
+}
+
+/**
+ * Reputation lead for the authors of one citing paper: OpenAlex author-level
+ * h-index, looked up by the author ids already attached by `affiliation`, never
+ * by name. A profile may merge namesakes, so this stays a lead with a caution
+ * and is reported separately from directory honours.
+ */
+export const reputationFloor = 50
+export async function reputation(e, io, state = {}) {
+  if (state.off) return []
+  const named = e.authors.filter((a) => /A\d+$/.test(String(a.openalex || '')))
+  const ids = [...new Set(named.map((a) => String(a.openalex).split('/').pop()))]
+  if (!ids.length) return []
+  const picked = ids.length > 40 ? [...ids.slice(0, 20), ...ids.slice(-20)] : ids
+  const url =
+    openAlexAuthors +
+    '?filter=ids.openalex:' +
+    picked.join('|') +
+    '&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50'
+  let data
+  try {
+    data = await io.json(url)
+    state.failures = 0
+  } catch (err) {
+    // Two consecutive failures switch the lookup off for the rest of the run.
+    if ((state.failures = (state.failures || 0) + 1) >= 2) state.off = true
+    throw err
+  }
+  const scholars = []
+  for (const row of data?.results || []) {
+    const h = row.summary_stats?.h_index
+    if (!Number.isFinite(h) || h < reputationFloor) continue
+    const author = named.find(
+      (a) => String(a.openalex).split('/').pop() === String(row.id).split('/').pop(),
+    )
+    if (!author) continue
+    scholars.push({
+      name: author.name,
+      h,
+      cited: row.cited_by_count ?? 0,
+      works: row.works_count ?? 0,
+      source: row.id,
+      caution:
+        (row.works_count ?? 0) > 1200 ? 'OpenAlex 档案论文数异常多，可能合并了同名学者，h 指数偏高' : '',
+    })
+  }
+  return (e.scholars = scholars.sort((a, b) => b.h - a.h).slice(0, 5))
 }
 
 export function identityDois(e, externalIds = {}) {
