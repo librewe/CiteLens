@@ -25,6 +25,11 @@ article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
 .coverage,.identity{font-size:14px;border-left:2px solid #96ac9d;padding-left:14px}
 .finding{background:#ebf0e7;border-left:3px solid var(--accent);padding:12px 16px}
+.profile{font-size:14px;background:#f1efe4;padding:10px 14px;border-left:3px solid #bf8f3e}
+.review{font-size:14px;padding:8px 14px;border-left:3px solid var(--accent);background:#eef3ec}
+.review[data-verdict="reject"],.review[data-verdict="doubt"]{border-left-color:#b4530a;background:#fbf1dd}
+.review[data-verdict="narrow"]{border-left-color:#bf8f3e;background:#f7f1e0}
+.yield td:first-child{white-space:normal}.yield td:nth-child(n+2),.yield th:nth-child(n+2){text-align:right;width:auto;font-variant-numeric:tabular-nums}
 .identity{color:#42574d}.identity p{margin:6px 0}.identity li{margin:4px 0}
 .badge{padding:3px 7px;border-radius:3px;background:#e2e6e5;color:var(--ink);font-weight:600}
 .badge[data-kind="支持"]{background:#d3e9d9;color:#125038}.badge[data-kind="未知"]{background:#f7e9cc;color:#764409}
@@ -61,7 +66,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.acl-long.198" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 254 条，去重后 252 篇，符合筛选条件 118 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。本次核查尚未取得可计入的支持性证据，这不等于相关影响不存在。按规则过滤 <b>6</b> 篇：<b>基线比较</b>（作为基线或成绩对比）1 篇 <a class="ref" href="#e2">[E03]</a>；<b>背景提及</b>（背景、枚举或方法区别）5 篇 <a class="ref" href="#e0">[E01]</a>、<a class="ref" href="#e1">[E02]</a>、<a class="ref" href="#e4">[E05]</a>、<a class="ref" href="#e5">[E06]</a>、<a class="ref" href="#e6">[E07]</a>；这些记录不计入正向影响统计。另有 <b>2</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <p>本次核查尚无充分证据支持正向结论。</p>
     
@@ -73,7 +81,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Hanchong Zhang, Ruisheng Cao, Lu Chen, Hongshen Xu, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-emnlp.227" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 145 条，去重后 145 篇，符合筛选条件 51 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。本次核查尚未取得可计入的支持性证据，这不等于相关影响不存在。按规则过滤 <b>2</b> 篇：<b>背景提及</b>（背景、枚举或方法区别）2 篇 <a class="ref" href="#e12">[E13]</a>、<a class="ref" href="#e15">[E16]</a>；这些记录不计入正向影响统计。另有 <b>6</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <p>本次核查尚无充分证据支持正向结论。</p>
     
@@ -85,7 +96,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 141 条，去重后 140 篇，符合筛选条件 99 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。其中 <b>2</b> 篇提供支持性证据（按标签计，一条证据可有多个标签）：<b>数据复用</b>（实际使用其数据，不等同于方法采用）2 篇 <a class="ref" href="#e21">[E22]</a>、<a class="ref" href="#e22">[E23]</a>。按规则过滤 <b>4</b> 篇：<b>背景提及</b>（背景、枚举或方法区别）4 篇 <a class="ref" href="#e17">[E18]</a>、<a class="ref" href="#e18">[E19]</a>、<a class="ref" href="#e19">[E20]</a>、<a class="ref" href="#e20">[E21]</a>；这些记录不计入正向影响统计。另有 <b>2</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <ul><li><strong>数据复用</strong>　该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。 <a class="ref" href="#e21">[E22]</a></li><li><strong>数据复用</strong>　WebAgent 在 WebSRC 的 dev set 上实际评测，属于将该数据集用于测试；表中仅列成绩，不构成方法采用或对原工作的改进。 <a class="ref" href="#e22">[E23]</a></li></ul>
     
@@ -97,7 +111,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Liangtai Sun, Xingyu Chen, Lu Chen, Tianle Dai, Zichen Zhu, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.449" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 123 条，去重后 122 篇，符合筛选条件 68 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。本次核查尚未取得可计入的支持性证据，这不等于相关影响不存在。另有 <b>8</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <p>本次核查尚无充分证据支持正向结论。</p>
     
@@ -109,7 +126,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Zhi Chen, Lu Chen, Yanbin Zhao, Ruisheng Cao, Zihan Xu, Su Zhu, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.naacl-main.441" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 78 条，去重后 77 篇，符合筛选条件 28 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。其中 <b>1</b> 篇提供支持性证据（按标签计，一条证据可有多个标签）：<b>正面评价</b>（明确正面评价）1 篇 <a class="ref" href="#e39">[E40]</a>。按规则过滤 <b>5</b> 篇：<b>基线比较</b>（作为基线或成绩对比）1 篇 <a class="ref" href="#e38">[E39]</a>；<b>背景提及</b>（背景、枚举或方法区别）4 篇 <a class="ref" href="#e32">[E33]</a>、<a class="ref" href="#e33">[E34]</a>、<a class="ref" href="#e35">[E36]</a>、<a class="ref" href="#e37">[E38]</a>；这些记录不计入正向影响统计。另有 <b>2</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <ul><li><strong>正面评价</strong>　该句明确称 ShadowGNN 的图投影神经网络是“promising idea”，并称其可提升 schema 引用与 text-to-SQL 准确率，属明确褒义评价；但未说明本文实际采用或改进该方法。 <a class="ref" href="#e39">[E40]</a></li></ul>
     
@@ -121,7 +141,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Zhi Chen, Lu Chen, Hanqi Li, Ruisheng Cao, Da Ma, Mengyue Wu, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.findings-acl.270" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 27 条，去重后 26 篇，符合筛选条件 15 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。本次核查尚未取得可计入的支持性证据，这不等于相关影响不存在。按规则过滤 <b>3</b> 篇：<b>背景提及</b>（背景、枚举或方法区别）3 篇 <a class="ref" href="#e42">[E43]</a>、<a class="ref" href="#e43">[E44]</a>、<a class="ref" href="#e46">[E47]</a>；这些记录不计入正向影响统计。另有 <b>5</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。以上判断仅限本次实际读取的版本与短引。</p>
     <p>本次核查尚无充分证据支持正向结论。</p>
     
@@ -141,11 +164,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, and Kai Yu. 2021. LGESQL: Line graph enhanced text-to-SQL model with mixed local and non-local relations</p></details>
     <p>该句在综述编码部分介绍 Cao et al. (2021) 采用线图捕捉多跳语义，属于相关工作枚举与背景介绍，未表明本文实际采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Michigan、Westlake University</p>
       <ul><li><b>身份已核实</b>　Yue Zhang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · Westlake University ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Westlake University</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2208.10099" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -160,11 +186,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, and Kai Yu. 2021. LGESQL: Line graph enhanced text-to-SQL model with mixed local and non-local relations</p></details>
     <p>该句将 Cao et al., 2021 与多篇文献并列，仅作为 schema linking 对 NL2SQL 性能重要的背景枚举，未涉及目标论文的具体方法、数据或评价。</p>
     
+    
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Dan Roth　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2012 名录出处 ↗</a>
         <br>ACL Fellow · 2012 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.04657" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -179,11 +208,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, and Kai Yu. 2021. LGESQL: Line graph enhanced text-to-SQL model with mixed local and non-local relations</p></details>
     <p>LGESQL 仅作为单轮数据上的对比基线被报告成绩，并获“最佳表现”的普通描述，未体现方法采用、数据复用或对原工作的改进。</p>
     
+    
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Min Zhang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · Harbin Institute of Technology (Shenzhen) 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       <p>机构未确认 · 10.48550/arXiv.2208.12711 · 题名与 DOI 元数据不一致</p>
       
     </div>
@@ -198,10 +230,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Hong Kong、Alibaba DAMO Academy (China)、Alibaba Group (China)、MIT Computer Science and Artificial Intelligence Laboratory、Tsinghua University、Chinese University of Hong Kong, Shenzhen、University of Illinois Urbana-Champaign</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2305.03111" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -216,10 +251,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, and Kai Yu. Lgesql: line graph enhanced text-to-sql model with mixed local and non-local relations. arXiv preprint arXiv:2106.01093, 2021</p></details>
     <p>该句将 Cao et al., 2021 与多篇工作并列，仅作为生成式方法（解码为抽象语法树）的枚举示例，未说明本文实际采用或改进其方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Alberta</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2304.11015" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -234,10 +272,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Cao, R.; Chen, L.; Chen, Z.; Zhao, Y.; Zhu, S.; and Yu, K. 2021. LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and Non-Local Relations</p></details>
     <p>该句在相关工作部分将 Cao et al. 2021 与其他工作并列，作为异构图编码器输入的示例，属于背景枚举，未说明本文实际采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Renmin University of China</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.05965" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -252,10 +293,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[5] Ruisheng Cao, Lu Chen, Zhi Chen, Yanbin Zhao, Su Zhu, and Kai Yu. 2021. LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and NonLocal Relations</p></details>
     <p>该句在相关工作部分概述利用图关系神经网络编码问题与数据库的一类方法，仅并列引用[5,67]，未说明本文实际采用或改进目标工作，属背景介绍。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Renmin University of China</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1145/3654930" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -270,10 +314,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2405.16755" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -288,11 +335,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Illinois Urbana-Champaign</p>
       <ul><li><b>同名待核实</b>　Heng Ji　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · University of Illinois at Urbana-Champaign 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2024.findings-acl.12" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -307,10 +357,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　The Hong Kong University of Science and Technology (Guangzhou)、Renmin University of China、Tsinghua University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1109/tkde.2025.3592032" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -325,10 +378,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Peking University、ByteDance (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1145/3737873" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -343,10 +399,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Chinese Academy of Sciences、Shenzhen Institutes of Advanced Technology、University of Chinese Academy of Sciences、Alibaba Group (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2024.acl-long.425" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -361,10 +420,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[104] H. Zhang, R. Cao, L. Chen, H. Xu, and K. Yu, “Act-sql: In-context learning for text-to-sql with automatically-generated chain-of-thought,” 2023</p></details>
     <p>该句仅概述ACT-SQL研究少样本学习策略对模型性能的影响，属相关工作介绍，未表明本文采用其方法、复用其数据或给出褒义评价。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2410.06011" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -379,10 +441,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Beihang University、National University of Singapore、Nanyang Technological University、University of Science and Technology of China、Agency for Science, Technology and Research</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1109/tifs.2025.3555410" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -397,10 +462,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Google (United States)、Stanford University、Google DeepMind (United Kingdom)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2503.23157" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -415,10 +483,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Hanchong Zhang, Ruisheng Cao, Lu Chen, Hongshen Xu, and Kai Yu. 2023a. Act-sql: In-context learning for text-to-sql with automatically-generated chainof-thought</p></details>
     <p>该句在相关工作综述中介绍 ACT-SQL 自动生成 CoT 实例的做法，属背景性描述，未表明本文实际采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Jinan University、Hong Kong Polytechnic University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2024.findings-acl.653" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -433,11 +504,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[3] Lu Chen, Xingyu Chen, Zihan Zhao, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: A dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>二次核验仍不足。首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of North Carolina at Chapel Hill</p>
       <ul><li><b>身份已核实</b>　Mohit Bansal　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · University of North Carolina at Chapel Hill ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -452,11 +526,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>该句仅将 WebSRC 与其他文档图像问答数据集并列枚举，作为相关数据集背景介绍，未说明实际使用其数据或方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Waterloo</p>
       <ul><li><b>身份已核实</b>　Jimmy Lin　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · University of Waterloo ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -471,12 +548,15 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>该句仅将 Chen et al., 2021 与 Lee et al., 2022 并列作为空间布局信息重要性的背景支撑，未说明采用其方法、复用其数据或作出具体褒贬评价。</p>
     
+    
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Qun Liu　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2021 名录出处 ↗</a>
         <br>ACL Fellow · 2021 · Huawei 仅有全名匹配，缺少一致的作者级机构证据。</li><li><b>同名待核实</b>　Kam-Fai Wong　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2020 名录出处 ↗</a>
         <br>ACL Fellow · 2020 · The Chinese University of Hong Kong 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -491,11 +571,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[47] Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: a dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>该句仅在GUI智能体评测基准分类中把[46–48]列为界面理解类基准的枚举示例，未说明具体使用、改进或评价，属背景介绍。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Shanghai Jiao Tong University</p>
       <ul><li><b>同名待核实</b>　Ming Zhou　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2023 名录出处 ↗</a>
         <br>ACL Fellow · 2023 · Langboat Ltd. 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -510,11 +593,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, Jiabao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension</p></details>
     <p>该句仅说明本文不采用 Chen et al. (2021) 的 DOM 结构表示网页，属于方法区别与背景提及，未实际使用或评价目标工作。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Harbin Institute of Technology、Baidu (China)</p>
       <ul><li><b>身份已核实</b>　Haifeng Wang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2016 名录出处 ↗</a>
         <br>ACL Fellow · 2016 · Baidu ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Baidu (China)</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -529,10 +615,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[CZC+21] Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021</p></details>
     <p>该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -547,10 +636,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pp. 4173–4185, 2021b</p></details>
     <p>WebAgent 在 WebSRC 的 dev set 上实际评测，属于将该数据集用于测试；表中仅列成绩，不构成方法采用或对原工作的改进。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Google DeepMind (United Kingdom)、The University of Tokyo</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -565,10 +657,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension</p></details>
     <p>二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -583,11 +678,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of California San Diego、Microsoft (United States)、University of Wisconsin–Madison、University of California, Santa Barbara</p>
       <ul><li><b>身份已核实</b>　Jianfeng Gao　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · Microsoft ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Microsoft (United States)</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2311.07562" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -602,11 +700,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Renmin University of China、Tsinghua University、Xiamen University、Chinese Academy of Sciences、National University of Singapore、Shanghai Qi Zhi Institute</p>
       <ul><li><b>身份已核实</b>　Maosong Sun　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2022 名录出处 ↗</a>
         <br>ACL Fellow · 2022 · Tsinghua University ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Tsinghua University</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.acl-long.1065" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -621,11 +722,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Huazhong University of Science and Technology、University of Notre Dame、Imperial College London、Peking University、Microsoft (United States)、Lehigh University</p>
       <ul><li><b>身份已核实</b>　Jianfeng Gao　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · Microsoft ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Microsoft (United States)</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2406.10819" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -640,6 +744,8 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Notre Dame、Mohamed bin Zayed University of Artificial Intelligence、University of Waterloo、Emory University、The University of Queensland、University of Georgia、Carnegie Mellon University、University of Illinois Urbana-Champaign、University of Maryland, College Park、University of Washington、Singapore Management University、University of North Carolina at Chapel Hill、National University of Singapore、Salesforce (United States)、University of California, Santa Barbara、Allen Institute for Artificial Intelligence、University of Southern California、Massachusetts General Hospital、Cornell University、Massachusetts Institute of Technology、Texas A&amp;M University、Arizona State University、University of Miami、IBM (United States)、Stanford University、The Ohio State University、University of Wisconsin–Madison、Duke University、Microsoft (United States)、Helmholtz Center for Information Security、University of Illinois Chicago、University of Chicago</p>
@@ -647,6 +753,7 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
         <br>ACL Fellow · 2025 · University of Illinois at Urbana-Champaign 仅有全名匹配，缺少一致的作者级机构证据。</li><li><b>身份已核实</b>　Mohit Bansal　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · University of North Carolina at Chapel Hill ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill</li><li><b>身份已核实</b>　Jianfeng Gao　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · Microsoft ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Microsoft (United States)</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2502.14296" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -661,11 +768,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Google (United States)、Bar-Ilan University</p>
       <ul><li><b>同名待核实</b>　Ido Dagan　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2013 名录出处 ↗</a>
         <br>ACL Fellow · 2013 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1145/3701716.3717526" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -680,10 +790,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Hong Kong、Carnegie Mellon University、Salesforce (United States)、University of Waterloo</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.52202/079017-1650" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -698,10 +811,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Allen Institute for Artificial Intelligence、Saarland University、Stony Brook University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2024.acl-long.850" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -716,10 +832,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Tsinghua University、Xiaomi (China)、Huawei Technologies (China)、Beijing University of Posts and Telecommunications、Soochow University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2401.05459" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -734,11 +853,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Zhi Chen, Lu Chen, Yanbin Zhao, Ruisheng Cao, Zihan Xu, Su Zhu, and Kai Yu. 2021b. ShadowGNN: Graph projection neural network for text-to-SQL parser</p></details>
     <p>该段在综述图方法时介绍目标论文以抽象模式去词化表示提升跨域泛化，属相关工作背景描述，未表明本文采用或改进其方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Michigan、Westlake University</p>
       <ul><li><b>身份已核实</b>　Yue Zhang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · Westlake University ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Westlake University</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2208.10099" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -753,11 +875,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Zhi Chen, Lu Chen, Yanbin Zhao, Ruisheng Cao, Zihan Xu, Su Zhu, and Kai Yu. 2021. ShadowGNN: Graph projection neural network for text-to-SQL parser</p></details>
     <p>该句仅将 Chen et al., 2021 与其他工作并列，作为 schema linking 对 NL2SQL 性能重要的背景枚举，未说明具体采用、改进或复用其方法或数据。</p>
     
+    
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Dan Roth　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2012 名录出处 ↗</a>
         <br>ACL Fellow · 2012 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-emnlp.1031" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -772,10 +897,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Amsterdam、University of Edinburgh、University of Washington、Allen Institute for Artificial Intelligence、University of Cambridge、Amazon (United Kingdom)、École Normale Supérieure - PSL、Harvard University、University of Aberdeen、IT University of Copenhagen、ETH Zurich、National University of Mongolia、Hong Kong University of Science and Technology、Massachusetts Institute of Technology、Max Planck Institute for Intelligent Systems</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1038/s42256-023-00729-y" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -790,10 +918,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Chen, Z.; Chen, L.; Zhao, Y.; Cao, R.; Xu, Z.; Zhu, S.; and Yu, K. 2021. ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser</p></details>
     <p>该句在相关工作部分将目标论文与另一工作并列，仅概述其构建模式图并增强输入表示，属背景介绍，未表明本文实际采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Alibaba DAMO Academy (China)、University of Hong Kong、Alibaba Group (China)、Chinese Academy of Sciences、Shenzhen Institutes of Advanced Technology、Chinese University of Hong Kong, Shenzhen</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1609/aaai.v37i11.26536" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -808,10 +939,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Chinese Academy of Sciences、Shenzhen Institutes of Advanced Technology、Alibaba Group (China)、University of Hong Kong</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2208.13629" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -826,10 +960,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[26] Z. Chen, L. Chen, Y. Zhao, R. Cao, Z. Xu, S. Zhu, and K. Yu, “Shadowgnn: Graph projection neural network for text-to-sql parser,” arXiv preprint arXiv:2104.04689, 2021</p></details>
     <p>该句仅将 ShadowGNN 与 RAT-SQL、SchemaGNN 并列，作为采用关系感知自注意力机制的模型举例，属相关工作背景介绍，未说明本文对其方法的具体采用或改进。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Huazhong University of Science and Technology、Alibaba Group (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2411.00073" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -844,10 +981,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Zhi Chen, Lu Chen, Yanbin Zhao, Ruisheng Cao, Zihan Xu, Su Zhu, and Kai Yu. 2021. Shadowgnn: Graph projection neural network for text-to-sql parser</p></details>
     <p>该引文仅出现在Spider开发集与测试集精确匹配准确率对比表中，作为S2SQL的对比基线列出成绩，未说明实际采用其方法或数据。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Alibaba Group (China)、Chinese University of Hong Kong</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.99" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -862,10 +1002,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[95] Z. Chen, L. Chen, Y. Zhao, R. Cao, Z. Xu, S. Zhu, and K. Yu, “Shadowgnn: Graph projection neural network for text-to-sql parser,” 2021</p></details>
     <p>该句明确称 ShadowGNN 的图投影神经网络是“promising idea”，并称其可提升 schema 引用与 text-to-SQL 准确率，属明确褒义评价；但未说明本文实际采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2410.06011" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -880,10 +1023,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Chinese Academy of Sciences、Shenzhen Institutes of Advanced Technology、Alibaba Group (China)、University of Hong Kong</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arxiv.2208.13629" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -898,10 +1044,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Science and Technology of China、Chinese Academy of Sciences、Shenzhen Institutes of Advanced Technology、Alibaba DAMO Academy (China)、Alibaba Group (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-emnlp.89" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -916,10 +1065,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Zhi Chen, Lu Chen, Hanqi Li, Ruisheng Cao, Da Ma, Mengyue Wu, and Kai Yu. 2021. Decoupled dialogue modeling and semantic parsing for multi-turn text-to-SQL</p></details>
     <p>该句在相关工作部分将 Chen et al., 2021 与 Xiao et al., 2022 并列，仅概述上下文相关 text-to-SQL 中改写问题再解析的路线，未说明本文采用或改进该方法，属背景提及。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Baidu (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.489" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -934,10 +1086,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Chen, Z.; Chen, L.; Li, H.; Cao, R.; Ma, D.; Wu, M.; and Yu, K. 2021. Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL</p></details>
     <p>该句在相关工作部分介绍 DELTA 与 CQR-SQL 关注对话问题改写和上下文无关 text-to-SQL，属于背景性枚举，未表明本文采用或改进该方法。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Guangdong University of Foreign Studies、NetEase (China)、Columbia University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1609/aaai.v37i11.26504" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -952,10 +1107,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　State Key Laboratory of Software Development Environment、Beihang University</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-emnlp.150" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -970,10 +1128,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Tsinghua University、Sun Yat-sen University、Microsoft (United States)、Microsoft Research Asia (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1609/aaai.v37i11.26572" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -988,10 +1149,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Chen, Z.; Chen, L.; Li, H.; Cao, R.; Ma, D.; Wu, M.; and Yu, K. 2021b. Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL</p></details>
     <p>该句仅将 Chen et al. 2021b 的 dual learning 与其他方法并列枚举为语义解析标注不足的已有方法，未说明本文实际采用或改进该工作，属背景提及。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Southeast University、Alibaba Group (China)、Ant Group (China)</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1609/aaai.v37i11.26492" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -1006,22 +1170,26 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　State Key Laboratory of Software Development Environment、Beihang University、Tencent (China)</p>
       <p>本次未确认名录中的学者身份。</p>
       
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.1007/978-981-99-7022-3_24" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article>
   </section>
+  
   <section id="scope"><h2><small>03</small> 范围、筛选与局限</h2>
     <p><a href="https://aclanthology.org/people/lu-chen/" target="_blank" rel="noopener noreferrer">ACL 作者页 ↗</a>　Lu Chen　Shanghai Jiao Tong University
     　合作者线索 Kai Yu</p>
     
     <p>发表年份 2021–2023，后续文献截至 2025 年。题名关键词不限。
     全文来源为 ACL Anthology 与 arXiv。
-    优先第一作者或通讯作者，最多选 6 篇代表作，每篇纳入至多 8 篇后续论文。</p>
+    优先第一作者或通讯作者，最多选 6 篇代表作，每篇首批纳入至多 8 篇后续论文。</p>
     <ul><li>从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。先完成全部代表作筛选并锁定入选列表，再逐篇检索后续引文。</li><li>排序按指定优先级，再按 OpenAlex 被引数降序，平局取较早年份。数据库作者 ID 可能误合并或拆分，单条记录以署名与机构为准。被引数用于选材，不能证明引用性质。</li><li>从 Semantic Scholar 每篇最多读取前 500 条后续记录。请求失败时先改查 OpenAlex（最多 200 条），然后尝试 OpenCitations。合并相同 DOI、ACL ID、arXiv ID 或规范化题名。只核查晚于代表作年份、截止年以内且能构建指定 PDF 链接的论文。同年因先后不明整年排除。</li><li>优先选择没有重名合作者的论文，其次为 ACL Fellow 名录姓名命中，最后按引文索引的被引量降序。同名线索只用于排序。机构列出的是整篇署名信息，头衔不代表个人发言，也可能晚于引用年份。后续论文年份取索引记录，可能早于实际阅读的会议版。</li><li>按代表作与后续论文配对计数，一对仅记一次。先核书目，再看正文及可识别附录的最多 8 处窗口。初读约 460 字符，必要时扩至约 1400 字符。扫描件、版式错位、改题版本或同姓同年等可能造成漏判。</li><li>正向证据只计明确评价、方法采用、数据复用或扩展。基线比较、背景与局限讨论单列。书目、引文或结论无法回查时保留未知。部分语境可能同时有不同用途，仅记录可由所选短引支撑的判断。</li></ul>
     <p>网络请求 77 / 520 次，缓存命中 64 次，模型调用 30 / 140 次。模型为 deepseek-flash。</p>
     <details open><summary>候选发表记录与筛选依据（14）</summary>

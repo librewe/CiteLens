@@ -25,6 +25,11 @@ article:target{box-shadow:-5px 0 #bf8f3e;padding-left:16px}
 p{margin:12px 0}.small,.meta,.muted,footer{color:var(--gray);font-size:14px}.meta b{color:var(--ink);font-size:16px}
 .coverage,.identity{font-size:14px;border-left:2px solid #96ac9d;padding-left:14px}
 .finding{background:#ebf0e7;border-left:3px solid var(--accent);padding:12px 16px}
+.profile{font-size:14px;background:#f1efe4;padding:10px 14px;border-left:3px solid #bf8f3e}
+.review{font-size:14px;padding:8px 14px;border-left:3px solid var(--accent);background:#eef3ec}
+.review[data-verdict="reject"],.review[data-verdict="doubt"]{border-left-color:#b4530a;background:#fbf1dd}
+.review[data-verdict="narrow"]{border-left-color:#bf8f3e;background:#f7f1e0}
+.yield td:first-child{white-space:normal}.yield td:nth-child(n+2),.yield th:nth-child(n+2){text-align:right;width:auto;font-variant-numeric:tabular-nums}
 .identity{color:#42574d}.identity p{margin:6px 0}.identity li{margin:4px 0}
 .badge{padding:3px 7px;border-radius:3px;background:#e2e6e5;color:var(--ink);font-weight:600}
 .badge[data-kind="支持"]{background:#d3e9d9;color:#125038}.badge[data-kind="未知"]{background:#f7e9cc;color:#764409}
@@ -61,7 +66,10 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <p class="small">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, Kai Yu</p>
     <p><a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343" target="_blank" rel="noopener noreferrer">Lu Chen · Shanghai Jiao Tong University · 通讯作者 · 与 Kai Yu 共同署名 ↗</a></p>
     
+    
+    
     <p class="coverage">收集引文记录 141 条，去重后 140 篇，符合筛选条件 99 篇，纳入核查 8 篇。</p>
+    
     <p class="finding"><b>综合判断</b>　本次实际核查 <b>8</b> 篇后续论文。其中 <b>3</b> 篇提供支持性证据（按标签计，一条证据可有多个标签）：<b>数据复用</b>（实际使用其数据，不等同于方法采用）3 篇 <a class="ref" href="#e0">[E01]</a>、<a class="ref" href="#e5">[E06]</a>、<a class="ref" href="#e6">[E07]</a>。按规则过滤 <b>3</b> 篇：<b>背景提及</b>（背景、枚举或方法区别）3 篇 <a class="ref" href="#e1">[E02]</a>、<a class="ref" href="#e2">[E03]</a>、<a class="ref" href="#e3">[E04]</a>；这些记录不计入正向影响统计。另有 <b>2</b> 篇用途未知，未形成可回查的支持或过滤判断，不计入正向统计。支持性证据中有 <b>1</b> 篇属于<b>知名学者正向引用</b>（论文层面），其作者含经姓名与机构交叉核实的 ACL Fellow（其中部分名录年份晚于引用论文索引年份，仅说明后来入选）；这是论文层面的正向证据，不等于该学者个人给出肯定评价。以上判断仅限本次实际读取的版本与短引。</p>
     <ul><li><strong>数据复用</strong>　在监督预训练任务中明确将 WebSRC 列为问答任务的训练数据（“We use WebSRC [3]”），属于实际使用其数据构造训练样本，而非仅背景提及。 <a class="ref" href="#e0">[E01]</a></li><li><strong>数据复用</strong>　该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。 <a class="ref" href="#e5">[E06]</a></li><li><strong>数据复用</strong>　作者在WebSRC开发集上实际评测WebAgent，属于将该数据集用于测试；表中仅列成绩，未体现方法采用或对原工作的改进。 <a class="ref" href="#e6">[E07]</a></li></ul>
     <div class="notable-note"><b>知名学者正向引用（论文层面）</b>　Mohit Bansal（ACL Fellow · 2025） <a class="ref" href="#e0">[E01]</a>（数据复用）。判定要求论文被判为支持性证据，且作者中含姓名与机构交叉核实的 ACL Fellow；引文表述归于整篇论文，不能据此推断该学者个人意见。</div>
@@ -81,11 +89,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[3] Lu Chen, Xingyu Chen, Zihan Zhao, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: A dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>在监督预训练任务中明确将 WebSRC 列为问答任务的训练数据（“We use WebSRC [3]”），属于实际使用其数据构造训练样本，而非仅背景提及。</p>
     <p class="notable-note"><b>知名学者正向引用（论文层面）</b>　Mohit Bansal（ACL Fellow · 2025）；该引文被判定为 数据复用。这只说明已核实的学者参与了这篇正向引用的论文，这不等于该学者个人给出显性评价。</p>
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of North Carolina at Chapel Hill</p>
       <ul><li><b>身份已核实</b>　Mohit Bansal　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2025 名录出处 ↗</a>
         <br>ACL Fellow · 2025 · University of North Carolina at Chapel Hill ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -100,11 +111,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>该句仅将 WebSRC 与其他文档图像问答数据集并列枚举，作为相关工作背景介绍，未说明实际使用、改进或评价。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　University of Waterloo</p>
       <ul><li><b>身份已核实</b>　Jimmy Lin　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2024 名录出处 ↗</a>
         <br>ACL Fellow · 2024 · University of Waterloo ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -119,12 +133,15 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. WebSRC: A dataset for web-based structural reading comprehension</p></details>
     <p>该句仅将 Chen et al., 2021 与 Lee et al., 2022 并列作为空间布局信息重要性的背景支撑，未说明采用其方法、复用其数据或给出具体褒义评价。</p>
     
+    
+    
     <div class="identity">
       
       
       <ul><li><b>同名待核实</b>　Qun Liu　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2021 名录出处 ↗</a>
         <br>ACL Fellow · 2021 · Huawei 仅有全名匹配，缺少一致的作者级机构证据。</li><li><b>同名待核实</b>　Kam-Fai Wong　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2020 名录出处 ↗</a>
         <br>ACL Fellow · 2020 · The Chinese University of Hong Kong 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2403.16516" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -139,11 +156,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[47] Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. Websrc: a dataset for web-based structural reading comprehension. arXiv preprint arXiv:2101.09465, 2021</p></details>
     <p>该句仅在GUI智能体评测基准分类中把[46–48]列为界面理解类基准的枚举示例，未说明具体使用、改进或评价，属背景介绍。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Shanghai Jiao Tong University</p>
       <ul><li><b>同名待核实</b>　Ming Zhou　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2023 名录出处 ↗</a>
         <br>ACL Fellow · 2023 · Langboat Ltd. 仅有全名匹配，缺少一致的作者级机构证据。</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2506.08972" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -158,11 +178,14 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     
     <p>版本获取或解析失败 · The operation was aborted due to timeout</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Harbin Institute of Technology、Baidu (China)</p>
       <ul><li><b>身份已核实</b>　Haifeng Wang　<a href="https://www.aclweb.org/aclwiki/ACL_Fellows" target="_blank" rel="noopener noreferrer">2016 名录出处 ↗</a>
         <br>ACL Fellow · 2016 · Baidu ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Baidu (China)</li></ul>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.findings-acl.105" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -177,10 +200,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">[CZC+21] Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021</p></details>
     <p>该段明确说明在 WebSRC 数据集上比较模型性能，属于实际使用该数据集进行评测，而非仅作背景提及。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -195,10 +221,13 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, JiaBao Ji, Danyang Zhang, Ao Luo, Yuxuan Xiong, and Kai Yu. WebSRC: A dataset for web-based structural reading comprehension. In Proceedings of the 2021 Conference on Empirical Methods in Natural Language Processing, pp. 4173–4185, 2021b</p></details>
     <p>作者在WebSRC开发集上实际评测WebAgent，属于将该数据集用于测试；表中仅列成绩，未体现方法采用或对原工作的改进。</p>
     
+    
+    
     <div class="identity">
       
       <p><b>共同署名机构</b>　Google DeepMind (United Kingdom)、The University of Tokyo</p>
       <p>本次未确认名录中的学者身份。</p>
+      
       
       <a href="https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
@@ -213,22 +242,26 @@ footer{border-top:1px solid var(--ink);padding-top:16px;margin-top:50px}
     <details><summary>后续论文中的参考条目</summary><p lang="en">Xingyu Chen, Zihan Zhao, Lu Chen, Danyang Zhang, Jiabao Ji, Ao Luo, Yuxuan Xiong, and Kai Yu. 2021. Websrc: A dataset for web-based structural reading comprehension</p></details>
     <p>二次核验仍不足。结果表或附录清单中的数据集可能是实际评测材料；现有语境未排除这种用途，请扩读实验结果后判断，仍不足则 stop。</p>
     
+    
+    
     <div class="identity">
       
       
       <p>本次未确认名录中的学者身份。</p>
       
+      
       <a href="https://api.openalex.org/works/https://doi.org/10.18653/v1/2025.findings-naacl.51" target="_blank" rel="noopener noreferrer">作者与机构记录 ↗</a>
     </div>
   </article>
   </section>
+  
   <section id="scope"><h2><small>03</small> 范围、筛选与局限</h2>
     <p><a href="https://aclanthology.org/people/lu-chen/" target="_blank" rel="noopener noreferrer">ACL 作者页 ↗</a>　Lu Chen　Shanghai Jiao Tong University
     　合作者线索 Kai Yu</p>
     
     <p>发表年份 2021–2023，后续文献截至 2025 年。题名关键词为“Web”。
     全文来源为 ACL Anthology 与 arXiv。
-    优先第一作者或通讯作者，最多选 1 篇代表作，每篇纳入至多 8 篇后续论文。</p>
+    优先第一作者或通讯作者，最多选 1 篇代表作，每篇首批纳入至多 8 篇后续论文。</p>
     <ul><li>从 ACL Anthology 署名页及至多 8 个同名页提取 2020 年起的会议与期刊论文，以规范化题名合并。按年份、署名、合作者与题名词筛选后，最多复核最新 40 篇的 OpenAlex 署名机构。仅保留英文名和机构同时吻合的记录。</li><li>排序按指定优先级，再按 OpenAlex 被引数降序，平局取较早年份。数据库作者 ID 可能误合并或拆分，单条记录以署名与机构为准。被引数用于选材，不能证明引用性质。</li><li>从 Semantic Scholar 每篇最多读取前 500 条后续记录。合并相同 DOI、ACL ID、arXiv ID 或规范化题名。只核查晚于代表作年份、截止年以内且能构建指定 PDF 链接的论文。同年因先后不明整年排除。</li><li>优先选择没有重名合作者的论文，其次为 ACL Fellow 名录姓名命中，最后按引文索引的被引量降序。同名线索只用于排序。机构列出的是整篇署名信息，头衔不代表个人发言，也可能晚于引用年份。后续论文年份取索引记录，可能早于实际阅读的会议版。</li><li>按代表作与后续论文配对计数，一对仅记一次。先核书目，再看正文及可识别附录的最多 8 处窗口。初读约 460 字符，必要时扩至约 1400 字符。扫描件、版式错位、改题版本或同姓同年等可能造成漏判。</li><li>正向证据只计明确评价、方法采用、数据复用或扩展。基线比较、背景与局限讨论单列。书目、引文或结论无法回查时保留未知。部分语境可能同时有不同用途，仅记录可由所选短引支撑的判断。</li></ul>
     <p>网络请求 30 / 80 次，缓存命中 0 次，模型调用 12 / 18 次。模型为 deepseek-flash。</p>
     <details open><summary>候选发表记录与筛选依据（14）</summary>

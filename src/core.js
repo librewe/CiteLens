@@ -3,7 +3,54 @@ import { readFile, writeFile, mkdir, rename, stat, unlink } from 'node:fs/promis
 import { setTimeout as delay } from 'node:timers/promises'
 import { execFileSync } from 'node:child_process'
 
-export const model = 'deepseek-flash'
+// The judging model sits behind an OpenAI-compatible chat-completions API.
+// DeepSeek is the default. Another endpoint is selected with environment
+// variables only, so that no address or key is ever stored in the repository
+// or in a run record: CITELENS_API_URL, CITELENS_MODEL, CITELENS_API_KEY.
+const defaultApi = 'https://api.deepseek.com/chat/completions'
+function setting(name) {
+  if (process.env[name]?.trim()) return process.env[name].trim()
+  if (process.platform === 'win32' && /^[A-Z_]+$/.test(name)) {
+    try {
+      return execFileSync(
+        'powershell.exe',
+        [
+          '-NoProfile',
+          '-NonInteractive',
+          '-Command',
+          `[Environment]::GetEnvironmentVariable('${name}','User')`,
+        ],
+        { encoding: 'utf8', windowsHide: true, timeout: 5000 },
+      ).trim()
+    } catch {}
+  }
+  return ''
+}
+/** Normalize a configured endpoint to a chat-completions URL; plain http only on this machine. */
+export function apiUrl(value) {
+  if (!value) return defaultApi
+  let url
+  try {
+    url = new URL(value)
+  } catch {
+    throw Error('CITELENS_API_URL 不是有效地址')
+  }
+  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(url.hostname)
+  if (url.protocol !== 'https:' && !(url.protocol === 'http:' && local))
+    throw Error('CITELENS_API_URL 需使用 https（本机地址可用 http）')
+  if (url.username || url.password) throw Error('CITELENS_API_URL 不能包含账号信息')
+  if (!/\/chat\/completions\/?$/.test(url.pathname))
+    url.pathname = url.pathname.replace(/\/$/, '') + '/chat/completions'
+  return url.href
+}
+const customApi = process.env.CITELENS_API_URL?.trim() || ''
+export const api = {
+  url: apiUrl(customApi),
+  // DeepSeek-only request fields are sent to DeepSeek alone.
+  native: !customApi,
+}
+export const model = process.env.CITELENS_MODEL?.trim() || 'deepseek-flash'
+
 export const minWorks = 2
 const aclProfile = /^https:\/\/aclanthology\.org\/people\/[\w-]+\/(?:unverified\/)?$/
 export function normalizeOpenAlexAuthorId(value) {
@@ -13,22 +60,8 @@ export function normalizeOpenAlexAuthorId(value) {
   return match[1].toUpperCase()
 }
 export function getKey() {
-  if (process.env.DEEPSEEK_API_KEY_NLP) return process.env.DEEPSEEK_API_KEY_NLP.trim()
-  if (process.platform === 'win32') {
-    try {
-      return execFileSync(
-        'powershell.exe',
-        [
-          '-NoProfile',
-          '-NonInteractive',
-          '-Command',
-          "[Environment]::GetEnvironmentVariable('DEEPSEEK_API_KEY_NLP','User')",
-        ],
-        { encoding: 'utf8', windowsHide: true, timeout: 5000 },
-      ).trim()
-    } catch {}
-  }
-  return ''
+  // A custom endpoint never receives the DeepSeek key.
+  return customApi ? setting('CITELENS_API_KEY') : setting('DEEPSEEK_API_KEY_NLP')
 }
 
 export function validate(raw) {
@@ -57,17 +90,25 @@ export function validate(raw) {
     ['until', firstYear, year],
     ['works', minWorks, 8],
     ['limit', 1, 40],
-    ['httpBudget', 1, 600],
-    ['modelBudget', 0, 160],
+    ['httpBudget', 1, 1200],
+    ['modelBudget', 0, 300],
   ]) {
     if (!Number.isInteger(raw[field]) || raw[field] < min || raw[field] > max)
       throw Error(field + ' 应为 ' + min + ' 至 ' + max + ' 的整数')
     input[field] = raw[field]
   }
   if (input.from > input.to || input.until < input.to) throw Error('请检查发表年份与后续论文截止年')
-  if (!['lead', 'cited'].includes(raw.order) || !['both', 'acl'].includes(raw.source))
+  if (!['lead', 'cited', 'coverage'].includes(raw.order) || !['both', 'acl'].includes(raw.source))
     throw Error('请选择代表作排序规则与全文来源')
-  return { ...input, order: raw.order, source: raw.source }
+  // Optional reading-strategy fields. Inputs written before they existed keep
+  // validating; `reading: 'cited'` reproduces the earlier fixed order.
+  const reading = raw.reading === undefined || raw.reading === '' ? 'adaptive' : raw.reading
+  if (!['adaptive', 'cited'].includes(reading)) throw Error('请选择阅读策略')
+  const extra = raw.extra === undefined || raw.extra === '' ? 0 : raw.extra
+  if (!Number.isInteger(extra) || extra < 0 || extra > 24) throw Error('extra 应为 0 至 24 的整数')
+  const review = raw.review === undefined || raw.review === '' ? 'on' : raw.review
+  if (!['on', 'off'].includes(review)) throw Error('请选择是否复审正向证据')
+  return { ...input, order: raw.order, source: raw.source, reading, extra, review }
 }
 export const hash = (data) => createHash('sha256').update(data).digest('hex')
 export const norm = (text) =>
@@ -176,6 +217,21 @@ export async function atomic(path, content) {
 export function event(run, stage, action, detail, url = '') {
   run.events.push({ time: new Date().toISOString(), stage, action, detail, url })
 }
+/**
+ * Record a decision that intermediate evidence triggered: what was observed,
+ * and what the agent chose to do next. Kept as a normal event so older readers
+ * of process.json still see it, with the two parts also stored separately.
+ */
+export function decide(run, stage, action, trigger, choice, url = '', subject = '') {
+  run.events.push({
+    time: new Date().toISOString(),
+    stage,
+    action,
+    detail: (subject ? subject + ' · ' : '') + '依据：' + trigger + ' → 决定：' + choice,
+    url,
+    decision: { trigger, choice, ...(subject ? { subject } : {}) },
+  })
+}
 export function problem(run, detail) {
   if (!run.issues.includes(detail)) run.issues.push(detail)
 }
@@ -253,14 +309,18 @@ export function transport(run, signal, options = {}) {
         if (!partialBytes.length || partialBytes.length > maxBytes) partialBytes = Buffer.alloc(0)
       } catch {}
     }
-    const attempts = kind === 'pdf' ? (options.pdfAttempts ?? 12) : (options.attempts ?? 2),
+    // The citation index is shared and unauthenticated: it rate-limits in bursts,
+    // and losing it costs the citation contexts, so it gets more patience.
+    const scholarly = u.hostname.includes('semanticscholar')
+    const attempts =
+        kind === 'pdf' ? (options.pdfAttempts ?? 12) : (options.attempts ?? (scholarly ? 4 : 2)),
       timeoutMs = kind === 'pdf' ? (options.pdfTimeout ?? 180000) : (options.requestTimeout ?? 30000),
       pauseBase = options.retryDelay ?? (kind === 'pdf' ? 600 : 900)
     let lastError
     for (let attempt = 0; attempt < attempts; attempt++) {
       signal.throwIfAborted()
       if (run.stats.http >= run.input.httpBudget) throw Error('检索请求预算已用完')
-      const gap = options.minGapMs ?? (u.hostname.includes('semanticscholar') ? 1200 : 220)
+      const gap = options.minGapMs ?? (scholarly ? 1200 : 220)
       const wait = (last.get(u.hostname) || 0) + gap - Date.now()
       if (wait > 0) await delay(wait, null, { signal })
       last.set(u.hostname, Date.now())
