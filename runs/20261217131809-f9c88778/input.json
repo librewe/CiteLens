@@ -1,0 +1,21 @@
+{
+  "name": "陈露",
+  "english": "Lu Chen",
+  "institution": "Shanghai Jiao Tong University",
+  "profile": "https://aclanthology.org/people/lu-chen/",
+  "authorId": "",
+  "coauthor": "Kai Yu",
+  "focus": "",
+  "from": 2021,
+  "to": 2023,
+  "until": 2025,
+  "works": 6,
+  "limit": 8,
+  "httpBudget": 700,
+  "modelBudget": 200,
+  "order": "lead",
+  "source": "both",
+  "reading": "adaptive",
+  "extra": 8,
+  "review": "on"
+}
