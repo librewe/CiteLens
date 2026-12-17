@@ -1,0 +1,4645 @@
+[
+  {
+    "time": "2026-12-17T13:18:09.928Z",
+    "stage": "任务",
+    "action": "开始探索",
+    "detail": "陈露 · 2021–2023",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:09.935Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "x-lance.sjtu.edu.cn · 2026-12-17T11:38:28.682Z",
+    "url": "https://x-lance.sjtu.edu.cn/js/members-data.js"
+  },
+  {
+    "time": "2026-12-17T13:18:09.935Z",
+    "stage": "消歧",
+    "action": "实验室名录命中",
+    "detail": "上海交通大学 X-LANCE · 陈露 / Lu Chen · 另逐篇核对机构",
+    "url": "https://x-lance.sjtu.edu.cn/js/members-data.js"
+  },
+  {
+    "time": "2026-12-17T13:18:09.938Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:32.216Z",
+    "url": "https://aclanthology.org/people/lu-chen/"
+  },
+  {
+    "time": "2026-12-17T13:18:09.961Z",
+    "stage": "消歧",
+    "action": "追查同名页",
+    "detail": "发现 4 个相同英文署名的入口，最多展开 8 个。按机构和合作者复核。",
+    "url": "https://aclanthology.org/people/lu-chen/"
+  },
+  {
+    "time": "2026-12-17T13:18:09.965Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:34.501Z",
+    "url": "https://aclanthology.org/people/lu-chen/unverified/"
+  },
+  {
+    "time": "2026-12-17T13:18:09.997Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:36.186Z",
+    "url": "https://aclanthology.org/people/lu-chen-0405/"
+  },
+  {
+    "time": "2026-12-17T13:18:10.008Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:37.783Z",
+    "url": "https://aclanthology.org/people/lu-chen-3876/"
+  },
+  {
+    "time": "2026-12-17T13:18:10.015Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:39.540Z",
+    "url": "https://aclanthology.org/people/lu-chen-4806/"
+  },
+  {
+    "time": "2026-12-17T13:18:10.029Z",
+    "stage": "选篇",
+    "action": "汇总发表记录",
+    "detail": "5 个作者页 · 时间范围内 14 个不同题名",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:10.033Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:41.566Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-emnlp.227"
+  },
+  {
+    "time": "2026-12-17T13:18:10.037Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:42.084Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-acl.435"
+  },
+  {
+    "time": "2026-12-17T13:18:10.040Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:42.893Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-acl.87"
+  },
+  {
+    "time": "2026-12-17T13:18:12.856Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.openalex.org · HTTP 404",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.tacl-1.5"
+  },
+  {
+    "time": "2026-12-17T13:18:12.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:44.104Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.728"
+  },
+  {
+    "time": "2026-12-17T13:18:12.864Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:44.498Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.156"
+  },
+  {
+    "time": "2026-12-17T13:18:12.866Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:45.322Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.449"
+  },
+  {
+    "time": "2026-12-17T13:18:12.869Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:45.783Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.naacl-main.132"
+  },
+  {
+    "time": "2026-12-17T13:18:12.872Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:46.258Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.sigdial-1.43"
+  },
+  {
+    "time": "2026-12-17T13:18:12.875Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:46.650Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.findings-acl.270"
+  },
+  {
+    "time": "2026-12-17T13:18:12.878Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:47.134Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.findings-emnlp.386"
+  },
+  {
+    "time": "2026-12-17T13:18:12.881Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:47.613Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.acl-long.198"
+  },
+  {
+    "time": "2026-12-17T13:18:12.883Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:48.095Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.naacl-main.441"
+  },
+  {
+    "time": "2026-12-17T13:18:12.887Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:38:48.559Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "消歧",
+    "action": "发现多个作者 ID",
+    "detail": "同名与机构交叉命中，但 OpenAlex 的作者 ID 不一致。保留逐篇核验结果，不合并个人档案。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and Non-Local Relations · 通讯作者，OpenAlex 被引 278 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.acl-long.198"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "ACT-SQL: In-Context Learning for Text-to-SQL with Automatically-Generated Chain-of-Thought · 通讯作者，OpenAlex 被引 149 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-emnlp.227"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "WebSRC: A Dataset for Web-Based Structural Reading Comprehension · 通讯作者，OpenAlex 被引 146 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "META-GUI: Towards Multi-modal Conversational Agents on Mobile GUI · 通讯作者，OpenAlex 被引 130 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.449"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser · 通讯作者，OpenAlex 被引 80 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.naacl-main.441"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "入选代表作",
+    "detail": "Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL · 通讯作者，OpenAlex 被引 27 次",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.findings-acl.270"
+  },
+  {
+    "time": "2026-12-17T13:18:12.888Z",
+    "stage": "选篇",
+    "action": "代表作筛选完成",
+    "detail": "先确定 6 篇代表作：2021 · LGESQL: Line Graph Enhanced Text-to-SQL Model with Mixed Local and Non-Local Relations；2023 · ACT-SQL: In-Context Learning for Text-to-SQL with Automatically-Generated Chain-of-Thought；2021 · WebSRC: A Dataset for Web-Based Structural Reading Comprehension；2022 · META-GUI: Towards Multi-modal Conversational Agents on Mobile GUI；2021 · ShadowGNN: Graph Projection Neural Network for Text-to-SQL Parser；2021 · Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL。下一阶段逐篇分析。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:12.922Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "www.aclweb.org · 2026-12-17T11:38:49.619Z",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:18:12.941Z",
+    "stage": "身份",
+    "action": "加载学术名录",
+    "detail": "获取 107 条公开名录记录，用于筛选与复核。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:12.941Z",
+    "stage": "选篇",
+    "action": "开始逐篇分析",
+    "detail": "按已锁定顺序逐篇处理 6 篇代表作；每篇分别检索、定位、判读并保存证据。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:18.582Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "LGESQL · 方法或模型 · 专有名称 LGESQL · 提出LGESQL，利用线图编码有向边拓扑，区分局部与非局部关系，并引入图剪枝辅助任务。 · 预期的实质引用形式：方法采用、工作扩展、正面评价",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.acl-long.198"
+  },
+  {
+    "time": "2026-12-17T13:18:18.589Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T11:38:50.694Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:18:18.650Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "254 条记录 → 252 条去重 → 118 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:18:18.650Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 118 篇候选分层：实质使用线索 54，索引无语境 15，综述类论文 8，仅背景线索 41",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:18:18.651Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "LGESQL · 依据：各层期望收益：实质使用线索 0.50；结果对比线索 0.40；索引无语境 0.33；综述类论文 0.20；仅背景线索 0.17 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，仅背景线索 1，实质使用线索 5，索引无语境 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.50；结果对比线索 0.40；索引无语境 0.33；综述类论文 0.20；仅背景线索 0.17",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，仅背景线索 1，实质使用线索 5，索引无语境 1",
+      "subject": "LGESQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:18:18.652Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:18:18.659Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.765Z",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:18.659Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:54.050Z",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:18.660Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:59.868Z",
+    "url": "https://aclanthology.org/2022.emnlp-main.211.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:18.660Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.688Z",
+    "url": "https://arxiv.org/pdf/2504.04301"
+  },
+  {
+    "time": "2026-12-17T13:18:18.660Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.396Z",
+    "url": "https://arxiv.org/pdf/2206.14017"
+  },
+  {
+    "time": "2026-12-17T13:18:18.662Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:55.547Z",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:18.662Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.224Z",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:18.662Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.117Z",
+    "url": "https://arxiv.org/pdf/2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:18:18.679Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E01 · Recent Advances in Text-to-SQL: A Survey of What We Have and What We Expect · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2208.10099"
+  },
+  {
+    "time": "2026-12-17T13:18:18.683Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:00.832Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2208.10099"
+  },
+  {
+    "time": "2026-12-17T13:18:18.686Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:01.638Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5007774447|A5100777438|A5100333729&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:18.686Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E01 · Yue Zhang · OpenAlex 档案 h 指数 98",
+    "url": "https://openalex.org/A5100333729"
+  },
+  {
+    "time": "2026-12-17T13:18:18.686Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E01 · Yue Zhang · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Westlake University",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:18:18.689Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:54.050Z",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:19.605Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E01 · Cao 2021 · 找到 1 处正文语境",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:23.311Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E01 · 综述在介绍图编码方法时，说明曹等人使用线图和元路径捕捉多跳语义；这里描述的是被引作者的方法，而非综述作者对该方法的采用。",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:23.331Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E02 · Evaluating NL2SQL via SQL2NL · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:23.336Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:03.394Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:23.338Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:03.914Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5134261039|A5120308532|A5023802054&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:23.338Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E02 · Dan Roth · OpenAlex 档案 h 指数 103",
+    "url": "https://openalex.org/A5023802054"
+  },
+  {
+    "time": "2026-12-17T13:18:23.339Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E02 · Dan Roth · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:18:23.342Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.765Z",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:23.627Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E02 · Cao 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:28.683Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E02 · 引用方将目标论文与其他研究并列，用于说明模式链接对 NL2SQL 性能的重要性；该段既未单独评价目标方法，也未表明采用该方法。",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:18:28.701Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E03 · RASAT: Integrating Relational Structures into Pretrained Seq2Seq Model for Text-to-SQL · 收益席位：实质使用线索层预期收益 0.50；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2205.06983"
+  },
+  {
+    "time": "2026-12-17T13:18:28.704Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:07.232Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2205.06983"
+  },
+  {
+    "time": "2026-12-17T13:18:28.707Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:08.067Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5082388465|A5102481149|A5044559284|A5018306912|A5022741226|A5023919188|A5034483183|A5080312761|A5024900991&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:28.708Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E03 · Cheng-Hu Zhou · OpenAlex 档案 h 指数 79",
+    "url": "https://openalex.org/A5023919188"
+  },
+  {
+    "time": "2026-12-17T13:18:28.708Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E03 · Xinbing Wang · OpenAlex 档案 h 指数 58",
+    "url": "https://openalex.org/A5034483183"
+  },
+  {
+    "time": "2026-12-17T13:18:28.710Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:59.868Z",
+    "url": "https://aclanthology.org/2022.emnlp-main.211.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:28.978Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E03 · Cao 2021 · 找到 8 处正文语境",
+    "url": "https://aclanthology.org/2022.emnlp-main.211.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:34.341Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E03 · 实验设置明确将 LGESQL 列为对比基线；附录所述关系类型一致，并不能证明 RASAT 采用了 LGESQL 的模型或算法。",
+    "url": "https://aclanthology.org/2022.emnlp-main.211.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:34.364Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E04 · Proton: Probing Schema Linking Information from Pre-trained Language Models for Text-to-SQL Parsing · 收益席位：实质使用线索层预期收益 0.45；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.1145/3534678.3539305"
+  },
+  {
+    "time": "2026-12-17T13:18:34.367Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:09.262Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3534678.3539305"
+  },
+  {
+    "time": "2026-12-17T13:18:34.370Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:09.767Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101880932|A5039912250|A5080628250|A5100387285|A5054067088|A5042749062|A5063590181|A5118900053|A5101488344|A5101718341|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:34.370Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E04 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:18:34.370Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E04 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:18:34.372Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.396Z",
+    "url": "https://arxiv.org/pdf/2206.14017"
+  },
+  {
+    "time": "2026-12-17T13:18:34.684Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E04 · 5 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2206.14017"
+  },
+  {
+    "time": "2026-12-17T13:18:47.662Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E04 · 引用方以 LGESQL 为基础模型，直接加入自己的 Proton 探测方法，并报告了相对于未加入 Proton 的同配置模型的提升，支持方法采用和工作扩展。片段中的正面评价针对加入 Proton 后的组合模型及 Proton 的效果，而非单独评价 LGESQL。",
+    "url": "https://arxiv.org/pdf/2206.14017"
+  },
+  {
+    "time": "2026-12-17T13:18:47.662Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E04 · 引用方在 LGESQL 上加入自己的两种 Proton 探测方法，而非仅将其用作基线。引文还报告了加入 Hyperbolic Proton 的版本在 DK 基准上相对未加入该模块的同配置模型的提升。",
+    "url": "https://arxiv.org/pdf/2206.14017"
+  },
+  {
+    "time": "2026-12-17T13:18:47.696Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E05 · CQR-SQL: Conversational Question Reformulation Enhanced Context-Dependent Text-to-SQL Parsers · 收益席位：实质使用线索层预期收益 0.41；索引标为高影响引用，引用意图含方法，3 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:47.700Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:11.500Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:47.705Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:12.075Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5108692923|A5077248623|A5100766224|A5050699488|A5036786337|A5011542448&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:47.705Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E05 · Zhao Yan · OpenAlex 档案 h 指数 102",
+    "url": "https://openalex.org/A5050699488"
+  },
+  {
+    "time": "2026-12-17T13:18:47.705Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E05 · Zhoujun Li · OpenAlex 档案 h 指数 64",
+    "url": "https://openalex.org/A5036786337"
+  },
+  {
+    "time": "2026-12-17T13:18:47.711Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.224Z",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:48.310Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E05 · Cao 2021 · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:53.185Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E05 · 引用方参照目标论文选择了 RAT-SQL 架构和预训练 ELECTRA；该段说明的是实验配置，没有表明采用了 LGESQL 的模型或模块。",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:18:53.209Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E06 · SIGMA: A Dataset for Text-to-Code Semantic Parsing with Statistical Analysis · 收益席位：实质使用线索层预期收益 0.37；索引标为高影响引用，引用意图含方法，2 处语境含使用类表述",
+    "url": "https://doi.org/10.1109/ICMLA58977.2023.00125"
+  },
+  {
+    "time": "2026-12-17T13:18:53.214Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:12.868Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/ICMLA58977.2023.00125"
+  },
+  {
+    "time": "2026-12-17T13:18:53.219Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:14.918Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5077096276|A5082478422|A5040792091|A5093264815|A5100427863&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:53.221Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.688Z",
+    "url": "https://arxiv.org/pdf/2504.04301"
+  },
+  {
+    "time": "2026-12-17T13:18:53.305Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E06 · 3 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2504.04301"
+  },
+  {
+    "time": "2026-12-17T13:18:58.939Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E06 · 引用方明确将 LGESQL 作为评测 SIGMA 数据集的基线之一运行，并报告其搭配 ELECTRA 时的结构准确率；该结果是基线间的比较，不表明引用方将其纳入自有方法。",
+    "url": "https://arxiv.org/pdf/2504.04301"
+  },
+  {
+    "time": "2026-12-17T13:18:58.957Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E07 · S^2SQL: Injecting Syntax to Question-Schema Interaction Graph Encoder for Text-to-SQL Parsers · 收益席位：实质使用线索层预期收益 0.34；索引标为高影响引用，引用意图含方法，2 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2203.06958"
+  },
+  {
+    "time": "2026-12-17T13:18:58.960Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:16.521Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2203.06958"
+  },
+  {
+    "time": "2026-12-17T13:18:58.963Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:17.703Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5080628250|A5081395885|A5070489126|A5039912250&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:18:58.966Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:55.547Z",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:18:59.149Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E07 · Cao 2021 · 找到 8 处正文语境",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:19:04.607Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E07 · 引用方在表4中将LGESQL生成的SQL查询与自身S2SQL的输出对照，明确将LGESQL用作基线；该段并未表明S2SQL采用了LGESQL的模型或模块。",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:19:04.627Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E08 · RESDSQL: Decoupling Schema Linking and Skeleton Parsing for Text-to-SQL · 收益席位：索引无语境层预期收益 0.33；索引未提供引用语境",
+    "url": "https://doi.org/10.48550/arXiv.2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:19:04.631Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:19.055Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:19:04.634Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:19.884Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5100369545|A5100345321|A5100619237|A5100420428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:19:04.634Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E08 · Jing Zhang · OpenAlex 档案 h 指数 78",
+    "url": "https://openalex.org/A5100345321"
+  },
+  {
+    "time": "2026-12-17T13:19:04.637Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.117Z",
+    "url": "https://arxiv.org/pdf/2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:19:04.789Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E08 · Cao 2021 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:19:17.217Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E08 · 引用方在相关工作中介绍目标论文如何通过多任务学习结合模式项分类与文本到 SQL 任务，并以此对照自己提出的独立交叉编码器；这段是在区分方法，而非说明采用了目标方法。",
+    "url": "https://arxiv.org/pdf/2302.05965"
+  },
+  {
+    "time": "2026-12-17T13:19:17.238Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "LGESQL · 依据：第 1 轮读 8 篇：支持 1，过滤 7，未知 0；实质使用线索 0.31（已读 5，命中 1）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0） → 决定：正向证据 1 条，未达每篇 3 条的目标；最高预期收益 0.31，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 1，过滤 7，未知 0；实质使用线索 0.31（已读 5，命中 1）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0）",
+      "choice": "正向证据 1 条，未达每篇 3 条的目标；最高预期收益 0.31，继续补查",
+      "subject": "LGESQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:19:17.239Z",
+    "stage": "阅读",
+    "action": "追加补查",
+    "detail": "LGESQL · 依据：上一轮后各层期望收益：实质使用线索 0.31（已读 5，命中 1）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0） → 决定：第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "上一轮后各层期望收益：实质使用线索 0.31（已读 5，命中 1）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0）",
+      "choice": "第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+      "subject": "LGESQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:19:17.239Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "4 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:19:17.243Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.178Z",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:17.243Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:21.611Z",
+    "url": "https://arxiv.org/pdf/2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:17.244Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:21.739Z",
+    "url": "https://arxiv.org/pdf/2208.03903"
+  },
+  {
+    "time": "2026-12-17T13:19:17.245Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.152Z",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:17.270Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E09 · Semantic Enhanced Text-to-SQL Parsing via Iteratively Learning Schema Linking Graph · 收益席位：实质使用线索层预期收益 0.31；索引标为高影响引用，引用意图含方法，2 处语境含评价类表述",
+    "url": "https://doi.org/10.1145/3534678.3539294"
+  },
+  {
+    "time": "2026-12-17T13:19:17.274Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:23.786Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3534678.3539294"
+  },
+  {
+    "time": "2026-12-17T13:19:17.278Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:24.818Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5102845658|A5043651092|A5030845033&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:19:17.281Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:21.739Z",
+    "url": "https://arxiv.org/pdf/2208.03903"
+  },
+  {
+    "time": "2026-12-17T13:19:17.577Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E09 · 4 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2208.03903"
+  },
+  {
+    "time": "2026-12-17T13:19:22.553Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E09 · 引用方从 Spider-SYN 和 Spider-DK 选取四个案例，对比自有模型与 LGESQL 生成的 SQL；该段明确将 LGESQL 用作案例对照。",
+    "url": "https://arxiv.org/pdf/2208.03903"
+  },
+  {
+    "time": "2026-12-17T13:19:22.579Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E10 · QURG: Question Rewriting Guided Context-Dependent Text-to-SQL Semantic Parsing · 收益席位：实质使用线索层预期收益 0.30；索引标为高影响引用，引用意图含方法，3 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:22.582Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:25.881Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:22.584Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:26.358Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5077248623|A5108692923|A5083577000|A5101750528|A5100766224|A5011542448|A5036786337|A5050699488&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:19:22.584Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E10 · Zhao Yan · OpenAlex 档案 h 指数 102",
+    "url": "https://openalex.org/A5050699488"
+  },
+  {
+    "time": "2026-12-17T13:19:22.584Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E10 · Zhoujun Li · OpenAlex 档案 h 指数 64",
+    "url": "https://openalex.org/A5036786337"
+  },
+  {
+    "time": "2026-12-17T13:19:22.588Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.152Z",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:22.863Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E10 · Cao 2021 · 找到 4 处正文语境",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:39.552Z",
+    "stage": "判读",
+    "action": "复审存疑",
+    "detail": "E10 · 按规则：被采用的做法在原文中同时归于多篇并列引用的工作，不能单独归于目标，需人工核对。复审说明：引用方明确沿用两篇并列引用的工作所采用的基于文法的解码方式，按抽象语法树的深度优先顺序生成 SQL 动作序列。证据仅支持解码步骤的采用，不支持采用 LGESQL 的线图编码器。",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:39.552Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E10 · 引用方明确沿用两篇工作共有的基于文法的神经解码器，按抽象语法树的深度优先顺序生成 SQL 动作序列；该段只支持解码器层面的采用，不能据此认定采用了目标论文的线图编码器。",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:19:39.581Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E11 · A comprehensive evaluation of ChatGPT's zero-shot Text-to-SQL capability · 收益席位：实质使用线索层预期收益 0.29；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:39.584Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:27.017Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:39.588Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:27.458Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5102845658|A5043651092|A5030845033|A5036357902&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:19:39.588Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E11 · Philip S. Yu · OpenAlex 档案 h 指数 193 · OpenAlex 档案论文数异常多，可能合并了同名学者，h 指数偏高",
+    "url": "https://openalex.org/A5036357902"
+  },
+  {
+    "time": "2026-12-17T13:19:39.590Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:21.611Z",
+    "url": "https://arxiv.org/pdf/2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:39.652Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E11 · Cao 2021 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:44.139Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E11 · 引用方指出 LGESQL 只生成 SQL 骨架、不生成具体值，因此在仅采用执行评估的实验中明确未将其用作基线。",
+    "url": "https://arxiv.org/pdf/2303.13547"
+  },
+  {
+    "time": "2026-12-17T13:19:44.159Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E12 · STAR: SQL Guided Pre-Training for Context-dependent Text-to-SQL Parsing · 收益席位：实质使用线索层预期收益 0.28；索引标为高影响引用，引用意图含方法，1 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:44.163Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:28.246Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:44.165Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:29.277Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5102336085|A5114626714|A5080628250|A5054067088|A5100387285|A5063590181|A5101488344|A5101718341|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:19:44.165Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E12 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:19:44.165Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E12 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:19:44.168Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.178Z",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:44.413Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E12 · Cao 2021 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:58.145Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E12 · 引用方明确将 LGESQL 用作自身的基础模型，并通过拼接历史话语和当前话语作为输入，将其从单轮设定扩展到上下文依赖设定。“superior performance”是对 LGESQL 的单独正面评价。",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:58.145Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E12 · 引用方明确以 LGESQL 为自身实验的基础模型，并以其优异表现作为选用理由。引用方将历史话语与当前话语拼接为输入，把原本面向单轮的模型扩展到上下文依赖场景。",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:19:58.170Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "LGESQL · 依据：第 2 轮读 4 篇：支持 2，过滤 2，未知 0；实质使用线索 0.38（已读 9，命中 3）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0） → 决定：已取得 3 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.acl-long.198/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 2 轮读 4 篇：支持 2，过滤 2，未知 0；实质使用线索 0.38（已读 9，命中 3）；结果对比线索 0.40；索引无语境 0.25（已读 1，命中 0）；综述类论文 0.14（已读 1，命中 0）；仅背景线索 0.13（已读 1，命中 0）",
+      "choice": "已取得 3 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+      "subject": "LGESQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:20:01.584Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "ACT-SQL · 方法或模型 · 专有名称 ACT-SQL · 提出自动生成思维链示例的文本到SQL上下文学习方法，无需人工标注，并扩展至多轮任务。 · 预期的实质引用形式：方法采用、工作扩展",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.findings-emnlp.227"
+  },
+  {
+    "time": "2026-12-17T13:20:07.500Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.semanticscholar.org · HTTP 404",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2023.findings-emnlp.227/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.403Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.semanticscholar.org · HTTP 404",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2023.findings-emnlp.227/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.406Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T12:04:38.380Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/search/match?query=ACT-SQL%3A%20In-Context%20Learning%20for%20Text-to-SQL%20with%20Automatically-Generated%20Chain-of-Thought&fields=title,externalIds"
+  },
+  {
+    "time": "2026-12-17T13:20:08.410Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T12:04:39.415Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.410Z",
+    "stage": "引文",
+    "action": "换用其他编号",
+    "detail": "Semantic Scholar 不识别该 DOI，按题名精确匹配查到记录。",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.442Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "137 条记录 → 136 条去重 → 65 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.442Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 65 篇候选分层：实质使用线索 12，结果对比线索 1，索引无语境 13，综述类论文 9，仅背景线索 30",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:20:08.442Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "ACT-SQL · 依据：各层期望收益：实质使用线索 0.40；结果对比线索 0.40；索引无语境 0.29；综述类论文 0.17；仅背景线索 0.14 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 仅背景线索 1，综述类论文 1，实质使用线索 5，结果对比线索 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.40；结果对比线索 0.40；索引无语境 0.29；综述类论文 0.17；仅背景线索 0.14",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 仅背景线索 1，综述类论文 1，实质使用线索 5，结果对比线索 1",
+      "subject": "ACT-SQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:20:08.443Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:20:08.454Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T12:04:43.519Z",
+    "url": "https://aclanthology.org/2024.findings-acl.12.pdf"
+  },
+  {
+    "time": "2026-12-17T13:20:08.455Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:42.283Z",
+    "url": "https://arxiv.org/pdf/2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:08.456Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:05:26.644Z",
+    "url": "https://arxiv.org/pdf/2408.03256"
+  },
+  {
+    "time": "2026-12-17T13:20:08.457Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:41.442Z",
+    "url": "https://arxiv.org/pdf/2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:08.457Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:05:07.949Z",
+    "url": "https://arxiv.org/pdf/2406.08426"
+  },
+  {
+    "time": "2026-12-17T13:20:08.459Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:42.403Z",
+    "url": "https://arxiv.org/pdf/2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:20:08.460Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:43.534Z",
+    "url": "https://arxiv.org/pdf/2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:20:08.462Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:47.149Z",
+    "url": "https://arxiv.org/pdf/2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:08.492Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E13 · Text2DB: Integration-Aware Information Extraction with Large Language Model Agents · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.18653/v1/2024.findings-acl.12"
+  },
+  {
+    "time": "2026-12-17T13:20:08.496Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:05:27.831Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2024.findings-acl.12"
+  },
+  {
+    "time": "2026-12-17T13:20:08.500Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:05:28.968Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5064060066|A5101783096|A5040682019|A5103178893|A5019539533&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:08.500Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E13 · Jia-Wei Han · OpenAlex 档案 h 指数 162",
+    "url": "https://openalex.org/A5019539533"
+  },
+  {
+    "time": "2026-12-17T13:20:08.500Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E13 · Heng Ji · OpenAlex 档案 h 指数 59",
+    "url": "https://openalex.org/A5103178893"
+  },
+  {
+    "time": "2026-12-17T13:20:08.500Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E13 · Heng Ji · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:20:08.504Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T12:04:43.519Z",
+    "url": "https://aclanthology.org/2024.findings-acl.12.pdf"
+  },
+  {
+    "time": "2026-12-17T13:20:09.007Z",
+    "stage": "核查",
+    "action": "切换公开版本",
+    "detail": "E13 · 依据：存在多条同姓同年书目，缺少可区分的引文标记。 → 决定：改查 arXiv 版本",
+    "url": "https://arxiv.org/pdf/2510.24014",
+    "decision": {
+      "trigger": "存在多条同姓同年书目，缺少可区分的引文标记。",
+      "choice": "改查 arXiv 版本",
+      "subject": "E13"
+    }
+  },
+  {
+    "time": "2026-12-17T13:20:09.014Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:20.383Z",
+    "url": "https://arxiv.org/pdf/2510.24014"
+  },
+  {
+    "time": "2026-12-17T13:20:09.391Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E13 · 依据：存在多条同姓同年书目，缺少可区分的引文标记。 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://arxiv.org/pdf/2510.24014",
+    "decision": {
+      "trigger": "存在多条同姓同年书目，缺少可区分的引文标记。",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E13"
+    }
+  },
+  {
+    "time": "2026-12-17T13:20:09.417Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E14 · Next-Generation Database Interfaces: A Survey of LLM-Based Text-to-SQL · 声望席位：候选中被引最高（346 次）",
+    "url": "https://doi.org/10.1109/TKDE.2025.3609486"
+  },
+  {
+    "time": "2026-12-17T13:20:09.420Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:22.668Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/TKDE.2025.3609486"
+  },
+  {
+    "time": "2026-12-17T13:20:09.423Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:23.848Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101383081|A5058417704|A5038326486|A5033233243&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:09.429Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:05:07.949Z",
+    "url": "https://arxiv.org/pdf/2406.08426"
+  },
+  {
+    "time": "2026-12-17T13:20:09.729Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E14 · 68 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2406.08426"
+  },
+  {
+    "time": "2026-12-17T13:20:18.315Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E14 · 综述介绍了目标方法如何为少样本提示选取示例，即结合静态示例与基于相似度动态选取的示例；该句描述的是被引工作自身的做法，并非综述作者采用了该方法。",
+    "url": "https://arxiv.org/pdf/2406.08426"
+  },
+  {
+    "time": "2026-12-17T13:20:18.339Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E15 · Synthesizing Text-to-SQL Data from Weak and Strong LLMs · 收益席位：实质使用线索层预期收益 0.40；索引标为高影响引用，引用意图含方法，1 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2408.03256"
+  },
+  {
+    "time": "2026-12-17T13:20:18.342Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:24.808Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2408.03256"
+  },
+  {
+    "time": "2026-12-17T13:20:18.345Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:25.942Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101154869|A5080628250|A5054067088|A5009644404|A5100612233|A5064884455&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:18.345Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E15 · Jian Yang · OpenAlex 档案 h 指数 52",
+    "url": "https://openalex.org/A5009644404"
+  },
+  {
+    "time": "2026-12-17T13:20:18.345Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E15 · Jun-Yang Lin · OpenAlex 档案 h 指数 50",
+    "url": "https://openalex.org/A5100612233"
+  },
+  {
+    "time": "2026-12-17T13:20:18.348Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:05:26.644Z",
+    "url": "https://arxiv.org/pdf/2408.03256"
+  },
+  {
+    "time": "2026-12-17T13:20:18.785Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E15 · 依据：存在多条同姓同年书目，缺少可区分的引文标记。 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://arxiv.org/pdf/2408.03256",
+    "decision": {
+      "trigger": "存在多条同姓同年书目，缺少可区分的引文标记。",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E15"
+    }
+  },
+  {
+    "time": "2026-12-17T13:20:18.810Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E16 · Machine Translation with Large Language Models: Prompt Engineering for Persian, English, and Russian Directions · 收益席位：结果对比线索层预期收益 0.40；引用意图含结果对比",
+    "url": "https://doi.org/10.48550/arXiv.2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:18.813Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:29.785Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:18.815Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:30.500Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5093734327&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:18.824Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:47.149Z",
+    "url": "https://arxiv.org/pdf/2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:19.136Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E16 · 63 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:26.517Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E16 · 引用方转述了[63]中使用 GLM-130B 比较精心挑选与随机挑选示例的机器翻译研究；该段未表明引用方在自己的方法中采用了目标方法。",
+    "url": "https://arxiv.org/pdf/2401.08429"
+  },
+  {
+    "time": "2026-12-17T13:20:26.542Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E17 · DCG-SQL: Enhancing In-Context Learning for Text-to-SQL with Deep Contextual Schema Link Graph · 收益席位：实质使用线索层预期收益 0.38；索引标为高影响引用，1 处语境含评价类表述，正文引用 6 处",
+    "url": "https://doi.org/10.48550/arXiv.2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:26.548Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:27.197Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:26.553Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:40:30.738Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101962972|A5005926394|A5100420198|A5103226212|A5110626722&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:26.555Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:42.283Z",
+    "url": "https://arxiv.org/pdf/2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:26.722Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E17 · Zhang 2023a · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:38.197Z",
+    "stage": "判读",
+    "action": "复审存疑",
+    "detail": "E17 · 按规则：被采用的做法在原文中同时归于多篇并列引用的工作，不能单独归于目标，需人工核对。复审说明：引用方明确将自动思维链提示用于自身的 SQL 生成，并将该做法同时归于两篇并列引用的工作。证据支持采用这一提示步骤，但不表明采用了 ACT-SQL 的完整流程。",
+    "url": "https://arxiv.org/pdf/2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:38.197Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E17 · 引用方明确将自动生成思维链的提示方法用于自身的 SQL 生成，并在该句引用目标论文。该证据支持采用这一提示方法，不表明其采用了目标论文的完整流程。",
+    "url": "https://arxiv.org/pdf/2505.19956"
+  },
+  {
+    "time": "2026-12-17T13:20:38.221Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E18 · Improving Demonstration Diversity by Human-Free Fusing for Text-to-SQL · 收益席位：实质使用线索层预期收益 0.37；引用意图含方法，2 处语境含使用类表述，正文引用 3 处",
+    "url": "https://doi.org/10.48550/arXiv.2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:38.224Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:28.029Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:38.227Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:28.685Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5000300840|A5039847345|A5018081469|A5100584833&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:38.230Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:41.442Z",
+    "url": "https://arxiv.org/pdf/2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:38.493Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E18 · Zhang 2023a · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:57.000Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E18 · 片段明确将 FUSED 应用于 ACT-SQL，表明 ACT-SQL 是组合方法的基础，而非仅用于对照。该证据支持在其基础上扩展，但不表明修改了 ACT-SQL 的内部算法。",
+    "url": "https://arxiv.org/pdf/2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:57.000Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E18 · 引用方将自己的 FUSED 应用于 ACT-SQL，构成对该方法的增强，而不只是运行原版作对照；本句未说明是否修改了其内部算法。",
+    "url": "https://arxiv.org/pdf/2402.10663"
+  },
+  {
+    "time": "2026-12-17T13:20:57.023Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E19 · Dynamic Few-Shot Learning for Knowledge Graph Question Answering · 收益席位：实质使用线索层预期收益 0.35；索引标为高影响引用，引用意图含方法",
+    "url": "https://doi.org/10.48550/arXiv.2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:20:57.028Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:31.742Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:20:57.031Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:33.073Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5103305912|A5052833772|A5080634543&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:20:57.033Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:42.403Z",
+    "url": "https://arxiv.org/pdf/2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:20:57.253Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E19 · Zhang 2023 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:21:04.290Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E19 · 引用方在相关工作中介绍 Zhang 等人如何将问题片段与表名和列名匹配，以识别最相关的表和列；该段未说明引用方在自身方法中采用了这一做法。",
+    "url": "https://arxiv.org/pdf/2407.01409"
+  },
+  {
+    "time": "2026-12-17T13:21:04.313Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E20 · Exploring the Landscape of Text-to-SQL with Large Language Models: Progresses, Challenges and Opportunities · 收益席位：实质使用线索层预期收益 0.34；索引标为高影响引用，正文引用 7 处，语境点名 ACT-SQL",
+    "url": "https://doi.org/10.48550/arXiv.2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:21:04.317Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:34.152Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:21:04.320Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:34.816Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5166021842|A5111333832|A5102961141|A5103094513|A5086732255|A5073927368&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:21:04.323Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:04:43.534Z",
+    "url": "https://arxiv.org/pdf/2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:21:04.662Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E20 · 154 · 找到 7 处正文语境",
+    "url": "https://arxiv.org/pdf/2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:21:11.908Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E20 · 综述将目标方法作为问题分解的实例，介绍它如何用思维链把复杂自然语言问题拆解为对应的 SQL 组成部分；这里描述的是目标论文的做法，而非综述作者采用该方法。",
+    "url": "https://arxiv.org/pdf/2505.23838"
+  },
+  {
+    "time": "2026-12-17T13:21:11.936Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "ACT-SQL · 依据：第 1 轮读 8 篇：支持 2，过滤 4，未知 2；实质使用线索 0.43（已读 5，命中 2）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0） → 决定：正向证据 2 条，未达每篇 3 条的目标；最高预期收益 0.43，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 2，过滤 4，未知 2；实质使用线索 0.43（已读 5，命中 2）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0）",
+      "choice": "正向证据 2 条，未达每篇 3 条的目标；最高预期收益 0.43，继续补查",
+      "subject": "ACT-SQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:21:11.936Z",
+    "stage": "阅读",
+    "action": "追加补查",
+    "detail": "ACT-SQL · 依据：上一轮后各层期望收益：实质使用线索 0.43（已读 5，命中 2）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0） → 决定：第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "上一轮后各层期望收益：实质使用线索 0.43（已读 5，命中 2）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0）",
+      "choice": "第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+      "subject": "ACT-SQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:21:11.936Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "4 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:21:11.943Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.171Z",
+    "url": "https://arxiv.org/pdf/2408.11062"
+  },
+  {
+    "time": "2026-12-17T13:21:11.943Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.245Z",
+    "url": "https://arxiv.org/pdf/2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:11.943Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.171Z",
+    "url": "https://arxiv.org/pdf/2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:11.945Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:38.546Z",
+    "url": "https://arxiv.org/pdf/2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:11.968Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E21 · SQL-of-Thought: Multi-agentic Text-to-SQL with Guided Error Correction · 收益席位：实质使用线索层预期收益 0.43；索引标为高影响引用，正文引用 3 处，语境点名 ACT-SQL",
+    "url": "https://doi.org/10.48550/arXiv.2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:11.970Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:39.243Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:11.973Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:39.955Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5165948089|A5051818971&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:21:11.975Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.171Z",
+    "url": "https://arxiv.org/pdf/2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:12.105Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E21 · 23 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:24.283Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E21 · “cheap and timesaving”明确肯定了 ACT-SQL 的自动提示选择流程成本低、节省时间，且评价对象仅为 ACT-SQL。片段未表明引用方采用、扩展或将其用作比较基线。",
+    "url": "https://arxiv.org/pdf/2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:24.283Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E21 · 引用方单独评价 ACT-SQL 的自动提示选择流程成本低、节省时间；这段评价并未表明引用方采用了该方法。",
+    "url": "https://arxiv.org/pdf/2509.00581"
+  },
+  {
+    "time": "2026-12-17T13:21:24.305Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E22 · Multilingual Text-to-SQL: Benchmarking the Limits of Language Models with Collaborative Language Agents · 收益席位：实质使用线索层预期收益 0.42；索引标为高影响引用，正文引用 3 处",
+    "url": "https://doi.org/10.48550/arXiv.2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:24.308Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:40.864Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:24.311Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:38.546Z",
+    "url": "https://arxiv.org/pdf/2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:24.425Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E22 · 45 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:30.861Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E22 · 引用方在相关工作中将目标论文与其他研究并列，用于概述代理式方法如何结合推理轨迹与环境交互；该句未说明引用方采用了目标方法，也未单独评价目标论文。",
+    "url": "https://arxiv.org/pdf/2509.24405"
+  },
+  {
+    "time": "2026-12-17T13:21:30.897Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E23 · Knowledge-to-SQL: Enhancing SQL Generation with Data Expert LLM · 收益席位：实质使用线索层预期收益 0.41；引用意图含方法，语境点名 ACT-SQL",
+    "url": "https://doi.org/10.48550/arXiv.2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:30.901Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:42.108Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:30.905Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:42.860Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101383081|A5102358838|A5100771561|A5058417704|A5033233243|A5001290903&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:21:30.910Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.245Z",
+    "url": "https://arxiv.org/pdf/2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:31.141Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E23 · Zhang 2023a · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:47.977Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E23 · 片段单独称赞 ACT-SQL 自动生成思维链示例的方法具有成本效益，并指出它减轻了手工编写提示的负担。片段未表明引用方采用或扩展了该方法。",
+    "url": "https://arxiv.org/pdf/2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:47.977Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E23 · 引用方单独肯定了 ACT-SQL 自动生成思维链示例的方法具有成本效率，并指出它减轻了手工编写提示的负担；该段未表明引用方采用了此方法。",
+    "url": "https://arxiv.org/pdf/2402.11517"
+  },
+  {
+    "time": "2026-12-17T13:21:48.001Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E24 · Multi-Turn Interactions for Text-to-SQL with Large Language Models · 收益席位：实质使用线索层预期收益 0.40；1 处语境含评价类表述，正文引用 3 处",
+    "url": "https://doi.org/10.1145/3746252.3761052"
+  },
+  {
+    "time": "2026-12-17T13:21:48.003Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:44.309Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3746252.3761052"
+  },
+  {
+    "time": "2026-12-17T13:21:48.006Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:06:45.357Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5109144402|A5013785156|A5044281189|A5101405285&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:21:48.009Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:06:37.171Z",
+    "url": "https://arxiv.org/pdf/2408.11062"
+  },
+  {
+    "time": "2026-12-17T13:21:48.191Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E24 · 37 · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2408.11062"
+  },
+  {
+    "time": "2026-12-17T13:21:53.775Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E24 · 引用方在相关工作中将目标方法描述为采用混合策略，并与其他候选示例筛选方法并列介绍；该句未表明引用方采用了这一策略。",
+    "url": "https://arxiv.org/pdf/2408.11062"
+  },
+  {
+    "time": "2026-12-17T13:21:53.800Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "ACT-SQL · 依据：第 2 轮读 4 篇：支持 2，过滤 2，未知 0；实质使用线索 0.45（已读 9，命中 4）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0） → 决定：已取得 4 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ff3dbed244fc5f1787a9f92a6b91be27855d4adc/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 2 轮读 4 篇：支持 2，过滤 2，未知 0；实质使用线索 0.45（已读 9，命中 4）；结果对比线索 0.29（已读 1，命中 0）；索引无语境 0.29；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.14（已读 1，命中 0）",
+      "choice": "已取得 4 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+      "subject": "ACT-SQL"
+    }
+  },
+  {
+    "time": "2026-12-17T13:21:57.372Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "WebSRC · 数据集＋评测基准 · 专有名称 WebSRC · 提出网页结构阅读理解任务，发布含40万问答对及网页源码、截图和元数据的WebSRC，并评测基线。 · 预期的实质引用形式：数据复用、工作扩展",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.emnlp-main.343"
+  },
+  {
+    "time": "2026-12-17T13:21:57.378Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T11:40:33.417Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:21:57.436Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "141 条记录 → 140 条去重 → 99 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:21:57.436Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 99 篇候选分层：实质使用线索 30，索引无语境 18，综述类论文 5，仅背景线索 46",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:21:57.436Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "WebSRC · 依据：各层期望收益：实质使用线索 0.43；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.14 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 实质使用线索 7，仅背景线索 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.43；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.14",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 实质使用线索 7，仅背景线索 1",
+      "subject": "WebSRC"
+    }
+  },
+  {
+    "time": "2026-12-17T13:21:57.437Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:21:57.450Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:45.580Z",
+    "url": "https://arxiv.org/pdf/2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:21:57.455Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:35.782Z",
+    "url": "https://arxiv.org/pdf/2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:21:57.459Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:36.159Z",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:21:57.460Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:35.562Z",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:21:57.460Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:41:06.115Z",
+    "url": "https://aclanthology.org/2023.acl-long.135.pdf"
+  },
+  {
+    "time": "2026-12-17T13:21:57.462Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:40:40.390Z",
+    "url": "https://aclanthology.org/2024.emnlp-main.373.pdf"
+  },
+  {
+    "time": "2026-12-17T13:21:57.463Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:36.403Z",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-17T13:21:57.484Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:42:04.934Z",
+    "url": "https://arxiv.org/pdf/2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:21:57.515Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E25 · Unifying Vision, Text, and Layout for Universal Document Processing · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.1109/CVPR52729.2023.01845"
+  },
+  {
+    "time": "2026-12-17T13:21:57.517Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:07.039Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/CVPR52729.2023.01845"
+  },
+  {
+    "time": "2026-12-17T13:21:57.520Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:07.475Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5022885986|A5103178888|A5101457292|A5102952667|A5100749600|A5100355246|A5089195158|A5103551927|A5001987532&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:21:57.520Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E25 · Mohit Bansal · OpenAlex 档案 h 指数 100",
+    "url": "https://openalex.org/A5001987532"
+  },
+  {
+    "time": "2026-12-17T13:21:57.520Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E25 · Cha Zhang · OpenAlex 档案 h 指数 52",
+    "url": "https://openalex.org/A5103551927"
+  },
+  {
+    "time": "2026-12-17T13:21:57.521Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E25 · Mohit Bansal · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of North Carolina at Chapel Hill",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:21:57.528Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:36.403Z",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-17T13:21:57.759Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E25 · 3 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-17T13:22:26.689Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E25 · 片段明确将 WebSRC 用于问答监督预训练，以问题和文档词元为输入、答案为训练目标。引用方复用的是数据集，并未采用目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-17T13:22:26.689Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E25 · 引用方明确将 WebSRC 用于问答监督预训练，以问题和文档词元为输入、答案为训练目标；这证明了数据复用，不涉及采用原论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2212.02623"
+  },
+  {
+    "time": "2026-12-17T13:22:26.716Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E26 · Unifying Multimodal Retrieval via Document Screenshot Embedding · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2406.11251"
+  },
+  {
+    "time": "2026-12-17T13:22:26.720Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:08.316Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11251"
+  },
+  {
+    "time": "2026-12-17T13:22:26.723Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:08.736Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5021623012|A5100622894|A5103103242|A5082997975&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:22:26.723Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E26 · Jimmy Lin · OpenAlex 档案 h 指数 102",
+    "url": "https://openalex.org/A5082997975"
+  },
+  {
+    "time": "2026-12-17T13:22:26.723Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E26 · Wen-Hu Chen · OpenAlex 档案 h 指数 67",
+    "url": "https://openalex.org/A5103103242"
+  },
+  {
+    "time": "2026-12-17T13:22:26.724Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E26 · Jimmy Lin · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · University of Waterloo",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:22:26.731Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:40:40.390Z",
+    "url": "https://aclanthology.org/2024.emnlp-main.373.pdf"
+  },
+  {
+    "time": "2026-12-17T13:22:27.206Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E26 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://aclanthology.org/2024.emnlp-main.373.pdf"
+  },
+  {
+    "time": "2026-12-17T13:22:35.825Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E26 · 引用方将 WebSRC 列为已有的文档图像问答数据集之一，用于介绍相关任务；该引文未说明实际使用了其数据。",
+    "url": "https://aclanthology.org/2024.emnlp-main.373.pdf"
+  },
+  {
+    "time": "2026-12-17T13:22:35.850Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E27 · DOM-LM: Learning Generalizable Representations for HTML Documents · 收益席位：实质使用线索层预期收益 0.43；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:35.854Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:09.474Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:35.856Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:09.948Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5004318489|A5056881273|A5108063115|A5101610217&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:22:35.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:45.580Z",
+    "url": "https://arxiv.org/pdf/2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:36.012Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E27 · 2 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:54.863Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E27 · 引用方明确使用 WebSRC 的问答对训练模型，并沿用官方按网站划分的训练集和开发集，以评估模型在未见网站上的表现。目标论文提出的三个模型仅用于基线比较，未成为引用方方法的组成部分。",
+    "url": "https://arxiv.org/pdf/2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:54.863Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E27 · 引用方明确在问答实验中使用 WebSRC，沿用其按网站划分的官方训练集和开发集来评估模型在未见网站上的表现。该段证明的是数据复用，而非采用原论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2201.10608"
+  },
+  {
+    "time": "2026-12-17T13:22:54.890Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E28 · Language Is Not All You Need: Aligning Perception with Language Models · 收益席位：实质使用线索层预期收益 0.42；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:22:54.894Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:10.533Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:22:54.898Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:11.348Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5127860967|A5127853050|A5127805534|A5023837971|A5113130010|A5031963349|A5127819401|A5076387701|A5127853572|A5127831055|A5077329331|A5053028004|A5020732660|A5127859423|A5014662947&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:22:54.898Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E28 · Furu Wei · OpenAlex 档案 h 指数 132",
+    "url": "https://openalex.org/A5014662947"
+  },
+  {
+    "time": "2026-12-17T13:22:54.902Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:36.159Z",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:22:55.124Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E28 · CZC+21 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:23:07.447Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E28 · 引用方明确使用 WebSRC 比较 KOSMOS-1 与对照语言模型的表现，足以支持评测数据复用。片段还明确沿用原论文的 EM 和 F1 评测指标，但未表明使用 WebSRC 训练模型或采用原论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:23:07.447Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E28 · 引用方使用 WebSRC 数据集评测并比较 KOSMOS-1 与对照语言模型的表现；该段支持评测数据复用，不支持用 WebSRC 训练模型或采用原论文的方法。",
+    "url": "https://arxiv.org/pdf/2302.14045"
+  },
+  {
+    "time": "2026-12-17T13:23:07.481Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E29 · A Real-World WebAgent with Planning, Long Context Understanding, and Program Synthesis · 收益席位：实质使用线索层预期收益 0.41；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:07.485Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:12.002Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:07.488Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:12.469Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5048764935|A5104017904|A5034764475|A5090592819|A5055592482|A5002971435&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:23:07.488Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E29 · Yutaka Matsuo · OpenAlex 档案 h 指数 68",
+    "url": "https://openalex.org/A5090592819"
+  },
+  {
+    "time": "2026-12-17T13:23:07.492Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:35.562Z",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:07.806Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E29 · Chen 2021b · 找到 6 处正文语境",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:20.048Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E29 · 引用方明确使用 WebSRC 的开发集评测 WebAgent，支持数据复用；片段未表明采用了目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:20.048Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E29 · 引用方明确使用 WebSRC 的 HTML 问答数据测试 WebAgent；该段证据支持评测数据复用，不表明采用了目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2307.12856"
+  },
+  {
+    "time": "2026-12-17T13:23:20.082Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E30 · Multimodal Web Navigation with Instruction-Finetuned Foundation Models · 收益席位：实质使用线索层预期收益 0.40；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:20.090Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:13.209Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:20.094Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:13.630Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5064007269|A5016594236|A5057773393|A5074059447|A5002971435|A5048764935&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:23:20.094Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E30 · Yutaka Matsuo · OpenAlex 档案 h 指数 54",
+    "url": "https://openalex.org/A5074059447"
+  },
+  {
+    "time": "2026-12-17T13:23:20.098Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:40:35.782Z",
+    "url": "https://arxiv.org/pdf/2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:20.474Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E30 · Chen 2021d · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:32.681Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E30 · 引用方明确使用 WebSRC 的训练数据微调模型，并在该数据集上评估模型对 HTML 及其结构的理解能力。片段未显示引用方采用了目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:32.681Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E30 · 引用方使用 WebSRC 的问答样本测试指令微调语言模型对 HTML 及其结构的理解能力；该段证明的是评测数据复用，而非采用目标论文的方法。",
+    "url": "https://arxiv.org/pdf/2305.11854"
+  },
+  {
+    "time": "2026-12-17T13:23:32.715Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E31 · MUSTIE: Multimodal Structural Transformer for Web Information Extraction · 收益席位：实质使用线索层预期收益 0.39；索引标为高影响引用，引用意图含方法，1 处语境含评价类表述",
+    "url": "https://doi.org/10.18653/v1/2023.acl-long.135"
+  },
+  {
+    "time": "2026-12-17T13:23:32.718Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:14.350Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2023.acl-long.135"
+  },
+  {
+    "time": "2026-12-17T13:23:32.721Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:41:14.910Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101774659|A5100695181|A5040062188|A5051925942|A5051227924|A5018913504|A5049450075|A5054253075|A5043413179|A5101979289&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:23:32.721Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E31 · Fu-Li Feng · OpenAlex 档案 h 指数 73",
+    "url": "https://openalex.org/A5051925942"
+  },
+  {
+    "time": "2026-12-17T13:23:32.721Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E31 · Zenglin Xu · OpenAlex 档案 h 指数 64",
+    "url": "https://openalex.org/A5051227924"
+  },
+  {
+    "time": "2026-12-17T13:23:32.724Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:41:06.115Z",
+    "url": "https://aclanthology.org/2023.acl-long.135.pdf"
+  },
+  {
+    "time": "2026-12-17T13:23:32.907Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E31 · Chen 2021 · 找到 8 处正文语境",
+    "url": "https://aclanthology.org/2023.acl-long.135.pdf"
+  },
+  {
+    "time": "2026-12-17T13:23:48.280Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E31 · 作者明确使用 WebSRC 的 3214 个键值型网页评测自己的方法，足以支持数据复用。片段另将辅助训练中的序列标注做法并列归于目标论文和另一篇工作。",
+    "url": "https://aclanthology.org/2023.acl-long.135.pdf"
+  },
+  {
+    "time": "2026-12-17T13:23:48.280Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E31 · 引用方明确使用 WebSRC 评测自己的方法；该句证明的是评测数据复用，而非采用目标论文的模型或算法。",
+    "url": "https://aclanthology.org/2023.acl-long.135.pdf"
+  },
+  {
+    "time": "2026-12-17T13:23:48.311Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E32 · WebQuest: A Benchmark for Multimodal QA on Web Page Sequences · 收益席位：实质使用线索层预期收益 0.38；索引标为高影响引用，引用意图含方法，1 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:23:48.314Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:42:05.922Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:23:48.318Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:42:06.415Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5070178342|A5072231116|A5113306691|A5165945475|A5093895782|A5165944958|A5101933321&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:23:48.338Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:42:04.934Z",
+    "url": "https://arxiv.org/pdf/2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:23:48.576Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E32 · 6 · 找到 4 处正文语境",
+    "url": "https://arxiv.org/pdf/2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:23:56.025Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E32 · 引用方在相关工作中将 WebSRC 介绍为面向桌面界面的单屏问答数据集，并与面向移动应用界面的 ScreenQA 区分；该段未说明实际使用其数据。",
+    "url": "https://arxiv.org/pdf/2409.13711"
+  },
+  {
+    "time": "2026-12-17T13:23:56.056Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "WebSRC · 依据：第 1 轮读 8 篇：支持 6，过滤 2，未知 0；实质使用线索 0.59（已读 7，命中 6）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.11（已读 1，命中 0） → 决定：已取得 6 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.emnlp-main.343/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 6，过滤 2，未知 0；实质使用线索 0.59（已读 7，命中 6）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.11（已读 1，命中 0）",
+      "choice": "已取得 6 条正向证据，达到每篇 3 条的目标，把预算留给证据不足的代表作",
+      "subject": "WebSRC"
+    }
+  },
+  {
+    "time": "2026-12-17T13:24:00.957Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "META-GUI · 方法或模型＋数据集 · 专有名称 GUI-TOD、META-GUI · 提出直接操作移动应用界面的任务型对话架构及动作预测与回复模型，并发布META-GUI数据集。 · 预期的实质引用形式：方法采用、工作扩展、数据复用",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2022.emnlp-main.449"
+  },
+  {
+    "time": "2026-12-17T13:24:01.301Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.semanticscholar.org · HTTP 404",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:24:01.305Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T12:07:07.726Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:24:01.305Z",
+    "stage": "引文",
+    "action": "换用其他编号",
+    "detail": "Semantic Scholar 不识别该 DOI，改用 ACL 编号查到记录。",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:24:01.353Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "109 条记录 → 109 条去重 → 81 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:24:01.353Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 81 篇候选分层：实质使用线索 19，索引无语境 8，综述类论文 5，仅背景线索 49",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:24:01.354Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "META-GUI · 依据：各层期望收益：实质使用线索 0.53；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.13 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 仅背景线索 2，实质使用线索 6",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.53；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.13",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 仅背景线索 2，实质使用线索 6",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:24:01.354Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:24:01.361Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.389Z",
+    "url": "https://arxiv.org/pdf/2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:01.361Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:09.799Z",
+    "url": "https://arxiv.org/pdf/2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:01.368Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:13.279Z",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:01.371Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.757Z",
+    "url": "https://arxiv.org/pdf/2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:01.373Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.454Z",
+    "url": "https://arxiv.org/pdf/2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:01.373Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:11.109Z",
+    "url": "https://arxiv.org/pdf/2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:01.412Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E33 · GPT-4V in Wonderland: Large Multimodal Models for Zero-Shot Smartphone GUI Navigation · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:01.416Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:14.451Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:01.419Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:15.123Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5103026466|A5050209478|A5023400154|A5100657555|A5100358523|A5100632859|A5040199499|A5047233371|A5101728117|A5100436501&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:01.419Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E33 · Zi-Cheng Liu · OpenAlex 档案 h 指数 79",
+    "url": "https://openalex.org/A5101728117"
+  },
+  {
+    "time": "2026-12-17T13:24:01.419Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E33 · Li-Juan Wang · OpenAlex 档案 h 指数 68",
+    "url": "https://openalex.org/A5100436501"
+  },
+  {
+    "time": "2026-12-17T13:24:01.419Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E33 · Jian-Feng Gao · OpenAlex 档案 h 指数 67",
+    "url": "https://openalex.org/A5047233371"
+  },
+  {
+    "time": "2026-12-17T13:24:01.420Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E33 · Jianfeng Gao · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Microsoft (United States)",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:24:01.429Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.757Z",
+    "url": "https://arxiv.org/pdf/2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:01.686Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E33 · Sun 2022 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:06.676Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E33 · 引用方将目标论文与另一项工作并列，用于介绍处理 GUI 多模态输入的一类方法；该句未说明引用方采用了目标论文的模型或数据。",
+    "url": "https://arxiv.org/pdf/2311.07562"
+  },
+  {
+    "time": "2026-12-17T13:24:06.709Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E34 · GUICourse: From General Vision Language Models to Versatile GUI Agents · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:06.715Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:17.087Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:06.718Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:19.492Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5069521178|A5100862506|A5102690981|A5102894085|A5101493569|A5111897983|A5109704013|A5100361857|A5111245845|A5100337338|A5102977429|A5100320722|A5046448314&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:06.719Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E34 · Mao-Song Sun · OpenAlex 档案 h 指数 122",
+    "url": "https://openalex.org/A5046448314"
+  },
+  {
+    "time": "2026-12-17T13:24:06.719Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E34 · Jun Liu · OpenAlex 档案 h 指数 69",
+    "url": "https://openalex.org/A5100361857"
+  },
+  {
+    "time": "2026-12-17T13:24:06.719Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E34 · Zhiyuan Liu · OpenAlex 档案 h 指数 61",
+    "url": "https://openalex.org/A5100320722"
+  },
+  {
+    "time": "2026-12-17T13:24:06.719Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E34 · Maosong Sun · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Tsinghua University",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:24:06.727Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.454Z",
+    "url": "https://arxiv.org/pdf/2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:07.149Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E34 · Sun 2022a · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:12.264Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E34 · 引用方将目标数据集与其他数据集并列，用来说明现有数据集往往局限于较窄的领域或场景；这是对一组数据集的局限讨论，并非对目标的单独评测。",
+    "url": "https://arxiv.org/pdf/2406.11317"
+  },
+  {
+    "time": "2026-12-17T13:24:12.292Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E35 · LlamaTouch: A Faithful and Scalable Testbed for Mobile UI Task Automation · 收益席位：实质使用线索层预期收益 0.53；索引标为高影响引用，引用意图含方法，2 处语境含评价类表述",
+    "url": "https://doi.org/10.1145/3654777.3676382"
+  },
+  {
+    "time": "2026-12-17T13:24:12.297Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:20.731Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3654777.3676382"
+  },
+  {
+    "time": "2026-12-17T13:24:12.299Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:21.404Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5047883479|A5042671591|A5084563214|A5111357593|A5100590599|A5100628298|A5089690212&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:12.305Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:13.279Z",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:12.507Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E35 · 26 · 找到 7 处正文语境",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:17.882Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E35 · 引用方将目标与其他工作并列，用于介绍逐步动作匹配的评测惯例，并明确其采用的匹配算法来自 AITW；该段未说明实际使用目标的数据或模型。",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:17.915Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E36 · LlamaTouch: A Faithful and Scalable Testbed for Mobile UI Automation Task Evaluation · 收益席位：实质使用线索层预期收益 0.52；索引标为高影响引用，引用意图含方法，2 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:17.919Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:22.271Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:17.920Z",
+    "stage": "身份",
+    "action": "机构补查失败",
+    "detail": "E36 · 10.48550/arXiv.2404.16054 · 题名与 DOI 元数据不一致",
+    "url": "https://doi.org/10.48550/arXiv.2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:17.926Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:13.279Z",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:18.168Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E36 · 26 · 找到 7 处正文语境",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:24.064Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E36 · 引用方将目标论文与其他工作并列引用，指出仅凭数据集中的确定性手机状态评估移动智能体，无法揭示其真实能力。这是对一类评估方式的共同讨论，并非对目标论文的单独评价。",
+    "url": "https://arxiv.org/pdf/2404.16054"
+  },
+  {
+    "time": "2026-12-17T13:24:24.095Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E37 · Enhancing Mobile\"How-to\"Queries with Automated Search Results Verification and Reranking · 收益席位：实质使用线索层预期收益 0.51；索引标为高影响引用，引用意图含方法，1 处语境含评价类表述",
+    "url": "https://doi.org/10.48550/arXiv.2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:24.100Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:23.139Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:24.103Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:23.792Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5100456735|A5087600774|A5100388333&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:24.105Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:10.389Z",
+    "url": "https://arxiv.org/pdf/2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:24.309Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E37 · 53 · 找到 7 处正文语境",
+    "url": "https://arxiv.org/pdf/2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:35.580Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E37 · 片段明确说明，引用方使用 META-GUI 数据集生成合成样本，用于预训练成对排序模型，但未表明采用了目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:35.580Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E37 · 引用方以原始 META-GUI 数据集为基础构造合成数据，用于预训练成对排序模型；这段证据支持数据复用，不表明采用了原论文的模型。",
+    "url": "https://arxiv.org/pdf/2404.08860"
+  },
+  {
+    "time": "2026-12-17T13:24:35.613Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E38 · Mind2Web: Towards a Generalist Agent for the Web · 收益席位：实质使用线索层预期收益 0.50；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:35.617Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:24.684Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:35.620Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:25.322Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5013635110|A5127836333|A5101882088|A5127777309|A5113231877|A5127799571|A5075435632&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:35.620Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E38 · Yu Su · OpenAlex 档案 h 指数 58",
+    "url": "https://openalex.org/A5075435632"
+  },
+  {
+    "time": "2026-12-17T13:24:35.628Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:11.109Z",
+    "url": "https://arxiv.org/pdf/2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:35.999Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E38 · 35 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:43.725Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E38 · 引用方沿用包括目标论文在内的多项工作所用的离线评估设置，并指出未缓存的动作会导致任务立即失败。该段未说明采用目标论文的模型或算法，也未说明复用其数据。",
+    "url": "https://arxiv.org/pdf/2306.06070"
+  },
+  {
+    "time": "2026-12-17T13:24:43.757Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E39 · AutoDroid: LLM-powered Task Automation in Android · 收益席位：实质使用线索层预期收益 0.49；索引标为高影响引用，引用意图含方法，正文引用 8 处",
+    "url": "https://doi.org/10.1145/3636534.3649379"
+  },
+  {
+    "time": "2026-12-17T13:24:43.760Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:26.470Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3636534.3649379"
+  },
+  {
+    "time": "2026-12-17T13:24:43.763Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:27.135Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5012209822|A5100628298|A5101888173|A5102824255|A5082600784|A5007240808|A5101989690|A5101877973|A5107228559|A5102880548&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:43.763Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E39 · Yun-Hao Liu · OpenAlex 档案 h 指数 91",
+    "url": "https://openalex.org/A5101877973"
+  },
+  {
+    "time": "2026-12-17T13:24:43.763Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E39 · Yunxin Liu · OpenAlex 档案 h 指数 53",
+    "url": "https://openalex.org/A5102880548"
+  },
+  {
+    "time": "2026-12-17T13:24:43.766Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:09.799Z",
+    "url": "https://arxiv.org/pdf/2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:44.020Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E39 · 35 · 找到 7 处正文语境",
+    "url": "https://arxiv.org/pdf/2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.000Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E39 · 引用方明确将 META-GUI 智能体作为对比基线，并用 MoTiF 数据集训练该基线；这段证据不支持将其归为自身方法采用或目标数据复用。",
+    "url": "https://arxiv.org/pdf/2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.041Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E40 · Empowering LLM to use Smartphone for Intelligent Task Automation · 收益席位：实质使用线索层预期收益 0.48；索引标为高影响引用，引用意图含方法，正文引用 5 处",
+    "url": "https://doi.org/10.48550/arXiv.2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.045Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:36.613Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.045Z",
+    "stage": "身份",
+    "action": "机构补查失败",
+    "detail": "E40 · 10.48550/arXiv.2308.15272 · 题名与 DOI 元数据不一致",
+    "url": "https://doi.org/10.48550/arXiv.2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.056Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:09.799Z",
+    "url": "https://arxiv.org/pdf/2308.15272"
+  },
+  {
+    "time": "2026-12-17T13:24:49.341Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E40 · 依据：版本获取或解析失败 · PDF 首页题名与索引不符 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://doi.org/10.48550/arXiv.2308.15272",
+    "decision": {
+      "trigger": "版本获取或解析失败 · PDF 首页题名与索引不符",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E40"
+    }
+  },
+  {
+    "time": "2026-12-17T13:24:49.375Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "META-GUI · 依据：第 1 轮读 8 篇：支持 1，过滤 6，未知 1；实质使用线索 0.45（已读 6，命中 1）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0） → 决定：正向证据 1 条，未达每篇 3 条的目标；最高预期收益 0.45，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 1，过滤 6，未知 1；实质使用线索 0.45（已读 6，命中 1）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0）",
+      "choice": "正向证据 1 条，未达每篇 3 条的目标；最高预期收益 0.45，继续补查",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:24:49.375Z",
+    "stage": "阅读",
+    "action": "追加补查",
+    "detail": "META-GUI · 依据：上一轮后各层期望收益：实质使用线索 0.45（已读 6，命中 1）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0） → 决定：第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "上一轮后各层期望收益：实质使用线索 0.45（已读 6，命中 1）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0）",
+      "choice": "第 2 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:24:49.375Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "4 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:24:49.384Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:32.642Z",
+    "url": "https://arxiv.org/pdf/2410.17236"
+  },
+  {
+    "time": "2026-12-17T13:24:49.389Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:34.725Z",
+    "url": "https://arxiv.org/pdf/2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:24:49.389Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:47.345Z",
+    "url": "https://arxiv.org/pdf/2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:24:49.400Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:32.876Z",
+    "url": "https://arxiv.org/pdf/2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:24:49.439Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E41 · OS-Kairos: Adaptive Interaction for MLLM-Powered GUI Agents · 收益席位：实质使用线索层预期收益 0.45；索引标为高影响引用，正文引用 6 处，语境点名 META-GUI",
+    "url": "https://doi.org/10.48550/arXiv.2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:24:49.443Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:37.560Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:24:49.446Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:38.225Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5009313267|A5101486931|A5100585973|A5049841140|A5070962435|A5085695760&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:24:49.464Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:32.876Z",
+    "url": "https://arxiv.org/pdf/2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:24:49.890Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E41 · Sun 2022 · 找到 8 处正文语境",
+    "url": "https://arxiv.org/pdf/2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:25:01.078Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E41 · 实验设置明确说明引用方使用 Meta-GUI 基准评测 OS-Kairos，支持数据复用，但未表明采用了目标论文的模型或算法。“Established”描述的是基准的使用地位，不构成明确褒评。",
+    "url": "https://arxiv.org/pdf/2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:25:01.078Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E41 · 实验设置明确说明引用方使用 Meta-GUI 基准评测 OS-Kairos，支持数据复用，但不表明采用了目标论文的模型或算法。",
+    "url": "https://arxiv.org/pdf/2503.16465"
+  },
+  {
+    "time": "2026-12-17T13:25:01.116Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E42 · Large Language Models Empowered Personalized Web Agents · 收益席位：实质使用线索层预期收益 0.44；索引标为高影响引用，正文引用 3 处，语境点名 META-GUI",
+    "url": "https://doi.org/10.1145/3696410.3714842"
+  },
+  {
+    "time": "2026-12-17T13:25:01.119Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:40.122Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3696410.3714842"
+  },
+  {
+    "time": "2026-12-17T13:25:01.121Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:40.826Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5043285342|A5101599249|A5100368524|A5029052244|A5103000631|A5100408983|A5089404640&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:01.122Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E42 · Tat-Seng Chua · OpenAlex 档案 h 指数 146",
+    "url": "https://openalex.org/A5089404640"
+  },
+  {
+    "time": "2026-12-17T13:25:01.122Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E42 · Wen-Jie Li · OpenAlex 档案 h 指数 59",
+    "url": "https://openalex.org/A5100408983"
+  },
+  {
+    "time": "2026-12-17T13:25:01.125Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:32.642Z",
+    "url": "https://arxiv.org/pdf/2410.17236"
+  },
+  {
+    "time": "2026-12-17T13:25:01.359Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E42 · 46 · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2410.17236"
+  },
+  {
+    "time": "2026-12-17T13:25:06.261Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E42 · 引用方在相关工作中介绍该数据集的用途：根据用户的对话指令自动执行移动应用操作。该段只说明数据集的研究定位，未陈述引用方实际使用了它。",
+    "url": "https://arxiv.org/pdf/2410.17236"
+  },
+  {
+    "time": "2026-12-17T13:25:06.299Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E43 · You Only Look at Screens: Multimodal Chain-of-Action Agents · 收益席位：实质使用线索层预期收益 0.43；索引标为高影响引用，正文引用 4 处",
+    "url": "https://doi.org/10.48550/arXiv.2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:25:06.304Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:41.755Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:25:06.308Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:43.224Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5070962435|A5049841140&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:06.314Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:34.725Z",
+    "url": "https://arxiv.org/pdf/2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:25:06.560Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E43 · Sun 2022 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:25:12.100Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E43 · 引用方将目标论文与另一项研究并列，指出这些多模态方法仍依赖细粒度环境解析；这是对并列工作的共同局限描述，并非采用其方法的证据。",
+    "url": "https://arxiv.org/pdf/2309.11436"
+  },
+  {
+    "time": "2026-12-17T13:25:12.136Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E44 · AndroidLab: Training and Systematic Benchmarking of Android Autonomous Agents · 收益席位：实质使用线索层预期收益 0.43；引用意图含方法，语境点名 META-GUI",
+    "url": "https://doi.org/10.48550/arXiv.2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:25:12.141Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:48.878Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:25:12.143Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:49.605Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5101858368|A5115596171|A5108982778|A5101544439|A5047108686|A5016537530|A5104152821|A5115594535|A5044791875|A5052284218&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:12.143Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E44 · Jie Tang · OpenAlex 档案 h 指数 103",
+    "url": "https://openalex.org/A5044791875"
+  },
+  {
+    "time": "2026-12-17T13:25:12.143Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E44 · Yu-Xiao Dong · OpenAlex 档案 h 指数 74",
+    "url": "https://openalex.org/A5052284218"
+  },
+  {
+    "time": "2026-12-17T13:25:12.152Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:47.345Z",
+    "url": "https://arxiv.org/pdf/2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:25:12.429Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E44 · Sun 2022 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:25:23.659Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E44 · 引用方将目标与其他早期基准并列，指出这类基准常依赖静态环境，智能体根据截图预测动作而不进行实际交互；这是对一组基准的局限讨论，并非针对目标的单独评价。",
+    "url": "https://arxiv.org/pdf/2410.24024"
+  },
+  {
+    "time": "2026-12-17T13:25:23.697Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "META-GUI · 依据：第 2 轮读 4 篇：支持 1，过滤 3，未知 0；实质使用线索 0.42（已读 10，命中 2）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0） → 决定：正向证据 2 条，未达每篇 3 条的目标；最高预期收益 0.42，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 2 轮读 4 篇：支持 1，过滤 3，未知 0；实质使用线索 0.42（已读 10，命中 2）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0）",
+      "choice": "正向证据 2 条，未达每篇 3 条的目标；最高预期收益 0.42，继续补查",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:25:23.697Z",
+    "stage": "阅读",
+    "action": "追加补查",
+    "detail": "META-GUI · 依据：上一轮后各层期望收益：实质使用线索 0.42（已读 10，命中 2）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0） → 决定：第 3 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "上一轮后各层期望收益：实质使用线索 0.42（已读 10，命中 2）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0）",
+      "choice": "第 3 轮再读 4 篇：声望席位 0，收益席位 4；按层为 实质使用线索 4",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:25:23.697Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "4 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:25:23.711Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:46.003Z",
+    "url": "https://arxiv.org/pdf/2312.11190"
+  },
+  {
+    "time": "2026-12-17T13:25:23.711Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:45.861Z",
+    "url": "https://arxiv.org/pdf/2512.10371"
+  },
+  {
+    "time": "2026-12-17T13:25:23.711Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:45.883Z",
+    "url": "https://arxiv.org/pdf/2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:23.714Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:52:24.111Z",
+    "url": "https://arxiv.org/pdf/2312.03003"
+  },
+  {
+    "time": "2026-12-17T13:25:23.754Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E45 · WebVLN: Vision-and-Language Navigation on Websites · 收益席位：实质使用线索层预期收益 0.42；引用意图含方法，语境点名 META-GUI",
+    "url": "https://doi.org/10.48550/arXiv.2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:23.758Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:50.631Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:23.764Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:51.473Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5100340184|A5093598375|A5057733392|A5045879629|A5036805602|A5101885192&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:23.769Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:45.883Z",
+    "url": "https://arxiv.org/pdf/2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:23.965Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E45 · Sun 2022 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:34.297Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E45 · 依据：首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。 → 决定：把每处引用语境从约 460 字符扩到约 1400 字符后再判读一次，仍不足则停止",
+    "url": "https://arxiv.org/pdf/2312.15820",
+    "decision": {
+      "trigger": "首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+      "choice": "把每处引用语境从约 460 字符扩到约 1400 字符后再判读一次，仍不足则停止",
+      "subject": "E45"
+    }
+  },
+  {
+    "time": "2026-12-17T13:25:44.182Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E45 · 引用方将 META-GUI 列为相关移动应用数据集，用于比较数据集特征；该段未说明将其用于训练、测试或样本构造。",
+    "url": "https://arxiv.org/pdf/2312.15820"
+  },
+  {
+    "time": "2026-12-17T13:25:44.221Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E46 · AgentProg: Empowering Long-Horizon GUI Agents with Program-guided Context Management · 收益席位：实质使用线索层预期收益 0.41；索引标为高影响引用",
+    "url": "https://doi.org/10.1145/3745756.3809245"
+  },
+  {
+    "time": "2026-12-17T13:25:44.226Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:53.565Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3745756.3809245"
+  },
+  {
+    "time": "2026-12-17T13:25:44.229Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:54.914Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5137641203|A5045918129|A5100342255|A5032227942|A5102824255|A5101888172|A5027782298|A5100628298&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:44.233Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:45.861Z",
+    "url": "https://arxiv.org/pdf/2512.10371"
+  },
+  {
+    "time": "2026-12-17T13:25:44.607Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E46 · 36 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2512.10371"
+  },
+  {
+    "time": "2026-12-17T13:25:49.664Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E46 · 引用方将目标论文与其他工作并列，用于说明按自然语言指令操作移动设备是人工智能研究的长期目标；该段未将具体方法或数据用途归于目标论文。",
+    "url": "https://arxiv.org/pdf/2512.10371"
+  },
+  {
+    "time": "2026-12-17T13:25:49.697Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E47 · VisionTasker: Mobile Task Automation Using Vision Based UI Understanding and LLM Task Planning · 收益席位：实质使用线索层预期收益 0.40；引用意图含方法，正文引用 3 处",
+    "url": "https://doi.org/10.1145/3654777.3676386"
+  },
+  {
+    "time": "2026-12-17T13:25:49.701Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:56.398Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1145/3654777.3676386"
+  },
+  {
+    "time": "2026-12-17T13:25:49.704Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:07:57.344Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5019408798|A5074559140|A5109026141|A5103226165&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:25:49.708Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:07:46.003Z",
+    "url": "https://arxiv.org/pdf/2312.11190"
+  },
+  {
+    "time": "2026-12-17T13:25:50.043Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E47 · 46 · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2312.11190"
+  },
+  {
+    "time": "2026-12-17T13:25:54.586Z",
+    "stage": "判读",
+    "action": "扩读上下文",
+    "detail": "E47 · 依据：首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。 → 决定：把每处引用语境从约 460 字符扩到约 1400 字符后再判读一次，仍不足则停止",
+    "url": "https://arxiv.org/pdf/2312.11190",
+    "decision": {
+      "trigger": "首轮材料不足，补读相邻段落。明确的背景介绍应判为过滤。",
+      "choice": "把每处引用语境从约 460 字符扩到约 1400 字符后再判读一次，仍不足则停止",
+      "subject": "E47"
+    }
+  },
+  {
+    "time": "2026-12-17T13:26:23.937Z",
+    "stage": "判读",
+    "action": "复审维持",
+    "detail": "E47 · 片段明确指出，单步动作预测的测试样本包含来自 META 的 95 项任务，证实引用方复用了目标数据集，但未采用目标模型。",
+    "url": "https://arxiv.org/pdf/2312.11190"
+  },
+  {
+    "time": "2026-12-17T13:26:23.937Z",
+    "stage": "判读",
+    "action": "纳入证据",
+    "detail": "E47 · 引用方从包括 META 在内的数据集中抽样，用于评测给定当前任务和界面时的下一步动作预测；这属于数据复用，不代表采用了目标论文的模型。",
+    "url": "https://arxiv.org/pdf/2312.11190"
+  },
+  {
+    "time": "2026-12-17T13:26:23.982Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E48 · Explore, Select, Derive, and Recall: Augmenting LLM with Human-like Memory for Mobile Task Automation · 收益席位：实质使用线索层预期收益 0.40；1 处语境含评价类表述，语境点名 META-GUI",
+    "url": "https://doi.org/10.48550/arXiv.2312.03003"
+  },
+  {
+    "time": "2026-12-17T13:26:23.986Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:53:15.359Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2312.03003"
+  },
+  {
+    "time": "2026-12-17T13:26:23.986Z",
+    "stage": "身份",
+    "action": "机构补查失败",
+    "detail": "E48 · 10.48550/arXiv.2312.03003 · 题名与 DOI 元数据不一致",
+    "url": "https://doi.org/10.48550/arXiv.2312.03003"
+  },
+  {
+    "time": "2026-12-17T13:26:23.990Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:52:24.111Z",
+    "url": "https://arxiv.org/pdf/2312.03003"
+  },
+  {
+    "time": "2026-12-17T13:26:24.184Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E48 · 依据：版本获取或解析失败 · PDF 首页题名与索引不符 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://doi.org/10.48550/arXiv.2312.03003",
+    "decision": {
+      "trigger": "版本获取或解析失败 · PDF 首页题名与索引不符",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E48"
+    }
+  },
+  {
+    "time": "2026-12-17T13:26:24.218Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "META-GUI · 依据：第 3 轮读 4 篇：支持 1，过滤 2，未知 1；实质使用线索 0.41（已读 14，命中 3）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0） → 决定：补查名额已用完",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2022.emnlp-main.449/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 3 轮读 4 篇：支持 1，过滤 2，未知 1；实质使用线索 0.41（已读 14，命中 3）；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.08（已读 2，命中 0）",
+      "choice": "补查名额已用完",
+      "subject": "META-GUI"
+    }
+  },
+  {
+    "time": "2026-12-17T13:26:27.553Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "ShadowGNN · 方法或模型 · 专有名称 ShadowGNN · 提出ShadowGNN，通过图投影学习去词汇化表示，关联问题与数据库模式并生成SQL。 · 预期的实质引用形式：方法采用、工作扩展、正面评价",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.naacl-main.441"
+  },
+  {
+    "time": "2026-12-17T13:26:27.829Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.semanticscholar.org · HTTP 404",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:26:27.835Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T12:07:59.321Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:26:27.835Z",
+    "stage": "引文",
+    "action": "换用其他编号",
+    "detail": "Semantic Scholar 不识别该 DOI，改用 ACL 编号查到记录。",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:26:27.852Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "70 条记录 → 69 条去重 → 32 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:26:27.853Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 32 篇候选分层：实质使用线索 6，索引无语境 4，综述类论文 6，仅背景线索 16",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:26:27.853Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "ShadowGNN · 依据：各层期望收益：实质使用线索 0.45；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.10 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，仅背景线索 1，实质使用线索 5，索引无语境 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.45；结果对比线索 0.33；索引无语境 0.29；综述类论文 0.14；仅背景线索 0.10",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，仅背景线索 1，实质使用线索 5，索引无语境 1",
+      "subject": "ShadowGNN"
+    }
+  },
+  {
+    "time": "2026-12-17T13:26:27.853Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:26:27.859Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:00.843Z",
+    "url": "https://arxiv.org/pdf/2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:27.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.765Z",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:27.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:54.050Z",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:27.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:55.547Z",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:27.861Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:32.169Z",
+    "url": "https://arxiv.org/pdf/2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:26:27.861Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:00.588Z",
+    "url": "https://arxiv.org/pdf/2312.12414"
+  },
+  {
+    "time": "2026-12-17T13:26:27.862Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:01.218Z",
+    "url": "https://arxiv.org/pdf/2304.13301"
+  },
+  {
+    "time": "2026-12-17T13:26:27.863Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:01.489Z",
+    "url": "https://arxiv.org/pdf/2412.07214"
+  },
+  {
+    "time": "2026-12-17T13:26:27.901Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E49 · Recent Advances in Text-to-SQL: A Survey of What We Have and What We Expect · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2208.10099"
+  },
+  {
+    "time": "2026-12-17T13:26:27.904Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:00.832Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2208.10099"
+  },
+  {
+    "time": "2026-12-17T13:26:27.907Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:01.638Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5007774447|A5100777438|A5100333729&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:26:27.907Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E49 · Yue Zhang · OpenAlex 档案 h 指数 98",
+    "url": "https://openalex.org/A5100333729"
+  },
+  {
+    "time": "2026-12-17T13:26:27.907Z",
+    "stage": "身份",
+    "action": "交叉核实",
+    "detail": "E49 · Yue Zhang · ACL 名录全名与 OpenAlex 同一署名的机构吻合 · Westlake University",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:26:27.910Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:54.050Z",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:28.149Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E49 · Chen 2021b · 找到 1 处正文语境",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:34.543Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E49 · 综述介绍了目标方法如何用抽象模式获取去词汇化表示；改善未见领域的泛化是其设计目的，并非综述作者采用该方法或证实其效果。",
+    "url": "https://aclanthology.org/2022.coling-1.190.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:34.576Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E50 · Evaluating NL2SQL via SQL2NL · 声望席位：署名命中学术名录线索",
+    "url": "https://doi.org/10.48550/arXiv.2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:34.578Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:03.394Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:34.581Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:03.914Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5134261039|A5120308532|A5023802054&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:26:34.581Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E50 · Dan Roth · OpenAlex 档案 h 指数 103",
+    "url": "https://openalex.org/A5023802054"
+  },
+  {
+    "time": "2026-12-17T13:26:34.581Z",
+    "stage": "身份",
+    "action": "保留同名线索",
+    "detail": "E50 · Dan Roth · 仅有全名匹配，缺少一致的作者级机构证据。",
+    "url": "https://www.aclweb.org/aclwiki/ACL_Fellows"
+  },
+  {
+    "time": "2026-12-17T13:26:34.584Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:52.765Z",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:34.798Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E50 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:44.623Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E50 · 引用方将目标论文与其他研究并列引用，以说明模式链接对 NL2SQL 性能的重要性；这不是对目标方法的单独评价，也未表明采用了该方法。",
+    "url": "https://arxiv.org/pdf/2509.04657"
+  },
+  {
+    "time": "2026-12-17T13:26:44.662Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E51 · S^2SQL: Injecting Syntax to Question-Schema Interaction Graph Encoder for Text-to-SQL Parsers · 收益席位：实质使用线索层预期收益 0.45；索引标为高影响引用，4 处语境含评价类表述，正文引用 10 处",
+    "url": "https://doi.org/10.48550/arXiv.2203.06958"
+  },
+  {
+    "time": "2026-12-17T13:26:44.665Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:16.521Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2203.06958"
+  },
+  {
+    "time": "2026-12-17T13:26:44.667Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:17.703Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5080628250|A5081395885|A5070489126|A5039912250&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:26:44.673Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T11:38:55.547Z",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:44.805Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E51 · Chen 2021 · 找到 4 处正文语境",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:52.128Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E51 · 引用方在相关工作中介绍 ShadowGNN 利用注意力机制抽象问题与数据库模式的表示；该句描述的是原作者的方法，并未表明引用方采用或改进了它。",
+    "url": "https://aclanthology.org/2022.findings-acl.99.pdf"
+  },
+  {
+    "time": "2026-12-17T13:26:52.160Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E52 · How to Prompt LLMs for Text-to-SQL: A Study in Zero-shot, Single-domain, and Cross-domain Settings · 收益席位：实质使用线索层预期收益 0.44；引用意图含方法，1 处语境含使用类表述，正文引用 3 处",
+    "url": "https://doi.org/10.48550/arXiv.2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:52.163Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:03.149Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:52.165Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:04.250Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5015849999&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:26:52.168Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:00.843Z",
+    "url": "https://arxiv.org/pdf/2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:52.337Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E52 · Chen 2021b · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:58.389Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E52 · 引用方将目标论文与另一项工作并列，介绍用图神经网络表示数据库表间关系的既有做法；该段未表明引用方自身采用了目标方法。",
+    "url": "https://arxiv.org/pdf/2305.11853"
+  },
+  {
+    "time": "2026-12-17T13:26:58.421Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E53 · Graphix-T5: Mixing Pre-Trained Transformers with Graph-Aware Layers for Text-to-SQL Parsing · 收益席位：实质使用线索层预期收益 0.44；引用意图含方法",
+    "url": "https://doi.org/10.48550/arXiv.2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:26:58.424Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:41.102Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:26:58.427Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:41.573Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5080628250|A5005847882|A5039912250|A5055857919|A5101502700|A5101488344|A5108833187|A5101718341|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:26:58.427Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E53 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:26:58.427Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E53 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:26:58.427Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E53 · Reynold Cheng · OpenAlex 档案 h 指数 54",
+    "url": "https://openalex.org/A5005847882"
+  },
+  {
+    "time": "2026-12-17T13:26:58.429Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:32.169Z",
+    "url": "https://arxiv.org/pdf/2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:26:58.657Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E53 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:27:04.644Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E53 · 引用方在相关工作中将目标论文与另一项工作并列，介绍它们如何构建数据库模式图并增强输入表示；该段未表明引用方采用或扩展了目标方法。",
+    "url": "https://arxiv.org/pdf/2301.07507"
+  },
+  {
+    "time": "2026-12-17T13:27:04.688Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E54 · Prompting GPT-3.5 for Text-to-SQL with De-semanticization and Skeleton Retrieval · 收益席位：实质使用线索层预期收益 0.43；引用意图含方法",
+    "url": "https://doi.org/10.1007/978-981-99-7022-3_23"
+  },
+  {
+    "time": "2026-12-17T13:27:04.690Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:05.524Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1007/978-981-99-7022-3_23"
+  },
+  {
+    "time": "2026-12-17T13:27:04.693Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:06.181Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5041248383|A5062005460|A5102152035|A5002937390|A5101165780|A5100725383|A5100428026&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:04.696Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:01.218Z",
+    "url": "https://arxiv.org/pdf/2304.13301"
+  },
+  {
+    "time": "2026-12-17T13:27:04.783Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E54 · 22 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2304.13301"
+  },
+  {
+    "time": "2026-12-17T13:27:09.458Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E54 · 该句将目标论文与另一篇工作并列引用，用于回顾图编码器增强输入表示的研究进展；未说明本文采用了目标方法，也未对其作单独评价。",
+    "url": "https://arxiv.org/pdf/2304.13301"
+  },
+  {
+    "time": "2026-12-17T13:27:09.492Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E55 · Translating Natural Language Queries to SQL Using the T5 Model · 收益席位：实质使用线索层预期收益 0.42；引用意图含方法",
+    "url": "https://doi.org/10.1109/SysCon61195.2024.10553509"
+  },
+  {
+    "time": "2026-12-17T13:27:09.495Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:07.209Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1109/SysCon61195.2024.10553509"
+  },
+  {
+    "time": "2026-12-17T13:27:09.497Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:07.886Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5103139210|A5100389578|A5018889144|A5093551727|A5039595665|A5111098006|A5032078853|A5057415804&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:09.499Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:00.588Z",
+    "url": "https://arxiv.org/pdf/2312.12414"
+  },
+  {
+    "time": "2026-12-17T13:27:09.577Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E55 · 16 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2312.12414"
+  },
+  {
+    "time": "2026-12-17T13:27:15.308Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E55 · 该句在相关方法的列举中介绍了[16]的模型如何在预测阶段使用两个双向GRU和注意力机制，并未描述引用方自身的方法。",
+    "url": "https://arxiv.org/pdf/2312.12414"
+  },
+  {
+    "time": "2026-12-17T13:27:15.345Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E56 · Towards Automated Cross-domain Exploratory Data Analysis through Large Language Models · 收益席位：索引无语境层预期收益 0.29；索引未提供引用语境",
+    "url": "https://doi.org/10.14778/3750601.3750629"
+  },
+  {
+    "time": "2026-12-17T13:27:15.349Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:08.694Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.14778/3750601.3750629"
+  },
+  {
+    "time": "2026-12-17T13:27:15.353Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:09.421Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5114195823|A5105309751|A5100618606|A5113300589|A5101925526|A5101440049|A5111513994|A5100382568|A5075253960|A5111390662|A5101882846|A5100764958|A5100453156&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:15.353Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E56 · Bing Wang · OpenAlex 档案 h 指数 69",
+    "url": "https://openalex.org/A5100382568"
+  },
+  {
+    "time": "2026-12-17T13:27:15.353Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E56 · Qi Liu · OpenAlex 档案 h 指数 52",
+    "url": "https://openalex.org/A5100453156"
+  },
+  {
+    "time": "2026-12-17T13:27:15.356Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:01.489Z",
+    "url": "https://arxiv.org/pdf/2412.07214"
+  },
+  {
+    "time": "2026-12-17T13:27:15.795Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E56 · 22 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2412.07214"
+  },
+  {
+    "time": "2026-12-17T13:27:21.803Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E56 · 引用方将目标论文与其他研究并列，用于介绍从自然语言到 SQL 的神经网络方法；该句未单独说明目标论文的贡献，也未表明引用方采用了其方法。",
+    "url": "https://arxiv.org/pdf/2412.07214"
+  },
+  {
+    "time": "2026-12-17T13:27:21.850Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "ShadowGNN · 依据：第 1 轮读 8 篇：支持 0，过滤 8，未知 0；实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 1，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0） → 决定：正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.37，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 0，过滤 8，未知 0；实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 1，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0）",
+      "choice": "正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.37，继续补查",
+      "subject": "ShadowGNN"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:21.850Z",
+    "stage": "阅读",
+    "action": "追加补查",
+    "detail": "ShadowGNN · 依据：上一轮后各层期望收益：实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 1，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0） → 决定：第 2 轮再读 1 篇：声望席位 0，收益席位 1；按层为 索引无语境 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "上一轮后各层期望收益：实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 1，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0）",
+      "choice": "第 2 轮再读 1 篇：声望席位 0，收益席位 1；按层为 索引无语境 1",
+      "subject": "ShadowGNN"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:21.850Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "1 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:27:21.854Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:11.322Z",
+    "url": "https://arxiv.org/pdf/2111.09486"
+  },
+  {
+    "time": "2026-12-17T13:27:21.893Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E57 · Schema dependency-enhanced curriculum pre-training for table semantic parsing · 收益席位：索引无语境层预期收益 0.22；索引未提供引用语境",
+    "url": "https://doi.org/10.1016/j.knosys.2023.110264"
+  },
+  {
+    "time": "2026-12-17T13:27:21.896Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:13.535Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.1016/j.knosys.2023.110264"
+  },
+  {
+    "time": "2026-12-17T13:27:21.899Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:08:14.207Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5039912250|A5080628250|A5101880932|A5083369457|A5063590181|A5101488344|A5101718341|A5110379128|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:21.899Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E57 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:27:21.899Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E57 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:27:21.902Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:08:11.322Z",
+    "url": "https://arxiv.org/pdf/2111.09486"
+  },
+  {
+    "time": "2026-12-17T13:27:22.111Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E57 · 依据：版本获取或解析失败 · PDF 首页题名与索引不符 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://doi.org/10.1016/j.knosys.2023.110264",
+    "decision": {
+      "trigger": "版本获取或解析失败 · PDF 首页题名与索引不符",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E57"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:22.149Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "ShadowGNN · 依据：第 2 轮读 1 篇：支持 0，过滤 0，未知 1；实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 2，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0） → 决定：正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.37，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 2 轮读 1 篇：支持 0，过滤 0，未知 1；实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 2，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0）",
+      "choice": "正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.37，继续补查",
+      "subject": "ShadowGNN"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:22.149Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "ShadowGNN · 依据：实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 2，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0） → 决定：剩余各层的预期收益均低于 0.2（最高为综述类论文 0.11）",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.naacl-main.441/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "实质使用线索 0.37（已读 5，命中 0）；结果对比线索 0.33；索引无语境 0.22（已读 2，命中 0）；综述类论文 0.11（已读 1，命中 0）；仅背景线索 0.08（已读 1，命中 0）",
+      "choice": "剩余各层的预期收益均低于 0.2（最高为综述类论文 0.11）",
+      "subject": "ShadowGNN"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:27.842Z",
+    "stage": "画像",
+    "action": "贡献画像",
+    "detail": "Decoupled Dialogue Modeling and Semantic Parsing for Multi-Turn Text-to-SQL · 方法或模型 · 提出将话语重写与单轮SQL解析解耦的多轮文本转SQL框架，并用对偶学习缓解重写标注稀缺。 · 预期的实质引用形式：方法采用、工作扩展",
+    "url": "https://api.openalex.org/works/https://doi.org/10.18653/v1/2021.findings-acl.270"
+  },
+  {
+    "time": "2026-12-17T13:27:28.348Z",
+    "stage": "检索",
+    "action": "读取失败",
+    "detail": "api.semanticscholar.org · HTTP 404",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.18653/v1/2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:27:28.351Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.semanticscholar.org · 2026-12-17T12:11:51.872Z",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:27:28.351Z",
+    "stage": "引文",
+    "action": "换用其他编号",
+    "detail": "Semantic Scholar 不识别该 DOI，改用 ACL 编号查到记录。",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:27:28.365Z",
+    "stage": "引文",
+    "action": "按后续被引筛选",
+    "detail": "21 条记录 → 21 条去重 → 15 条年份与来源合格 → 首批取 8 篇",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:27:28.366Z",
+    "stage": "引文",
+    "action": "候选分诊",
+    "detail": "未读全文前，先按引文索引给出的引用语境与意图把 15 篇候选分层：实质使用线索 8，索引无语境 1，综述类论文 1，仅背景线索 5",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500"
+  },
+  {
+    "time": "2026-12-17T13:27:28.367Z",
+    "stage": "阅读",
+    "action": "制定阅读计划",
+    "detail": "Decoupled Dialogue Modeling and Semantic · 依据：各层期望收益：实质使用线索 0.40；结果对比线索 0.33；索引无语境 0.25；综述类论文 0.13；仅背景线索 0.09 → 决定：首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，实质使用线索 6，索引无语境 1",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "各层期望收益：实质使用线索 0.40；结果对比线索 0.33；索引无语境 0.25；综述类论文 0.13；仅背景线索 0.09",
+      "choice": "首批读 8 篇：声望席位 2，收益席位 6；按层为 综述类论文 1，实质使用线索 6，索引无语境 1",
+      "subject": "Decoupled Dialogue Modeling and Semantic"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:28.367Z",
+    "stage": "核查",
+    "action": "并行预取公开版本",
+    "detail": "8 篇候选的首选全文并行下载（已有缓存版本优先，最多并发 6）；失败时仍按原流程切换备用版本。",
+    "url": ""
+  },
+  {
+    "time": "2026-12-17T13:27:28.373Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:59.481Z",
+    "url": "https://arxiv.org/pdf/2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:28.373Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.178Z",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:28.376Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:44.914Z",
+    "url": "https://arxiv.org/pdf/2208.13629"
+  },
+  {
+    "time": "2026-12-17T13:27:28.376Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.224Z",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:28.376Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T12:11:59.641Z",
+    "url": "https://aclanthology.org/2024.lrec-main.1451.pdf"
+  },
+  {
+    "time": "2026-12-17T13:27:28.377Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:53.655Z",
+    "url": "https://arxiv.org/pdf/2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:27:28.377Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.152Z",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:28.379Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:53.999Z",
+    "url": "https://arxiv.org/pdf/2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:27:28.426Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E58 · A Survey on Text-to-SQL Parsing: Concepts, Methods, and Future Directions · 声望席位：候选中被引最高（114 次）",
+    "url": "https://doi.org/10.48550/arXiv.2208.13629"
+  },
+  {
+    "time": "2026-12-17T13:27:28.432Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:11:45.865Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2208.13629"
+  },
+  {
+    "time": "2026-12-17T13:27:28.434Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:11:46.570Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5039912250|A5080628250|A5101880932|A5054067088|A5063590181|A5081395885|A5028500121|A5118900053|A5101718341|A5101488344|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:28.435Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E58 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:27:28.435Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E58 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:27:28.440Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:44.914Z",
+    "url": "https://arxiv.org/pdf/2208.13629"
+  },
+  {
+    "time": "2026-12-17T13:27:28.712Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E58 · 依据：参考文献区未匹配到目标题名或 DOI。 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://arxiv.org/pdf/2208.13629",
+    "decision": {
+      "trigger": "参考文献区未匹配到目标题名或 DOI。",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E58"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:28.750Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E59 · STAR: SQL Guided Pre-Training for Context-dependent Text-to-SQL Parsing · 声望席位：候选中被引最高（77 次）",
+    "url": "https://doi.org/10.48550/arXiv.2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:28.754Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:28.246Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:28.756Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:29.277Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5102336085|A5114626714|A5080628250|A5054067088|A5100387285|A5063590181|A5101488344|A5101718341|A5100644428&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:28.757Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E59 · Fei Huang · OpenAlex 档案 h 指数 101",
+    "url": "https://openalex.org/A5101488344"
+  },
+  {
+    "time": "2026-12-17T13:27:28.757Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E59 · Luo Si · OpenAlex 档案 h 指数 65",
+    "url": "https://openalex.org/A5101718341"
+  },
+  {
+    "time": "2026-12-17T13:27:28.759Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.178Z",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:28.982Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E59 · Chen 2021 · 找到 2 处正文语境",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:36.186Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E59 · 引用方明确将目标方法 DELTA 列为 STAR 的比较基线；该段未说明 STAR 本身采用了 DELTA 的模型或算法。",
+    "url": "https://arxiv.org/pdf/2210.11888"
+  },
+  {
+    "time": "2026-12-17T13:27:36.224Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E60 · MIGA: A Unified Multi-task Generation Framework for Conversational Text-to-SQL · 收益席位：实质使用线索层预期收益 0.40；索引标为高影响引用，引用意图含方法，1 处语境含使用类表述",
+    "url": "https://doi.org/10.48550/arXiv.2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:36.227Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:01.718Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:36.232Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:02.266Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5014108621|A5012846747|A5016175345|A5027859336&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:36.232Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E60 · Yue Lin · OpenAlex 档案 h 指数 111",
+    "url": "https://openalex.org/A5027859336"
+  },
+  {
+    "time": "2026-12-17T13:27:36.232Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E60 · Zhou Yu · OpenAlex 档案 h 指数 57",
+    "url": "https://openalex.org/A5016175345"
+  },
+  {
+    "time": "2026-12-17T13:27:36.235Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:59.481Z",
+    "url": "https://arxiv.org/pdf/2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:36.414Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E60 · Chen 2021 · 找到 3 处正文语境",
+    "url": "https://arxiv.org/pdf/2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:44.818Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E60 · 引用方在相关工作中将 DELTA 与 CQR-SQL 并列，介绍两者如何用对话问题重写和不依赖上下文的文本转 SQL 来应对多轮 SQL 生成难题；这段话未表明引用方在自身方法中采用 DELTA。",
+    "url": "https://arxiv.org/pdf/2212.09278"
+  },
+  {
+    "time": "2026-12-17T13:27:44.851Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E61 · CQR-SQL: Conversational Question Reformulation Enhanced Context-Dependent Text-to-SQL Parsers · 收益席位：实质使用线索层预期收益 0.40；索引标为高影响引用，引用意图含方法，正文引用 5 处",
+    "url": "https://doi.org/10.48550/arXiv.2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:44.854Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:11.500Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:44.856Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:12.075Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5108692923|A5077248623|A5100766224|A5050699488|A5036786337|A5011542448&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:44.856Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E61 · Zhao Yan · OpenAlex 档案 h 指数 102",
+    "url": "https://openalex.org/A5050699488"
+  },
+  {
+    "time": "2026-12-17T13:27:44.856Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E61 · Zhoujun Li · OpenAlex 档案 h 指数 64",
+    "url": "https://openalex.org/A5036786337"
+  },
+  {
+    "time": "2026-12-17T13:27:44.860Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:38:53.224Z",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:45.211Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E61 · Chen 2021 · 找到 5 处正文语境",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:51.122Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E61 · 引用方将目标论文的两阶段方法 DELTA 作为性能对照，报告 CQR-SQL 优于该方法；该段未说明引用方采用或改进了 DELTA。",
+    "url": "https://arxiv.org/pdf/2205.07686"
+  },
+  {
+    "time": "2026-12-17T13:27:51.163Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E62 · QURG: Question Rewriting Guided Context-Dependent Text-to-SQL Semantic Parsing · 收益席位：实质使用线索层预期收益 0.39；索引标为高影响引用，引用意图含方法，正文引用 6 处",
+    "url": "https://doi.org/10.48550/arXiv.2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:51.168Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:25.881Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:51.171Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T11:39:26.358Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5077248623|A5108692923|A5083577000|A5101750528|A5100766224|A5011542448|A5036786337|A5050699488&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:51.171Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E62 · Zhao Yan · OpenAlex 档案 h 指数 102",
+    "url": "https://openalex.org/A5050699488"
+  },
+  {
+    "time": "2026-12-17T13:27:51.171Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E62 · Zhoujun Li · OpenAlex 档案 h 指数 64",
+    "url": "https://openalex.org/A5036786337"
+  },
+  {
+    "time": "2026-12-17T13:27:51.176Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T11:39:22.152Z",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:51.451Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E62 · Chen 2021 · 找到 4 处正文语境",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:57.145Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E62 · 引用方在实验结果中报告 QURG 优于 DELTA，将后者作为性能比较对象；该段未说明是否由引用方运行 DELTA。",
+    "url": "https://arxiv.org/pdf/2305.06655"
+  },
+  {
+    "time": "2026-12-17T13:27:57.183Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E63 · TP-Link: Fine-grained Pre-Training for Text-to-SQL Parsing with Linking Information · 收益席位：实质使用线索层预期收益 0.39；索引标为高影响引用，正文引用 4 处",
+    "url": "https://doi.org/10.63317/3rx2tngto4r9"
+  },
+  {
+    "time": "2026-12-17T13:27:57.185Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:04.004Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.63317/3rx2tngto4r9"
+  },
+  {
+    "time": "2026-12-17T13:27:57.187Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:04.450Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5100628622|A5127193799|A5102336085|A5108855157|A5146776477|A5127305823|A5127408820|A5127398738&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:57.190Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "aclanthology.org · 2026-12-17T12:11:59.641Z",
+    "url": "https://aclanthology.org/2024.lrec-main.1451.pdf"
+  },
+  {
+    "time": "2026-12-17T13:27:57.367Z",
+    "stage": "判读",
+    "action": "停止推断",
+    "detail": "E63 · 依据：未可靠识别参考文献分界，停止以避免把书目当作正文。 → 决定：记为用途未知，不计入正向证据，也不写成没有使用",
+    "url": "https://aclanthology.org/2024.lrec-main.1451.pdf",
+    "decision": {
+      "trigger": "未可靠识别参考文献分界，停止以避免把书目当作正文。",
+      "choice": "记为用途未知，不计入正向证据，也不写成没有使用",
+      "subject": "E63"
+    }
+  },
+  {
+    "time": "2026-12-17T13:27:57.403Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E64 · Exploring the Compositional Generalization in Context Dependent Text-to-SQL Parsing · 收益席位：实质使用线索层预期收益 0.38；引用意图含方法",
+    "url": "https://doi.org/10.48550/arXiv.2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:27:57.406Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:05.185Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:27:57.409Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:06.160Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5102845658|A5043651092|A5100415892|A5100588853|A5030845033&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:27:57.409Z",
+    "stage": "身份",
+    "action": "高被引线索",
+    "detail": "E64 · Shuang Li · OpenAlex 档案 h 指数 59",
+    "url": "https://openalex.org/A5100415892"
+  },
+  {
+    "time": "2026-12-17T13:27:57.412Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:53.999Z",
+    "url": "https://arxiv.org/pdf/2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:27:57.930Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E64 · Chen 2021 · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:28:05.538Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E64 · 引用方将 DELTA 与 CQR-SQL 并列为基于重写的方法，介绍这类方法如何把当前文本和历史文本改写为单个句子；该引文未表明引用方采用或扩展了 DELTA。",
+    "url": "https://arxiv.org/pdf/2306.04480"
+  },
+  {
+    "time": "2026-12-17T13:28:05.573Z",
+    "stage": "核查",
+    "action": "读取后续论文",
+    "detail": "E65 · Learn from Yesterday: A Semi-Supervised Continual Learning Method for Supervision-Limited Text-to-SQL Task Streams · 收益席位：索引无语境层预期收益 0.25；索引未提供引用语境",
+    "url": "https://doi.org/10.48550/arXiv.2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:28:05.577Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:07.476Z",
+    "url": "https://api.openalex.org/works/https://doi.org/10.48550/arXiv.2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:28:05.580Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "api.openalex.org · 2026-12-17T12:12:07.842Z",
+    "url": "https://api.openalex.org/authors?filter=ids.openalex:A5103157273|A5036220106|A5104210033|A5100432277&select=id,display_name,works_count,cited_by_count,summary_stats&per-page=50"
+  },
+  {
+    "time": "2026-12-17T13:28:05.582Z",
+    "stage": "检索",
+    "action": "复用缓存",
+    "detail": "arxiv.org · 2026-12-17T12:11:53.655Z",
+    "url": "https://arxiv.org/pdf/2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:28:05.743Z",
+    "stage": "核查",
+    "action": "定位引文",
+    "detail": "E65 · Chen 2021b · 找到 1 处正文语境",
+    "url": "https://arxiv.org/pdf/2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:28:13.087Z",
+    "stage": "判读",
+    "action": "过滤引用",
+    "detail": "E65 · 引用方将目标论文的对偶学习列为应对语义解析标注不足的既有方法，并明确说明自己的方案采用的是自训练。",
+    "url": "https://arxiv.org/pdf/2211.11226"
+  },
+  {
+    "time": "2026-12-17T13:28:13.129Z",
+    "stage": "阅读",
+    "action": "决定继续补查",
+    "detail": "Decoupled Dialogue Modeling and Semantic · 依据：第 1 轮读 8 篇：支持 0，过滤 6，未知 2；实质使用线索 0.33（已读 6，命中 0）；结果对比线索 0.33；索引无语境 0.20（已读 1，命中 0）；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.09 → 决定：正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.33，继续补查",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "第 1 轮读 8 篇：支持 0，过滤 6，未知 2；实质使用线索 0.33（已读 6，命中 0）；结果对比线索 0.33；索引无语境 0.20（已读 1，命中 0）；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.09",
+      "choice": "正向证据 0 条，未达每篇 3 条的目标；最高预期收益 0.33，继续补查",
+      "subject": "Decoupled Dialogue Modeling and Semantic"
+    }
+  },
+  {
+    "time": "2026-12-17T13:28:13.129Z",
+    "stage": "阅读",
+    "action": "停止补查",
+    "detail": "Decoupled Dialogue Modeling and Semantic · 依据：实质使用线索 0.33（已读 6，命中 0）；结果对比线索 0.33；索引无语境 0.20（已读 1，命中 0）；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.09 → 决定：剩余各层的预期收益均低于 0.2（最高为仅背景线索 0.09）",
+    "url": "https://api.semanticscholar.org/graph/v1/paper/ACL:2021.findings-acl.270/citations?fields=title,authors,year,externalIds,openAccessPdf,citationCount,contexts,intents,isInfluential&limit=500",
+    "decision": {
+      "trigger": "实质使用线索 0.33（已读 6，命中 0）；结果对比线索 0.33；索引无语境 0.20（已读 1，命中 0）；综述类论文 0.13（已读 1，命中 0）；仅背景线索 0.09",
+      "choice": "剩余各层的预期收益均低于 0.2（最高为仅背景线索 0.09）",
+      "subject": "Decoupled Dialogue Modeling and Semantic"
+    }
+  },
+  {
+    "time": "2026-12-17T13:28:13.163Z",
+    "stage": "任务",
+    "action": "结束探索",
+    "detail": "已保存 65 条证据记录",
+    "url": ""
+  }
+]

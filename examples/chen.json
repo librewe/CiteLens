@@ -12,6 +12,9 @@
   "limit": 8,
   "order": "lead",
   "source": "both",
-  "httpBudget": 520,
-  "modelBudget": 140
+  "httpBudget": 700,
+  "modelBudget": 200,
+  "reading": "adaptive",
+  "review": "on",
+  "extra": 8
 }
