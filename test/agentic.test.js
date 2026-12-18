@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { apiUrl, validate } from '../src/core.js'
 import { newRun, survey } from '../src/survey.js'
-import { candidates, coverageOrder, discover, reputation } from '../src/sources.js'
+import { candidates, dedup, coverageOrder, discover, reputation } from '../src/sources.js'
 import { replay, replayRun, replayTable } from '../src/replay.js'
 import {
   applyReview,
@@ -451,6 +451,53 @@ function world() {
   return { io, read, ask, log }
 }
 
+test('同一公开版本的不同题名与 DOI 在选读前合并，保留各版本的题名和线索', () => {
+  const rows = [
+    {
+      title: 'AutoDroid: LLM-powered Task Automation in Android',
+      paperId: 'published',
+      externalIds: { DOI: '10.1145/3636534.3649379' },
+      openAccessPdf: { url: 'https://arxiv.org/pdf/2308.15272.pdf' },
+      contexts: ['published'],
+    },
+    {
+      title: 'Empowering LLM to use Smartphone for Intelligent Task Automation',
+      paperId: 'preprint',
+      externalIds: { DOI: '10.48550/arXiv.2308.15272' },
+      contexts: ['preprint'],
+    },
+    { title: 'Earlier title', paperId: 'v1', externalIds: { ArXiv: '2308.15272v1' } },
+    { title: 'Another mobile automation study', paperId: 'other', externalIds: { ArXiv: '2308.15273' } },
+  ]
+  const papers = dedup(rows, 'both')
+  assert.equal(papers.length, 2)
+  const merged = papers.find((p) => p.ids.includes('published'))
+  assert.equal(merged.ids.length, 3)
+  assert.deepEqual(new Set(merged.titles), new Set(rows.slice(0, 3).map((p) => p.title)))
+  assert.deepEqual(new Set(merged.contexts), new Set(['published', 'preprint']))
+})
+
+test('不同链接下载到相同 PDF 时每篇代表作只判读一次，跨代表作分别判读', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'citelens-dedup-'))
+  try {
+    const { io, read, ask } = world()
+    const run = newRun({ ...worldInput, reading: 'cited', review: 'off', extra: 0 })
+    const pdf = io.pdf
+    io.pdf = (url) => pdf(url.replace(/23(01|02)\.0000[01]$/, '2301.00000'))
+    await survey(run, { root, signal, key: 'test-key', io, read, ask })
+    assert.equal(run.evidence.length, 6)
+    for (const w of run.works) {
+      const entries = run.evidence.filter((e) => e.target === w.doi)
+      assert.equal(new Set(entries.map((e) => e.sha256)).size, 3)
+      assert.equal(w.candidates.filter((p) => p.selected).length, 3)
+      assert.ok(w.candidates.some((p) => p.duplicateOf === entries[0].id))
+    }
+    assert.equal(run.events.filter((e) => e.action === '合并重复全文').length, 2)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+})
+
 test('离线全流程：同样的首批预算下，自适应阅读读到实质使用，固定被引排序读不到', async () => {
   const root = await mkdtemp(join(tmpdir(), 'citelens-agentic-'))
   try {
@@ -677,7 +724,12 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
       ...extra,
     },
   })
-  const work = () => ({ year: 2021, doi: '10.18653/v1/2021.acl-long.1', title: 'Target: A Method', authors: ['Ada'] })
+  const work = () => ({
+    year: 2021,
+    doi: '10.18653/v1/2021.acl-long.1',
+    title: 'Target: A Method',
+    authors: ['Ada'],
+  })
   const none = () => []
   const fail = (code) => {
     throw Error('HTTP ' + code)
@@ -694,7 +746,10 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
       json: async (url) => {
         asked.push(url)
         if (url.includes('/paper/DOI:')) fail(404)
-        assert.match(url, /\/paper\/ACL:2021\.acl-long\.1\/citations\?fields=.*contexts,intents,isInfluential/)
+        assert.match(
+          url,
+          /\/paper\/ACL:2021\.acl-long\.1\/citations\?fields=.*contexts,intents,isInfluential/,
+        )
         return { data: [citing(1), citing(2)] }
       },
     },
@@ -704,7 +759,9 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
   assert.equal(w.index, 'Semantic Scholar')
   assert.equal(list.length, 2)
   assert.ok(w.candidates.every((c) => c.stratum === 'use'))
-  assert.ok(run.events.some((e) => e.action === '换用其他编号' && /ACL 编号/.test(e.detail ?? e.note ?? '')))
+  assert.ok(
+    run.events.some((e) => e.action === '换用其他编号' && /ACL 编号/.test(e.detail ?? e.note ?? '')),
+  )
 
   // 2. Neither id is known, the exact title is.
   run = newRun(input)
@@ -765,7 +822,11 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
             }
           : {
               meta: { next_cursor: null },
-              results: [oaWork(4, { primary_location: { landing_page_url: 'https://aclanthology.org/2022.emnlp-main.5/' } })],
+              results: [
+                oaWork(4, {
+                  primary_location: { landing_page_url: 'https://aclanthology.org/2022.emnlp-main.5/' },
+                }),
+              ],
             }
       },
     },
@@ -803,11 +864,26 @@ test('引文索引不识别 DOI 时换用其他编号，仍失败才换索引，
 
 test('复审的事实问答由程序按规则核对：当基线跑不算方法采用，并列共同评价不算正面评价', async () => {
   const run = newRun({ ...input, modelBudget: 20 })
-  const target = { title: 'LGESQL', profile: { types: ['method'], names: ['LGESQL'], contribution: '方法' } }
+  const target = {
+    title: 'LGESQL',
+    profile: { types: ['method'], names: ['LGESQL'], contribution: '方法' },
+  }
   const review = (decision, obj) =>
-    reviewSupport(run, decision, target, decision, [{ context: decision.quote }], 'key', signal, reply(obj))
+    reviewSupport(
+      run,
+      decision,
+      target,
+      decision,
+      [{ context: decision.quote }],
+      'key',
+      signal,
+      reply(obj),
+    )
 
-  assert.equal(cocited('RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021)'), 3)
+  assert.equal(
+    cocited('RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021)'),
+    3,
+  )
   assert.equal(cocited('graph encoders [3, 5–7] and LGESQL [12]'), 5)
   assert.equal(cocited('We adopt LGESQL as our encoder.'), 0)
 
@@ -817,7 +893,8 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
     title: 'Citing',
     status: '支持',
     tags: ['正面评价'],
-    quote: 'RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021) have been successful.',
+    quote:
+      'RAT-SQL (Wang et al., 2020), BRIDGE (Lin et al., 2020) and LGESQL (Cao et al., 2021) have been successful.',
     reason: '称其成功。',
   }
   const shared = await review(praise, {
@@ -836,8 +913,15 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
   assert.equal(e.status, '过滤')
   // The same sentence about the target alone stays.
   assert.equal(
-    (await review(praise, { verdict: 'uphold', tags: [], role: 'none', praise: 'target', reason: '单独称赞目标。' }))
-      .verdict,
+    (
+      await review(praise, {
+        verdict: 'uphold',
+        tags: [],
+        role: 'none',
+        praise: 'target',
+        reason: '单独称赞目标。',
+      })
+    ).verdict,
     'uphold',
   )
 
@@ -847,7 +931,8 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
     title: 'Citing',
     status: '支持',
     tags: ['方法采用', '正面评价'],
-    quote: 'We compare with the strong baseline LGESQL (Cao et al., 2021), which we re-run with its released code.',
+    quote:
+      'We compare with the strong baseline LGESQL (Cao et al., 2021), which we re-run with its released code.',
     reason: '运行了该模型。',
   }
   const narrowed = await review(baseline, {
@@ -868,12 +953,21 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
   assert.deepEqual(only.tags, ['基线比较'])
   // A component of the citing method is adoption; missing answers change nothing.
   assert.equal(
-    (await review({ ...baseline, tags: ['方法采用'] }, { verdict: 'uphold', tags: [], role: 'component', reason: '作为编码器。' }))
-      .verdict,
+    (
+      await review(
+        { ...baseline, tags: ['方法采用'] },
+        { verdict: 'uphold', tags: [], role: 'component', reason: '作为编码器。' },
+      )
+    ).verdict,
     'uphold',
   )
   assert.equal(
-    (await review({ ...baseline, tags: ['方法采用'] }, { verdict: 'uphold', tags: [], reason: '旧格式回答。' })).verdict,
+    (
+      await review(
+        { ...baseline, tags: ['方法采用'] },
+        { verdict: 'uphold', tags: [], reason: '旧格式回答。' },
+      )
+    ).verdict,
     'uphold',
   )
 
@@ -883,7 +977,8 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
     title: 'Citing',
     status: '支持',
     tags: ['方法采用'],
-    quote: 'We follow Wang et al. (2020) and Cao et al. (2021), using a grammar-based syntactic neural decoder.',
+    quote:
+      'We follow Wang et al. (2020) and Cao et al. (2021), using a grammar-based syntactic neural decoder.',
     reason: '沿用解码器。',
   }
   const flagged = await review(follow, {
@@ -899,8 +994,15 @@ test('复审的事实问答由程序按规则核对：当基线跑不算方法�
   assert.equal(flagged.tags, undefined)
   assert.equal(applyReview({ ...follow }, flagged).status, '支持')
   assert.equal(
-    (await review(follow, { verdict: 'uphold', tags: [], role: 'component', source: 'target', reason: '单独沿用目标。' }))
-      .verdict,
+    (
+      await review(follow, {
+        verdict: 'uphold',
+        tags: [],
+        role: 'component',
+        source: 'target',
+        reason: '单独沿用目标。',
+      })
+    ).verdict,
     'uphold',
   )
 })
@@ -916,7 +1018,12 @@ test('画像的专有名称只留本文自己的贡献，评测用的已有数�
   assert.equal(ownName('Spider', work), false)
   assert.equal(ownName('SParC', work), false)
   const checked = verifyProfile(
-    { types: ['method'], names: ['ShadowGNN', 'Spider', 'RAT-X'], contribution: '提出图投影网络', expect: [] },
+    {
+      types: ['method'],
+      names: ['ShadowGNN', 'Spider', 'RAT-X'],
+      contribution: '提出图投影网络',
+      expect: [],
+    },
     work,
   )
   assert.deepEqual(checked.names, ['ShadowGNN', 'RAT-X'])
