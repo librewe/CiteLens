@@ -35,12 +35,21 @@ function summary(run) {
   return {
     id,
     name: input.name,
+    english: input.english,
+    institution: input.institution,
+    authorId: input.authorId,
+    profile: input.profile,
     focus: input.focus,
     from: input.from,
     to: input.to,
     createdAt,
     status: interrupted(run) ? 'interrupted' : status,
     title: run.works[0]?.title,
+    works: run.works.length,
+    until: input.until,
+    reading: input.reading || 'cited',
+    review: input.review || 'off',
+    replayOf: run.replayOf,
     total: run.evidence.length,
   }
 }
