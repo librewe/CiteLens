@@ -414,17 +414,29 @@ export function dedup(rows, source) {
   for (const p of rows) {
     if (!p.title) continue
     const ids = p.externalIds || {}
+    // A publisher DOI and a renamed preprint can resolve to the same public paper.
+    const files = versions(p, 'both')
     const keys = [
+      ...files.map(({ pdf, version }) =>
+        version === 'arXiv' ? pdf.replace(/v\d+$/, '') : pdf.toLowerCase(),
+      ),
       't:' + titleKey(p.title),
       ...['DOI', 'ArXiv', 'ACL'].filter((k) => ids[k]).map((k) => k + ':' + ids[k].toLowerCase()),
     ]
     const related = new Set(keys.map((k) => index.get(k)).filter(Boolean))
-    let rec = { ...p, versions: versions(p, source), keys, ids: [p.paperId] }
+    let rec = {
+      ...p,
+      titles: [p.title],
+      versions: files.filter((v) => source === 'both' || v.version !== 'arXiv'),
+      keys,
+      ids: [p.paperId],
+    }
     for (const other of related) {
       set.delete(other)
       rec = {
         ...(rec.authors?.length > other.authors?.length ? rec : other),
         keys: [...rec.keys, ...other.keys],
+        titles: [...new Set([...rec.titles, ...other.titles])],
         ids: [...rec.ids, ...other.ids],
         externalIds: { ...other.externalIds, ...rec.externalIds },
         citationCount: Math.max(rec.citationCount || 0, other.citationCount || 0),
@@ -474,7 +486,13 @@ async function scholarCitations(run, w, io, adaptiveRead) {
     try {
       res = await fetchRows(key)
       if (missing)
-        event(run, '引文', '换用其他编号', 'Semantic Scholar 不识别该 DOI，改用 ' + key.split(':')[0] + ' 编号查到记录。', w.source)
+        event(
+          run,
+          '引文',
+          '换用其他编号',
+          'Semantic Scholar 不识别该 DOI，改用 ' + key.split(':')[0] + ' 编号查到记录。',
+          w.source,
+        )
       break
     } catch (e) {
       if (!/HTTP 404/.test(e.message)) throw e
@@ -489,7 +507,13 @@ async function scholarCitations(run, w, io, adaptiveRead) {
     const hit = found.data?.find((p) => p.paperId && titleKey(p.title) === titleKey(w.title))
     if (!hit) throw missing
     res = await fetchRows(hit.paperId)
-    event(run, '引文', '换用其他编号', 'Semantic Scholar 不识别该 DOI，按题名精确匹配查到记录。', w.source)
+    event(
+      run,
+      '引文',
+      '换用其他编号',
+      'Semantic Scholar 不识别该 DOI，按题名精确匹配查到记录。',
+      w.source,
+    )
   }
   if (res.next) problem(run, w.title + ' · 限于索引返回的前 500 条')
   // Citation-level fields describe how this paper cites the target; keep them
@@ -590,7 +614,11 @@ export async function candidates(run, w, io, match) {
         run,
         '引文',
         '切换索引',
-        'Semantic Scholar ' + e.message + '，OpenAlex ' + second.message + '，改查 OpenCitations，并按 DOI 补全元数据。',
+        'Semantic Scholar ' +
+          e.message +
+          '，OpenAlex ' +
+          second.message +
+          '，改查 OpenCitations，并按 DOI 补全元数据。',
       )
       rows = await openCitations(run, w, io)
       w.index = 'OpenCitations'
@@ -625,6 +653,7 @@ export async function candidates(run, w, io, match) {
     title: p.title,
     year: p.year,
     ids: p.ids,
+    ...(p.titles.length > 1 && { titles: p.titles }),
     doi: p.externalIds?.DOI,
     count: p.citationCount,
     matched: p.people.map((x) => x.name),

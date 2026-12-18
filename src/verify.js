@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { history } from './survey.js'
 import { hash } from './core.js'
-import { readPdf } from './reader.js'
+import { citationMarker, readPdf } from './reader.js'
 
 const item = (await history()).find(({ run }) => !process.argv[2] || run.id === process.argv[2])
 if (!item) throw Error('找不到该次探索')
@@ -20,7 +20,8 @@ for (const e of run.evidence) {
     )
     assert.ok(
       paper.windows.some(
-        (w) => w.page === e.page && w.marker === e.marker && w.expanded.includes(e.quote),
+        (w) =>
+          w.page === e.page && w.expanded.includes(e.quote) && citationMarker(w, e.quote) === e.marker,
       ),
       '引文窗口不匹配',
     )

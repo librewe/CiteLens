@@ -81,7 +81,7 @@ let index,
   epoch = 0
 const collapsedGroups = new Set()
 const expandedDetails = new Set()
-// Explicit navigation collection requested by the user. Archive contents stay intact.
+// Legacy archives with incomplete identity fields need explicit navigation grouping.
 const chenArchives = new Set([
   '20261214020543-5a6fff08',
   '20261214020845-f34fe8e9',
@@ -91,6 +91,9 @@ const chenArchives = new Set([
   '20261215132642-8960c28e',
   '20261217124017-c2c21981',
   '20261217131809-f9c88778',
+  '20261217162617-76320529',
+  '20261217182114-4eb4ea0a',
+  '20261218011228-47e083a9',
 ])
 const chenKey = JSON.stringify([
   'lu chen',
@@ -120,7 +123,6 @@ const selectedWork = () => run.works.find((w) => w.doi === work)
 const workEvidence = () => run.evidence.filter((e) => !work || e.target === work)
 // Group matching input clues only. This does not resolve identities or merge runs.
 function scholarKey(item) {
-  if (chenArchives.has(item.id)) return chenKey
   const i = item.input || item
   const norm = (v) =>
     String(v || '')
@@ -129,8 +131,15 @@ function scholarKey(item) {
       .replace(/\s+/g, ' ')
   const name = norm(i.english || i.name)
   const org = norm(i.institution)
-  if (!name || !org) return 'run-' + item.id
   const identity = norm(i.authorId || i.profile).replace(/\/$/, '')
+  if (
+    chenArchives.has(item.id) ||
+    (name === 'lu chen' &&
+      org === 'shanghai jiao tong university' &&
+      identity === 'https://aclanthology.org/people/lu-chen')
+  )
+    return chenKey
+  if (!name || !org) return 'run-' + item.id
   return JSON.stringify([name, org, identity])
 }
 function historyGroups(items) {

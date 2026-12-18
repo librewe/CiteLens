@@ -45,7 +45,7 @@ export const goalPerWork = 3
 const sharedRules = [
   '从 Semantic Scholar 每篇最多读取前 500 条后续记录。索引不识别 DOI 时，依次改用 ACL 或 arXiv 编号、题名精确匹配。仍然失败时改查 OpenAlex（最多 400 条，不含引用语境），最后尝试 OpenCitations。合并相同 DOI、ACL ID、arXiv ID 或规范化题名。只核查晚于代表作年份、截止年以内且能构建指定 PDF 链接的论文。同年因先后不明整年排除。',
   '优先选择没有重名合作者的论文，其次为 ACL Fellow 名录姓名命中，最后按引文索引的被引量降序。同名线索只用于排序。机构列出的是整篇署名信息，头衔不代表个人发言，也可能晚于引用年份。后续论文年份取索引记录，可能早于实际阅读的会议版。',
-  '按代表作与后续论文配对计数，一对仅记一次。先核书目，再看正文及可识别附录的最多 8 处窗口。初读约 460 字符，必要时扩至约 1400 字符。扫描件、版式错位、改题版本或同姓同年等可能造成漏判。',
+  '按代表作与后续论文配对计数，合并同一公开版本的不同题名，并按 PDF 的 SHA-256 指纹排除重复全文。先核书目，再看正文及可识别附录的最多 8 处窗口。初读约 460 字符，必要时扩至约 1400 字符。扫描件、版式错位、改题版本或同姓同年等可能造成漏判。',
   '正向证据只计明确评价、方法采用、数据复用或扩展。基线比较、背景与局限讨论单列。书目、引文或结论无法回查时保留未知。部分语境可能同时有不同用途，仅记录可由所选短引支撑的判断。',
 ]
 const aclRules = [
@@ -194,7 +194,7 @@ export async function preferCachedVersions(rows, io) {
 }
 async function investigate(run, w, p, registry, io, key, signal, meta = {}, shared = {}) {
   const { reputationState = {}, ask, read = readPdf } = shared
-  const id = 'E' + String(run.evidence.length + 1).padStart(2, '0')
+  const id = 'E' + String(++shared.sequence).padStart(2, '0')
   const doi = p.externalIds?.DOI || (p.externalIds?.ArXiv ? '10.48550/arXiv.' + p.externalIds.ArXiv : '')
   const e = {
     id,
@@ -278,8 +278,21 @@ async function investigate(run, w, p, registry, io, key, signal, meta = {}, shar
     try {
       const bytes = await io.pdf(v.pdf)
       attempt.sha256 = hash(bytes)
+      const prior = run.evidence.find((item) => item.target === w.doi && item.sha256 === attempt.sha256)
+      if (prior) {
+        Object.assign(p.listing, { selected: false, duplicateOf: prior.id })
+        event(
+          run,
+          '核查',
+          '合并重复全文',
+          id + ' · ' + e.title + ' 与 ' + prior.id + ' 的 PDF 指纹一致，不重复计数',
+          v.pdf,
+        )
+        return null
+      }
       data = await read(bytes, w)
-      if (data.head && !sameTitle(data.head, e.title)) throw Error('PDF 首页题名与索引不符')
+      if (data.head && !p.titles.some((title) => sameTitle(data.head, title)))
+        throw Error('PDF 首页题名与索引不符')
       attempt.reason = data.reason || '已定位正文'
       Object.assign(e, v, { reference: data.reference, anchor: data.anchor, sha256: attempt.sha256 })
     } catch (err) {
@@ -291,13 +304,15 @@ async function investigate(run, w, p, registry, io, key, signal, meta = {}, shar
       e.reason = data.reason
       continue
     }
-    e.windows = data.windows.map(({ page, section, marker, context }) => ({
+    e.windows = data.windows.map(({ page, section, marker, context, alternateMarkers }) => ({
       page,
       section,
       marker,
       context,
+      ...(alternateMarkers ? { alternateMarkers } : {}),
     }))
-    Object.assign(e, e.windows[0])
+    const { page, section, marker, context } = e.windows[0]
+    Object.assign(e, { page, section, marker, context })
     event(
       run,
       '核查',
@@ -457,7 +472,7 @@ export async function survey(
     await checkpoint()
     const adaptive = run.input.reading !== 'cited',
       carry = emptyTally(),
-      shared = { reputationState: {}, ask, read }
+      shared = { reputationState: {}, ask, read, sequence: run.evidence.length }
     // Read one planned batch: reuse cached versions, prefetch, then check each paper.
     const readBatch = async (w, batch, tally) => {
       const rows = batch.map((b) => b.paper)
@@ -479,6 +494,7 @@ export async function survey(
         signal.throwIfAborted()
         const e = await investigate(run, w, paper, registry, io, key, signal, meta, shared)
         signal.throwIfAborted()
+        if (!e) continue
         run.evidence.push(e)
         if (tally && meta.stratum) record(tally, meta.stratum, e.status)
         await checkpoint()

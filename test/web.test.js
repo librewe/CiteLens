@@ -363,7 +363,7 @@ test('相同简称导致日志归属歧义时留在全局，不按第一篇猜�
   assert.equal(ui.context.eventScopes(sample)[1].work, '')
 })
 
-test('现有八次探索统一归入陈露，兼容早期摘要缺少机构与作者入口', async () => {
+test('陈露的历史探索统一分组，兼容早期摘要缺少机构与作者入口', async () => {
   const list = archives.map((r) => ({
     id: r.id,
     name: r.input.name,
@@ -378,8 +378,8 @@ test('现有八次探索统一归入陈露，兼容早期摘要缺少机构与�
   assert.equal($('.history-group').length, 1)
   assert.equal($('.group-head strong').text(), '陈露')
   assert.equal($('.group-org').text(), '上海交通大学')
-  assert.equal($('[data-act^="open:"]').length, 8)
-  assert.equal(new Set(ui.eval('historyGroups(index.list)[0].items.map(i => i.id)')).size, 8)
+  assert.equal($('[data-act^="open:"]').length, archives.length)
+  assert.equal(new Set(ui.eval('historyGroups(index.list)[0].items.map(i => i.id)')).size, archives.length)
   await ui.click('open:' + legacy.id)
   assert.equal(ui.html()('.citation-node').length, 3)
   assert.match(ui.html()('.run-context').text(), new RegExp(legacy.id))
